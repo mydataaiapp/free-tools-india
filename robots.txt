@@ -1,26 +1,221 @@
 # ============================================
 # robots.txt for FreeToolIndia.com
+# Last updated: 2026-11-30
 # ============================================
 
-# Allow all search engines to crawl the entire site
+# ============ DEFAULT: ALLOW ALL ============
 User-agent: *
 Allow: /
 
-# Block common spam bots
+# Block sensitive/system files
+Disallow: /404.html
+Disallow: /.git/
+Disallow: /node_modules/
+Disallow: /*?q=
+Disallow: /*?utm_
+Disallow: /*?fbclid=
+Disallow: /*?gclid=
+
+# Allow CSS/JS/images (critical for rendering)
+Allow: /*.css$
+Allow: /*.js$
+Allow: /*.png$
+Allow: /*.jpg$
+Allow: /*.jpeg$
+Allow: /*.webp$
+Allow: /*.svg$
+Allow: /*.woff2$
+
+# PWA files (must be crawlable)
+Allow: /manifest.json
+Allow: /sw.js
+
+# ============ SEARCH ENGINES (FULL ACCESS) ============
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+Crawl-delay: 0
+
+User-agent: Applebot
+Allow: /
+
+# ============ AI CRAWLERS (2026 CRITICAL) ============
+# Allow AI search engines to index (good for visibility)
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+# ============ SEO TOOLS (ALLOW — Backlink Analysis) ============
+# These help your site get discovered & linked
 User-agent: AhrefsBot
-Disallow: /
+Allow: /
+Crawl-delay: 1
 
 User-agent: SemrushBot
-Disallow: /
+Allow: /
+Crawl-delay: 1
 
 User-agent: MJ12bot
-Disallow: /
+Allow: /
+Crawl-delay: 1
 
 User-agent: DotBot
+Allow: /
+Crawl-delay: 1
+
+User-agent: Rogerbot
+Allow: /
+
+User-agent: Screaming Frog SEO Spider
+Allow: /
+
+# ============ SOCIAL MEDIA CRAWLERS ============
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
+User-agent: TelegramBot
+Allow: /
+
+User-agent: Pinterestbot
+Allow: /
+
+User-agent: Slackbot
+Allow: /
+
+User-agent: Discordbot
+Allow: /
+
+# ============ BLOCK SPAM / SCRAPERS / BAD BOTS ============
+User-agent: Bytespider
 Disallow: /
 
-# Sitemap location
+User-agent: PetalBot
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: ImagesiftBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: serpstatbot
+Disallow: /
+
+User-agent: ZoominfoBot
+Disallow: /
+
+User-agent: AwarioBot
+Disallow: /
+
+User-agent: SeekportBot
+Disallow: /
+
+User-agent: MegaIndex
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: Nutch
+Disallow: /
+
+User-agent: Scrapy
+Disallow: /
+
+User-agent: HTTrack
+Disallow: /
+
+User-agent: Wget
+Disallow: /
+
+User-agent: curl
+Disallow: /
+
+User-agent: python-requests
+Disallow: /
+
+User-agent: Go-http-client
+Disallow: /
+
+User-agent: Java
+Disallow: /
+
+# ============ SECURITY / VULNERABILITY SCANNERS ============
+User-agent: Nikto
+Disallow: /
+
+User-agent: sqlmap
+Disallow: /
+
+User-agent: Nmap
+Disallow: /
+
+User-agent: masscan
+Disallow: /
+
+# ============ ADS / TRACKERS ============
+User-agent: AdsBot-Google
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+# ============ SITEMAP ============
 Sitemap: https://www.freetoolindia.com/sitemap.xml
 
-# Crawl delay (be gentle)
-Crawl-delay: 1
+# ============ HOST (Yandex only — helpful) ============
+Host: https://www.freetoolindia.com
