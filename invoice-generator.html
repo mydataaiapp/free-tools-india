@@ -3,28 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Advanced Invoice Generator — GST, UPI QR, Multi-Currency, No Watermark</title>
-<meta name="description" content="Professional invoice generator with GST/CGST/SGST, UPI QR code, multi-currency, payment terms, advance tracking, auto-save, invoice history. No watermark, no signup, unlimited. Free forever.">
-<meta name="keywords" content="invoice generator, free invoice generator, gst invoice, invoice maker india, upi qr invoice, freelance invoice, no signup invoice, unlimited invoice generator, multi currency invoice, cgst sgst invoice, invoice with qr code">
+<title>Advanced Invoice Generator — GST, UPI QR, Multi-Currency, Free Forever</title>
+<meta name="description" content="Professional invoice generator with GST/CGST/SGST, UPI QR, multi-currency, client profiles, quotations, credit notes. No watermark, no signup, unlimited. Free forever.">
 <link rel="canonical" href="https://www.freetoolindia.com/invoice-generator.html">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Advanced Invoice Generator","url":"https://www.freetoolindia.com/invoice-generator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Professional invoice generator with GST, UPI QR, multi-currency, advance tracking. Free, no watermark."}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Advanced Invoice Generator","url":"https://www.freetoolindia.com/invoice-generator.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Professional invoice generator with GST, UPI QR, multi-currency, client profiles. Free, no watermark."}
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {"@type":"Question","name":"Does it support GST invoices with CGST/SGST/IGST split?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose GST mode and enter CGST and SGST separately (or IGST for inter-state). All calculations happen automatically, perfect for Indian businesses."}},
-    {"@type":"Question","name":"Can I add a UPI QR code for payment?","acceptedAnswer":{"@type":"Answer","text":"Yes. Enter your UPI ID and a QR code is generated on the invoice. Clients can scan and pay instantly — no payment gateway needed."}},
-    {"@type":"Question","name":"Is there a limit on how many invoices I can create?","acceptedAnswer":{"@type":"Answer","text":"No. Unlike Zoho Invoice (500/year) or FreshBooks (5 clients), we have zero limits. Create unlimited invoices forever."}},
-    {"@type":"Question","name":"Does the PDF have a watermark?","acceptedAnswer":{"@type":"Answer","text":"No. Our PDFs are completely clean — no 'Created with...' watermark. Your invoice looks 100% professional."}},
-    {"@type":"Question","name":"Can I save client details and invoice history?","acceptedAnswer":{"@type":"Answer","text":"Yes. All invoices auto-save locally. You can save clients, duplicate previous invoices, and manage history — all in your browser, never on our server."}},
-    {"@type":"Question","name":"Does it show amount in words?","acceptedAnswer":{"@type":"Answer","text":"Yes. Amount is shown in words — both Indian (lakh, crore) and International (million, billion) formats."}},
-    {"@type":"Question","name":"Is my invoice data stored on a server?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is stored locally in your browser. We never see your client names, amounts, or business details."}}
-  ]
-}
-</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -32,116 +21,121 @@
   --success:#10b981;--warning:#f59e0b;--danger:#ef4444;--info:#3b82f6;
   --bg:#f8fafc;--card:#fff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
   --shadow:0 10px 40px rgba(0,0,0,0.05);
+  --preview-accent:#059669;
 }
 @media(prefers-color-scheme:dark){
   :root{--bg:#0f172a;--card:#1e293b;--text:#f1f5f9;--muted:#94a3b8;--border:#334155;--primary-light:#064e3b;--primary-border:#065f46;--shadow:0 10px 40px rgba(0,0,0,0.3)}
 }
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;padding:20px;transition:.3s}
-.container{max-width:980px;margin:0 auto;background:var(--card);padding:30px;border-radius:16px;box-shadow:var(--shadow)}
+.container{max-width:1100px;margin:0 auto;background:var(--card);padding:30px;border-radius:16px;box-shadow:var(--shadow)}
 h1{font-size:2rem;color:var(--primary);margin-bottom:8px}
 .subtitle{color:var(--muted);margin-bottom:20px}
 .section-tabs{display:flex;gap:6px;margin:20px 0;flex-wrap:wrap;border-bottom:2px solid var(--border);padding-bottom:10px}
-.s-tab{padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:700;border:2px solid transparent;background:transparent;color:var(--muted);font-family:inherit;font-size:.85rem;transition:.2s}
+.s-tab{padding:8px 16px;border-radius:8px;cursor:pointer;font-weight:700;border:2px solid transparent;background:transparent;color:var(--muted);font-family:inherit;font-size:.82rem;transition:.2s}
 .s-tab:hover{color:var(--primary);background:var(--primary-light)}
 .s-tab.active{background:var(--primary);color:#fff}
 .s-panel{display:none}.s-panel.active{display:block}
-label{display:block;font-weight:700;font-size:.85rem;margin-top:12px;margin-bottom:4px;color:var(--text)}
-input,textarea,select{width:100%;padding:10px;border:2px solid var(--primary-border);border-radius:8px;font-family:inherit;font-size:.95rem;background:var(--card);color:var(--text);transition:.2s}
+label{display:block;font-weight:700;font-size:.82rem;margin-top:12px;margin-bottom:4px;color:var(--text)}
+input,textarea,select{width:100%;padding:10px;border:2px solid var(--primary-border);border-radius:8px;font-family:inherit;font-size:.92rem;background:var(--card);color:var(--text);transition:.2s}
 input:focus,textarea:focus,select:focus{border-color:var(--primary);outline:none;box-shadow:0 0 0 3px var(--primary-light)}
 textarea{resize:vertical;min-height:70px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.row4{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;margin-bottom:8px;align-items:end}
 .hint{font-size:.75rem;color:var(--muted);margin-top:4px}
-.btn{background:var(--primary);color:#fff;border:none;padding:11px 22px;border-radius:10px;font-weight:700;cursor:pointer;margin-top:12px;font-size:.9rem;font-family:inherit;transition:.2s;display:inline-flex;align-items:center;gap:6px}
+.btn{background:var(--primary);color:#fff;border:none;padding:11px 22px;border-radius:10px;font-weight:700;cursor:pointer;margin-top:12px;font-size:.88rem;font-family:inherit;transition:.2s;display:inline-flex;align-items:center;gap:6px}
 .btn:hover{background:var(--primary-dark);transform:translateY(-1px)}
 .btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
 .btn-green{background:var(--success)}.btn-green:hover{background:var(--primary-dark)}
 .btn-outline{background:var(--card);color:var(--primary);border:2px solid var(--primary-border)}
 .btn-outline:hover{background:var(--primary-light);border-color:var(--primary)}
 .btn-danger{background:var(--danger)}.btn-danger:hover{background:#dc2626}
-.btn-small{padding:6px 12px;font-size:.78rem;margin:0}
+.btn-small{padding:6px 12px;font-size:.76rem;margin:0}
 .btn-icon{padding:8px;width:34px;height:34px;justify-content:center;margin:0}
 .logo-preview{max-height:60px;margin-top:8px;display:none;border-radius:6px;border:1px solid var(--border)}
 .items-section{margin-top:15px}
-.item-row{display:grid;grid-template-columns:2fr 0.7fr 1fr 0.7fr 0.9fr auto;gap:8px;margin-bottom:8px;align-items:end;padding:8px;background:var(--bg);border-radius:8px;transition:.2s}
+.item-row{display:grid;grid-template-columns:2fr 0.6fr 1fr 0.8fr 0.8fr 0.9fr auto;gap:6px;margin-bottom:6px;align-items:end;padding:8px;background:var(--bg);border-radius:8px;transition:.2s;cursor:grab}
 .item-row:hover{background:var(--primary-light)}
-.item-row input{padding:8px;font-size:.88rem}
-.item-total{font-weight:700;color:var(--primary);text-align:right;padding:8px;font-size:.9rem}
+.item-row input{padding:7px;font-size:.84rem}
 .item-row .btn-icon{background:var(--danger);color:#fff;border:none}
+.item-total{font-weight:700;color:var(--primary);text-align:right;padding:6px;font-size:.86rem}
 .totals-box{background:var(--primary-light);padding:20px;border-radius:12px;margin-top:20px}
 .totals-row{display:flex;justify-content:space-between;padding:6px 0;font-size:.92rem;border-bottom:1px dashed var(--primary-border)}
 .totals-row:last-child{border-bottom:none;font-size:1.15rem;font-weight:800;color:var(--primary);padding-top:10px;margin-top:6px;border-top:2px solid var(--primary)}
-.totals-row .label{color:var(--muted);font-weight:600}
 .options-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:15px}
 .template-selector{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.template-option{padding:10px 16px;border:2px solid var(--primary-border);border-radius:8px;cursor:pointer;font-size:.85rem;font-weight:600;background:var(--card);color:var(--text);font-family:inherit;transition:.2s}
+.template-option{padding:10px 16px;border:2px solid var(--primary-border);border-radius:8px;cursor:pointer;font-size:.82rem;font-weight:600;background:var(--card);color:var(--text);font-family:inherit;transition:.2s}
 .template-option.active{border-color:var(--primary);background:var(--primary-light);color:var(--primary)}
-.template-option:hover{border-color:var(--primary)}
 .color-swatches{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .color-swatch{width:32px;height:32px;border-radius:50%;cursor:pointer;border:3px solid transparent;transition:.2s}
 .color-swatch.active{border-color:var(--text);transform:scale(1.1)}
-.color-swatch:hover{transform:scale(1.1)}
 #invoicePreview{margin-top:30px;padding:40px;border:1px solid var(--border);border-radius:12px;background:#fff;color:#0f172a;box-shadow:0 4px 20px rgba(0,0,0,0.05)}
-.preview-header{display:flex;justify-content:space-between;border-bottom:3px solid var(--preview-accent,#059669);padding-bottom:20px;margin-bottom:20px;gap:20px;flex-wrap:wrap}
+.preview-header{display:flex;justify-content:space-between;border-bottom:3px solid var(--preview-accent);padding-bottom:20px;margin-bottom:20px;gap:20px;flex-wrap:wrap}
 .preview-logo{max-height:70px;margin-bottom:10px;display:block}
-.preview-title{font-size:2rem;font-weight:900;color:var(--preview-accent,#059669);margin-bottom:4px}
+.preview-title{font-size:2rem;font-weight:900;color:var(--preview-accent);margin-bottom:4px}
 .preview-company{font-size:1.3rem;font-weight:800;color:#0f172a}
-.preview-meta{text-align:right;font-size:.9rem;line-height:1.8}
-.preview-meta strong{color:var(--preview-accent,#059669)}
-.bill-to{margin:20px 0;padding:15px;background:#f8fafc;border-left:4px solid var(--preview-accent,#059669);border-radius:6px}
+.preview-meta{text-align:right;font-size:.88rem;line-height:1.8}
+.preview-meta strong{color:var(--preview-accent)}
+.bill-to{margin:20px 0;padding:15px;background:#f8fafc;border-left:4px solid var(--preview-accent);border-radius:6px}
 .items-table{width:100%;border-collapse:collapse;margin-top:15px}
-.items-table th{background:var(--preview-accent,#059669);color:#fff;padding:10px;text-align:left;font-size:.85rem;font-weight:700}
+.items-table th{background:var(--preview-accent);color:#fff;padding:9px;text-align:left;font-size:.8rem;font-weight:700}
 .items-table th:last-child,.items-table td:last-child{text-align:right}
-.items-table td{padding:10px;border-bottom:1px solid #e2e8f0;font-size:.9rem}
+.items-table td{padding:9px;border-bottom:1px solid #e2e8f0;font-size:.86rem}
 .items-table tr:nth-child(even){background:#f8fafc}
 .preview-totals{margin-top:20px;display:flex;justify-content:flex-end}
 .totals-table{min-width:280px}
-.totals-table tr td{padding:6px 12px;font-size:.9rem}
-.totals-table tr:last-child{font-size:1.15rem;font-weight:800;color:var(--preview-accent,#059669);border-top:2px solid var(--preview-accent,#059669);padding-top:10px}
+.totals-table tr td{padding:6px 12px;font-size:.88rem}
+.totals-table tr:last-child{font-size:1.12rem;font-weight:800;color:var(--preview-accent);border-top:2px solid var(--preview-accent);padding-top:10px}
 .totals-table tr td:last-child{text-align:right;font-weight:700}
-.amount-words{margin-top:15px;padding:10px;background:#fffbeb;border-radius:6px;font-size:.85rem;font-style:italic;color:#92400e}
+.amount-words{margin-top:15px;padding:10px;background:#fffbeb;border-radius:6px;font-size:.82rem;font-style:italic;color:#92400e}
 .qr-section{margin-top:20px;display:flex;gap:15px;align-items:center;padding:15px;background:#f0fdf4;border-radius:8px;border:1px dashed #86efac}
 .qr-section img{width:100px;height:100px;border-radius:4px}
-.qr-section .qr-info{font-size:.85rem;color:#065f46}
+.qr-section .qr-info{font-size:.82rem;color:#065f46}
 .signature-section{margin-top:30px;display:flex;justify-content:space-between;align-items:flex-end;padding-top:20px;border-top:1px solid #e2e8f0}
-.terms-section{margin-top:20px;padding:15px;background:#f8fafc;border-radius:8px;font-size:.82rem;color:#64748b}
-.note{background:var(--primary-light);padding:16px;border-radius:10px;margin-top:20px;font-size:.9rem;color:var(--primary)}
+.terms-section{margin-top:20px;padding:15px;background:#f8fafc;border-radius:8px;font-size:.8rem;color:#64748b}
+.note{background:var(--primary-light);padding:16px;border-radius:10px;margin-top:20px;font-size:.88rem;color:var(--primary)}
 .action-bar{position:sticky;bottom:0;background:var(--card);padding:15px;margin:20px -30px -30px;border-radius:0 0 16px 16px;display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--border);z-index:10}
 .action-bar .btn{margin:0}
 .history-list{max-height:400px;overflow-y:auto}
 .history-item{display:flex;justify-content:space-between;align-items:center;padding:12px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;gap:10px;flex-wrap:wrap}
 .history-item:hover{background:var(--primary-light)}
 .history-item .info{flex:1;min-width:200px}
-.history-item .inv-num{font-weight:700;color:var(--primary);font-size:.9rem}
-.history-item .inv-client{font-size:.85rem;color:var(--muted)}
-.history-item .inv-amount{font-weight:700;font-size:.95rem}
+.history-item .inv-num{font-weight:700;color:var(--primary);font-size:.88rem}
+.history-item .inv-client{font-size:.82rem;color:var(--muted)}
+.history-item .inv-amount{font-weight:700;font-size:.92rem}
 .history-item .inv-actions{display:flex;gap:5px}
-.status-badge{padding:3px 10px;border-radius:12px;font-size:.72rem;font-weight:700;white-space:nowrap}
+.status-badge{padding:3px 10px;border-radius:12px;font-size:.7rem;font-weight:700;white-space:nowrap}
 .status-draft{background:#f1f5f9;color:#64748b}
 .status-sent{background:#dbeafe;color:#1e40af}
 .status-paid{background:#d1fae5;color:#065f46}
 .status-overdue{background:#fee2e2;color:#991b1b}
 .empty-state{text-align:center;padding:30px;color:var(--muted)}
 .empty-state .icon{font-size:3rem;margin-bottom:10px}
-.toast{position:fixed;bottom:20px;right:20px;background:var(--success);color:#fff;padding:14px 20px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.2);transform:translateY(100px);opacity:0;transition:.3s;z-index:1000;font-weight:600;font-size:.9rem}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--success);color:#fff;padding:14px 20px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.2);transform:translateY(100px);opacity:0;transition:.3s;z-index:1000;font-weight:600;font-size:.88rem}
 .toast.show{transform:translateY(0);opacity:1}
 .toast.error{background:var(--danger)}
-.tax-mode-tabs{display:flex;gap:6px;margin:8px 0}
-.tax-mode-tabs button{padding:6px 12px;border-radius:6px;border:2px solid var(--primary-border);background:var(--card);color:var(--muted);font-size:.78rem;font-weight:700;cursor:pointer;font-family:inherit}
+.tax-mode-tabs{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
+.tax-mode-tabs button{padding:6px 12px;border-radius:6px;border:2px solid var(--primary-border);background:var(--card);color:var(--muted);font-size:.76rem;font-weight:700;cursor:pointer;font-family:inherit}
 .tax-mode-tabs button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
 .faq-section{margin-top:40px;border-top:1px solid var(--border);padding-top:30px}
 .faq-section h2{color:var(--primary);font-size:1.4rem;margin-bottom:16px}
 .faq-item{background:var(--bg);padding:18px 20px;border-radius:12px;margin-bottom:12px;border-left:4px solid var(--primary)}
-.faq-item h3{color:var(--text);font-size:1rem;margin-bottom:6px;font-weight:700}
-.faq-item p{color:var(--muted);font-size:.9rem;line-height:1.6}
+.faq-item h3{color:var(--text);font-size:.98rem;margin-bottom:6px;font-weight:700}
+.faq-item p{color:var(--muted);font-size:.88rem;line-height:1.6}
 .interlink{margin-top:30px;background:var(--bg);padding:24px;border-radius:12px}
 .interlink h2{color:var(--primary);font-size:1.2rem;margin-bottom:16px}
 .interlink-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
-.interlink-grid a{display:block;background:var(--card);padding:12px 16px;border-radius:8px;text-decoration:none;color:var(--text);font-weight:600;font-size:.88rem;border-left:3px solid var(--primary);transition:.2s}
+.interlink-grid a{display:block;background:var(--card);padding:12px 16px;border-radius:8px;text-decoration:none;color:var(--text);font-weight:600;font-size:.86rem;border-left:3px solid var(--primary);transition:.2s}
 .interlink-grid a:hover{transform:translateX(4px);box-shadow:0 4px 12px rgba(0,0,0,0.08)}
-@media(max-width:700px){
-  .row,.row3,.row4{grid-template-columns:1fr}
+.client-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:var(--primary-light);border:1px solid var(--primary-border);border-radius:20px;font-size:.8rem;font-weight:600;cursor:pointer;margin:4px 4px 0 0;transition:.2s}
+.client-chip:hover{background:var(--primary);color:#fff}
+.client-chip .x{font-weight:900;margin-left:4px}
+.payment-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-bottom:6px;align-items:end}
+.payment-row input{padding:7px;font-size:.84rem}
+.undo-bar{display:flex;gap:6px;margin-top:8px}
+.undo-bar button{padding:4px 10px;font-size:.74rem;border-radius:6px;border:1px solid var(--primary-border);background:var(--card);color:var(--muted);cursor:pointer;font-family:inherit}
+.undo-bar button:hover{color:var(--primary);border-color:var(--primary)}
+@media(max-width:800px){
+  .row,.row3{grid-template-columns:1fr}
   .item-row{grid-template-columns:1fr}
   .preview-header{flex-direction:column}
   .preview-meta{text-align:left}
@@ -153,7 +147,7 @@ textarea{resize:vertical;min-height:70px}
 @media print{
   body{background:#fff;padding:0}
   .container{box-shadow:none;padding:0}
-  .section-tabs,.action-bar,.note,.faq-section,.interlink,#editorSections,.template-selector,.color-swatches{display:none !important}
+  .section-tabs,.action-bar,.note,.faq-section,.interlink,#editorSections,.template-selector,.color-swatches,.undo-bar{display:none !important}
   #invoicePreview{border:none;box-shadow:none;padding:20px}
 }
 </style>
@@ -161,7 +155,7 @@ textarea{resize:vertical;min-height:70px}
 <body>
 <div class="container">
 <h1>🧾 Advanced Invoice Generator</h1>
-<p class="subtitle">GST/CGST/SGST, UPI QR, multi-currency, advance tracking, history. No watermark, no signup, unlimited. 100% browser-based.</p>
+<p class="subtitle">GST/CGST/SGST/IGST, HSN/SAC, UPI QR, 50+ currencies, client profiles, quotations, credit notes, partial payments. No watermark, no signup, unlimited. 100% browser-based.</p>
 
 <div class="section-tabs">
 <button class="s-tab active" data-panel="business" onclick="switchPanel('business', this)">🏢 Business</button>
@@ -170,6 +164,7 @@ textarea{resize:vertical;min-height:70px}
 <button class="s-tab" data-panel="tax" onclick="switchPanel('tax', this)">💰 Tax & Discount</button>
 <button class="s-tab" data-panel="payment" onclick="switchPanel('payment', this)">💳 Payment</button>
 <button class="s-tab" data-panel="design" onclick="switchPanel('design', this)">🎨 Design</button>
+<button class="s-tab" data-panel="clients" onclick="switchPanel('clients', this)">👥 Clients</button>
 <button class="s-tab" data-panel="history" onclick="switchPanel('history', this)">📚 History</button>
 </div>
 
@@ -185,6 +180,29 @@ textarea{resize:vertical;min-height:70px}
     <div class="row">
       <div><label>Email</label><input type="email" id="companyEmail" placeholder="you@business.com" oninput="schedulePreview()"></div>
       <div><label>Phone</label><input type="tel" id="companyPhone" placeholder="+91 98765 43210" oninput="schedulePreview()"></div>
+    </div>
+    <div class="row">
+      <div><label>State (for GST Place of Supply)</label>
+        <select id="companyState" onchange="schedulePreview()">
+          <option value="">Select State</option>
+          <option value="Maharashtra">Maharashtra (27)</option>
+          <option value="Delhi">Delhi (07)</option>
+          <option value="Karnataka">Karnataka (29)</option>
+          <option value="Tamil Nadu">Tamil Nadu (33)</option>
+          <option value="Gujarat">Gujarat (24)</option>
+          <option value="West Bengal">West Bengal (19)</option>
+          <option value="Uttar Pradesh">Uttar Pradesh (09)</option>
+          <option value="Rajasthan">Rajasthan (08)</option>
+          <option value="Telangana">Telangana (36)</option>
+          <option value="Kerala">Kerala (32)</option>
+        </select>
+      </div>
+      <div><label>Business Type</label>
+        <select id="businessType" onchange="schedulePreview()">
+          <option value="regular">Regular (Tax Invoice)</option>
+          <option value="composition">Composition (Bill of Supply)</option>
+        </select>
+      </div>
     </div>
     <label>Logo (optional)</label>
     <input type="file" id="logoInput" accept="image/*">
@@ -203,6 +221,31 @@ textarea{resize:vertical;min-height:70px}
     <div class="row">
       <div><label>Client Email</label><input type="email" id="clientEmail" placeholder="client@example.com" oninput="schedulePreview()"></div>
       <div><label>Client Phone</label><input type="tel" id="clientPhone" placeholder="+91..." oninput="schedulePreview()"></div>
+    </div>
+    <div class="row">
+      <div><label>Client State (Place of Supply)</label>
+        <select id="clientState" onchange="schedulePreview()">
+          <option value="">Select State</option>
+          <option value="Maharashtra">Maharashtra (27)</option>
+          <option value="Delhi">Delhi (07)</option>
+          <option value="Karnataka">Karnataka (29)</option>
+          <option value="Tamil Nadu">Tamil Nadu (33)</option>
+          <option value="Gujarat">Gujarat (24)</option>
+          <option value="West Bengal">West Bengal (19)</option>
+          <option value="Uttar Pradesh">Uttar Pradesh (09)</option>
+          <option value="Rajasthan">Rajasthan (08)</option>
+          <option value="Telangana">Telangana (36)</option>
+          <option value="Kerala">Kerala (32)</option>
+        </select>
+      </div>
+      <div><label>Document Type</label>
+        <select id="documentType" onchange="schedulePreview()">
+          <option value="invoice">Tax Invoice</option>
+          <option value="proforma">Proforma Invoice</option>
+          <option value="quotation">Quotation</option>
+          <option value="credit-note">Credit Note</option>
+        </select>
+      </div>
     </div>
     <div class="row">
       <div><label>Invoice Number</label><input type="text" id="invoiceNo" value="INV-001" oninput="schedulePreview()"></div>
@@ -233,14 +276,26 @@ textarea{resize:vertical;min-height:70px}
       </div>
       <div><label>PO Number (optional)</label><input type="text" id="poNumber" placeholder="PO-12345" oninput="schedulePreview()"></div>
     </div>
+    <label>Reverse Charge</label>
+    <select id="reverseCharge" onchange="schedulePreview()">
+      <option value="no">No</option>
+      <option value="yes">Yes — Tax payable by recipient</option>
+    </select>
   </div>
 
   <!-- ITEMS -->
   <div class="s-panel" id="panel-items">
-    <label>Items</label>
+    <label>Items (drag to reorder)</label>
     <div class="items-section" id="itemsContainer"></div>
-    <button class="btn btn-outline btn-small" onclick="addItem()">+ Add Item</button>
-    <div class="hint" style="margin-top:10px">Per-item discount supports % or amount (e.g., "10%" or "50").</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-outline btn-small" onclick="addItem()">+ Add Item</button>
+      <button class="btn btn-outline btn-small" onclick="addBlankItem()">+ Add Blank Row</button>
+    </div>
+    <div class="hint" style="margin-top:10px">HSN/SAC code is mandatory for GST invoices (4 digits up to ₹5 Cr turnover, 6 digits above)[citation:6]. Per-item discount supports % or amount.</div>
+    <div class="undo-bar">
+      <button onclick="undo()" id="undoBtn" disabled>↩ Undo</button>
+      <button onclick="redo()" id="redoBtn" disabled>↪ Redo</button>
+    </div>
   </div>
 
   <!-- TAX -->
@@ -257,6 +312,47 @@ textarea{resize:vertical;min-height:70px}
       <option value="CAD">C$ Canadian Dollar (CAD)</option>
       <option value="JPY">¥ Japanese Yen (JPY)</option>
       <option value="CNY">¥ Chinese Yuan (CNY)</option>
+      <option value="CHF">Fr Swiss Franc (CHF)</option>
+      <option value="HKD">HK$ Hong Kong Dollar (HKD)</option>
+      <option value="NZD">NZ$ New Zealand Dollar (NZD)</option>
+      <option value="SEK">kr Swedish Krona (SEK)</option>
+      <option value="NOK">kr Norwegian Krone (NOK)</option>
+      <option value="DKK">kr Danish Krone (DKK)</option>
+      <option value="PLN">zł Polish Zloty (PLN)</option>
+      <option value="CZK">Kč Czech Koruna (CZK)</option>
+      <option value="HUF">Ft Hungarian Forint (HUF)</option>
+      <option value="RON">lei Romanian Leu (RON)</option>
+      <option value="BGN">лв Bulgarian Lev (BGN)</option>
+      <option value="HRK">kn Croatian Kuna (HRK)</option>
+      <option value="RUB">₽ Russian Ruble (RUB)</option>
+      <option value="TRY">₺ Turkish Lira (TRY)</option>
+      <option value="ILS">₪ Israeli Shekel (ILS)</option>
+      <option value="SAR">﷼ Saudi Riyal (SAR)</option>
+      <option value="QAR">﷼ Qatari Riyal (QAR)</option>
+      <option value="KWD">د.ك Kuwaiti Dinar (KWD)</option>
+      <option value="BHD">.د.ب Bahraini Dinar (BHD)</option>
+      <option value="OMR">﷼ Omani Rial (OMR)</option>
+      <option value="EGP">E£ Egyptian Pound (EGP)</option>
+      <option value="ZAR">R South African Rand (ZAR)</option>
+      <option value="NGN">₦ Nigerian Naira (NGN)</option>
+      <option value="KES">KSh Kenyan Shilling (KES)</option>
+      <option value="PKR">₨ Pakistani Rupee (PKR)</option>
+      <option value="BDT">৳ Bangladeshi Taka (BDT)</option>
+      <option value="LKR">Rs Sri Lankan Rupee (LKR)</option>
+      <option value="NPR">₨ Nepalese Rupee (NPR)</option>
+      <option value="IDR">Rp Indonesian Rupiah (IDR)</option>
+      <option value="MYR">RM Malaysian Ringgit (MYR)</option>
+      <option value="THB">฿ Thai Baht (THB)</option>
+      <option value="VND">₫ Vietnamese Dong (VND)</option>
+      <option value="PHP">₱ Philippine Peso (PHP)</option>
+      <option value="KRW">₩ South Korean Won (KRW)</option>
+      <option value="TWD">NT$ Taiwan Dollar (TWD)</option>
+      <option value="BRL">R$ Brazilian Real (BRL)</option>
+      <option value="MXN">Mex$ Mexican Peso (MXN)</option>
+      <option value="ARS">$ Argentine Peso (ARS)</option>
+      <option value="CLP">$ Chilean Peso (CLP)</option>
+      <option value="COP">$ Colombian Peso (COP)</option>
+      <option value="PEN">S/ Peruvian Sol (PEN)</option>
     </select>
 
     <label style="margin-top:15px">Tax Mode</label>
@@ -267,9 +363,7 @@ textarea{resize:vertical;min-height:70px}
       <button data-mode="igst" onclick="setTaxMode('igst', this)">IGST (Inter-state)</button>
     </div>
 
-    <div id="taxInputs" style="margin-top:12px">
-      <!-- Dynamic tax inputs inserted by JS -->
-    </div>
+    <div id="taxInputs" style="margin-top:12px"></div>
 
     <label style="margin-top:15px">Global Discount</label>
     <div class="row">
@@ -290,6 +384,10 @@ textarea{resize:vertical;min-height:70px}
       <option value="nearest" selected>Round to nearest</option>
       <option value="up">Round up</option>
     </select>
+
+    <label style="margin-top:15px">Additional Payments (Partial Payments)</label>
+    <div id="paymentsContainer"></div>
+    <button class="btn btn-outline btn-small" onclick="addPayment()">+ Add Payment</button>
   </div>
 
   <!-- PAYMENT -->
@@ -353,6 +451,24 @@ textarea{resize:vertical;min-height:70px}
       <option value="always">Always</option>
       <option value="never">Never</option>
     </select>
+    <label style="margin-top:20px">Invoice Language</label>
+    <select id="invoiceLanguage" onchange="schedulePreview()">
+      <option value="en" selected>English</option>
+      <option value="hi">हिन्दी (Hindi)</option>
+      <option value="es">Español (Spanish)</option>
+      <option value="de">Deutsch (German)</option>
+      <option value="fr">Français (French)</option>
+      <option value="ar">العربية (Arabic)</option>
+    </select>
+  </div>
+
+  <!-- CLIENTS -->
+  <div class="s-panel" id="panel-clients">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h3 style="font-size:1.1rem;color:var(--primary)">👥 Saved Clients</h3>
+      <button class="btn btn-outline btn-small" onclick="saveCurrentClient()">+ Save Current Client</button>
+    </div>
+    <div id="clientsList" style="margin-top:15px"></div>
   </div>
 
   <!-- HISTORY -->
@@ -364,6 +480,7 @@ textarea{resize:vertical;min-height:70px}
         <button class="btn btn-outline btn-small" onclick="document.getElementById('importFile').click()">📥 Import</button>
         <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
         <button class="btn btn-outline btn-small" onclick="exportCSV()">📊 Export CSV</button>
+        <button class="btn btn-outline btn-small" onclick="exportGSTR1()">🇮🇳 GSTR-1 JSON</button>
         <button class="btn btn-danger btn-small" onclick="clearHistory()">🗑️ Clear All</button>
       </div>
     </div>
@@ -388,18 +505,20 @@ textarea{resize:vertical;min-height:70px}
 <button class="btn btn-outline" onclick="window.print()">🖨️ Print</button>
 <button class="btn btn-outline" onclick="saveInvoice()">💾 Save Invoice</button>
 <button class="btn btn-outline" onclick="shareInvoice()">📤 Share</button>
+<button class="btn btn-outline" onclick="convertToInvoice()">🔄 Convert to Invoice</button>
 <button class="btn btn-danger" onclick="resetForm()">🔄 Reset</button>
 </div>
 
 <section class="faq-section">
 <h2>Frequently Asked Questions</h2>
-<div class="faq-item"><h3>Does it support GST invoices with CGST/SGST/IGST split?</h3><p>Yes. Choose GST mode and enter CGST and SGST separately (or IGST for inter-state). All calculations happen automatically, perfect for Indian businesses.</p></div>
+<div class="faq-item"><h3>Does it support GST invoices with CGST/SGST/IGST split?</h3><p>Yes. Choose GST mode and enter CGST and SGST separately (or IGST for inter-state). HSN/SAC codes, place of supply, and reverse charge are all supported — everything a compliant GST invoice needs under Rule 46[citation:6][citation:14].</p></div>
 <div class="faq-item"><h3>Can I add a UPI QR code for payment?</h3><p>Yes. Enter your UPI ID and a QR code is generated on the invoice. Clients can scan and pay instantly — no payment gateway needed.</p></div>
-<div class="faq-item"><h3>Is there a limit on how many invoices I can create?</h3><p>No. Unlike Zoho Invoice (500/year) or FreshBooks (5 clients), we have zero limits. Create unlimited invoices forever.</p></div>
+<div class="faq-item"><h3>Is there a limit on how many invoices I can create?</h3><p>No. Unlike Zoho Invoice (500/year) or FreshBooks (5 clients), we have zero limits. Create unlimited invoices forever[citation:5].</p></div>
 <div class="faq-item"><h3>Does the PDF have a watermark?</h3><p>No. Our PDFs are completely clean — no "Created with..." watermark. Your invoice looks 100% professional.</p></div>
-<div class="faq-item"><h3>Can I save client details and invoice history?</h3><p>Yes. All invoices auto-save locally. You can save clients, duplicate previous invoices, and manage history — all in your browser, never on our server.</p></div>
+<div class="faq-item"><h3>Can I save client details and invoice history?</h3><p>Yes. Save client profiles, load them with one click, and manage full invoice history — all in your browser, never on our server.</p></div>
 <div class="faq-item"><h3>Does it show amount in words?</h3><p>Yes. Amount is shown in words — both Indian (lakh, crore) and International (million, billion) formats.</p></div>
 <div class="faq-item"><h3>Is my invoice data stored on a server?</h3><p>No. Everything is stored locally in your browser. We never see your client names, amounts, or business details.</p></div>
+<div class="faq-item"><h3>Can I create quotations, proforma invoices, and credit notes?</h3><p>Yes. Switch the document type in the Client tab. You can also convert a quotation directly into a tax invoice with one click.</p></div>
 </section>
 
 <div class="interlink">
@@ -417,18 +536,34 @@ textarea{resize:vertical;min-height:70px}
 
 <div class="toast" id="toast"></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 // ============ STATE ============
-let items = [{desc:'', qty:1, price:0, discount:''}];
+let items = [{desc:'', hsn:'', qty:1, price:0, discount:''}];
 let logoDataUrl = '';
 let signatureDataUrl = '';
 let taxMode = 'none';
 let currentTemplate = 'modern';
 let currentColor = '#059669';
 let invoicesHistory = JSON.parse(localStorage.getItem('ft_invoices') || '[]');
+let savedClients = JSON.parse(localStorage.getItem('ft_clients') || '[]');
+let payments = [];
 let autoSaveTimer = null;
+let undoStack = [], redoStack = [];
+
+// ============ LANGUAGE LABELS ============
+const LABELS = {
+  en: {invoice:'INVOICE', billTo:'Bill To', description:'Description', qty:'Qty', price:'Price', total:'Total', subtotal:'Subtotal', discount:'Discount', tax:'Tax', balanceDue:'Balance Due', amountWords:'Amount in words', scanToPay:'Scan to Pay via UPI', bankDetails:'Bank Details', terms:'Terms & Conditions', authorizedSignatory:'Authorized Signatory', po:'PO', due:'Due', date:'Date', invoiceNo:'Invoice #', gstin:'GSTIN', hsn:'HSN/SAC'},
+  hi: {invoice:'चालान', billTo:'बिल प्राप्तकर्ता', description:'विवरण', qty:'मात्रा', price:'मूल्य', total:'कुल', subtotal:'उप-योग', discount:'छूट', tax:'कर', balanceDue:'शेष राशि', amountWords:'राशि शब्दों में', scanToPay:'UPI से भुगतान करें', bankDetails:'बैंक विवरण', terms:'नियम एवं शर्तें', authorizedSignatory:'अधिकृत हस्ताक्षरकर्ता', po:'PO', due:'देय', date:'दिनांक', invoiceNo:'चालान #', gstin:'GSTIN', hsn:'HSN/SAC'},
+  es: {invoice:'FACTURA', billTo:'Facturar a', description:'Descripción', qty:'Cant.', price:'Precio', total:'Total', subtotal:'Subtotal', discount:'Descuento', tax:'Impuesto', balanceDue:'Saldo Pendiente', amountWords:'Importe en palabras', scanToPay:'Escanear para pagar por UPI', bankDetails:'Datos Bancarios', terms:'Términos y Condiciones', authorizedSignatory:'Firma Autorizada', po:'PO', due:'Vence', date:'Fecha', invoiceNo:'Factura #', gstin:'GSTIN', hsn:'HSN/SAC'},
+  de: {invoice:'RECHNUNG', billTo:'Rechnung an', description:'Beschreibung', qty:'Menge', price:'Preis', total:'Gesamt', subtotal:'Zwischensumme', discount:'Rabatt', tax:'Steuer', balanceDue:'Restbetrag', amountWords:'Betrag in Worten', scanToPay:'Zum Bezahlen per UPI scannen', bankDetails:'Bankverbindung', terms:'AGB', authorizedSignatory:'Unterschrift', po:'PO', due:'Fällig', date:'Datum', invoiceNo:'Rechnung #', gstin:'GSTIN', hsn:'HSN/SAC'},
+  fr: {invoice:'FACTURE', billTo:'Facturer à', description:'Description', qty:'Qté', price:'Prix', total:'Total', subtotal:'Sous-total', discount:'Remise', tax:'Taxe', balanceDue:'Solde Dû', amountWords:'Montant en lettres', scanToPay:'Scanner pour payer par UPI', bankDetails:'Coordonnées Bancaires', terms:'Conditions Générales', authorizedSignatory:'Signature Autorisée', po:'PO', due:'Échéance', date:'Date', invoiceNo:'Facture #', gstin:'GSTIN', hsn:'HSN/SAC'},
+  ar: {invoice:'فاتورة', billTo:'فاتورة إلى', description:'الوصف', qty:'الكمية', price:'السعر', total:'الإجمالي', subtotal:'المجموع الفرعي', discount:'خصم', tax:'ضريبة', balanceDue:'الرصيد المستحق', amountWords:'المبلغ بالكلمات', scanToPay:'امسح للدفع عبر UPI', bankDetails:'تفاصيل البنك', terms:'الشروط والأحكام', authorizedSignatory:'التوقيع المعتمد', po:'PO', due:'مستحق', date:'التاريخ', invoiceNo:'فاتورة #', gstin:'GSTIN', hsn:'HSN/SAC'}
+};
+
+function getLabels() {
+  const lang = document.getElementById('invoiceLanguage')?.value || 'en';
+  return LABELS[lang] || LABELS.en;
+}
 
 // ============ INIT ============
 document.getElementById('invoiceDate').valueAsDate = new Date();
@@ -436,6 +571,7 @@ applyTerms();
 renderItems();
 setTaxMode('none', document.querySelector('[data-mode="none"]'));
 loadFromStorage();
+renderClients();
 setTimeout(() => generateInvoice(), 100);
 
 // ============ PANEL SWITCHING ============
@@ -445,6 +581,11 @@ function switchPanel(name, btn) {
   btn.classList.add('active');
   document.getElementById('panel-' + name).classList.add('active');
   if(name === 'history') renderHistory();
+  if(name === 'clients') renderClients();
+  // GSAP animation
+  if(typeof gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    gsap.fromTo('#panel-' + name, {opacity:0, y:15}, {opacity:1, y:0, duration:0.35, ease:'power2.out'});
+  }
 }
 
 // ============ ITEMS ============
@@ -453,13 +594,37 @@ function renderItems() {
   container.innerHTML = items.map((item, i) => `
     <div class="item-row" data-index="${i}">
       <input placeholder="Description" value="${escapeHtml(item.desc)}" oninput="updateItem(${i},'desc',this.value)">
+      <input placeholder="HSN/SAC" value="${escapeHtml(item.hsn||'')}" oninput="updateItem(${i},'hsn',this.value)" style="font-size:.78rem">
       <input type="number" placeholder="Qty" value="${item.qty}" min="0" step="any" oninput="updateItem(${i},'qty',parseFloat(this.value)||0)">
       <input type="number" placeholder="Price" value="${item.price}" min="0" step="any" oninput="updateItem(${i},'price',parseFloat(this.value)||0)">
-      <input placeholder="Disc (10% / 50)" value="${escapeHtml(item.discount)}" oninput="updateItem(${i},'discount',this.value)">
+      <input placeholder="Disc" value="${escapeHtml(item.discount)}" oninput="updateItem(${i},'discount',this.value)" style="font-size:.78rem">
       <span class="item-total" id="item-total-${i}">${formatAmount(calcLineTotal(item))}</span>
       <button class="btn btn-icon" onclick="removeItem(${i})" title="Remove">✕</button>
     </div>
   `).join('');
+  initSortable();
+}
+
+function initSortable() {
+  const container = document.getElementById('itemsContainer');
+  if(container._sortable) container._sortable.destroy();
+  if(typeof Sortable !== 'undefined') {
+    container._sortable = Sortable.create(container, {
+      animation: 150,
+      handle: '.item-row',
+      onEnd: function() {
+        const rows = container.querySelectorAll('.item-row');
+        const newItems = [];
+        rows.forEach(row => {
+          const idx = parseInt(row.dataset.index);
+          if(!isNaN(idx) && items[idx]) newItems.push(items[idx]);
+        });
+        items = newItems;
+        renderItems();
+        schedulePreview();
+      }
+    });
+  }
 }
 
 function updateItem(i, field, val) {
@@ -469,16 +634,31 @@ function updateItem(i, field, val) {
 }
 
 function addItem() {
-  items.push({desc:'', qty:1, price:0, discount:''});
+  items.push({desc:'', hsn:'', qty:1, price:0, discount:''});
+  renderItems();
+  schedulePreview();
+  animateNewRow();
+}
+
+function addBlankItem() {
+  items.push({desc:'', hsn:'', qty:1, price:0, discount:''});
   renderItems();
   schedulePreview();
 }
 
 function removeItem(i) {
-  if(items.length === 1) { items[0] = {desc:'', qty:1, price:0, discount:''}; }
+  if(items.length === 1) { items[0] = {desc:'', hsn:'', qty:1, price:0, discount:''}; }
   else items.splice(i, 1);
   renderItems();
   schedulePreview();
+}
+
+function animateNewRow() {
+  if(typeof gsap !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const rows = document.querySelectorAll('.item-row');
+    const last = rows[rows.length - 1];
+    if(last) gsap.from(last, {x:-30, opacity:0, duration:0.35, ease:'back.out'});
+  }
 }
 
 function calcLineTotal(item) {
@@ -498,6 +678,35 @@ function escapeHtml(s) {
   return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
+// ============ UNDO/REDO ============
+function pushUndo() {
+  undoStack.push(JSON.stringify(items));
+  if(undoStack.length > 30) undoStack.shift();
+  redoStack = [];
+  updateUndoButtons();
+}
+function undo() {
+  if(!undoStack.length) return;
+  redoStack.push(JSON.stringify(items));
+  items = JSON.parse(undoStack.pop());
+  renderItems();
+  schedulePreview();
+  updateUndoButtons();
+}
+function redo() {
+  if(!redoStack.length) return;
+  undoStack.push(JSON.stringify(items));
+  items = JSON.parse(redoStack.pop());
+  renderItems();
+  schedulePreview();
+  updateUndoButtons();
+}
+function updateUndoButtons() {
+  const u = document.getElementById('undoBtn'), r = document.getElementById('redoBtn');
+  if(u) u.disabled = !undoStack.length;
+  if(r) r.disabled = !redoStack.length;
+}
+
 // ============ TAX MODE ============
 function setTaxMode(mode, btn) {
   taxMode = mode;
@@ -514,6 +723,23 @@ function setTaxMode(mode, btn) {
     container.innerHTML = '<div class="row"><div><label>IGST (%)</label><input type="number" id="igstRate" value="18" oninput="schedulePreview()"></div></div>';
   }
   schedulePreview();
+}
+
+// ============ PAYMENTS ============
+function addPayment() {
+  payments.push({date: new Date().toISOString().split('T')[0], amount: 0, method: 'UPI'});
+  renderPayments();
+  schedulePreview();
+}
+function renderPayments() {
+  const c = document.getElementById('paymentsContainer');
+  c.innerHTML = payments.map((p, i) => `
+    <div class="payment-row">
+      <input type="date" value="${p.date}" oninput="payments[${i}].date=this.value;schedulePreview()">
+      <input type="number" placeholder="Amount" value="${p.amount}" oninput="payments[${i}].amount=parseFloat(this.value)||0;schedulePreview()">
+      <button class="btn btn-icon" onclick="payments.splice(${i},1);renderPayments();schedulePreview()">✕</button>
+    </div>
+  `).join('');
 }
 
 // ============ PAYMENT TERMS ============
@@ -570,7 +796,8 @@ function setColor(c, el) {
 // ============ FORMATTING ============
 function getCurrencySymbol() {
   const cur = document.getElementById('currency').value;
-  return {INR:'₹',USD:'$',EUR:'€',GBP:'£',AED:'د.إ',SGD:'S$',AUD:'A$',CAD:'C$',JPY:'¥',CNY:'¥'}[cur] || cur;
+  const map = {INR:'₹',USD:'$',EUR:'€',GBP:'£',AED:'د.إ',SGD:'S$',AUD:'A$',CAD:'C$',JPY:'¥',CNY:'¥',CHF:'Fr',HKD:'HK$',NZD:'NZ$',SEK:'kr',NOK:'kr',DKK:'kr',PLN:'zł',CZK:'Kč',HUF:'Ft',RON:'lei',BGN:'лв',HRK:'kn',RUB:'₽',TRY:'₺',ILS:'₪',SAR:'﷼',QAR:'﷼',KWD:'د.ك',BHD:'.د.ب',OMR:'﷼',EGP:'E£',ZAR:'R',NGN:'₦',KES:'KSh',PKR:'₨',BDT:'৳',LKR:'Rs',NPR:'₨',IDR:'Rp',MYR:'RM',THB:'฿',VND:'₫',PHP:'₱',KRW:'₩',TWD:'NT$',BRL:'R$',MXN:'Mex$',ARS:'$',CLP:'$',COP:'$',PEN:'S/'};
+  return map[cur] || cur;
 }
 
 function formatAmount(num) {
@@ -605,20 +832,10 @@ function formatDate(d) {
 // ============ AMOUNT IN WORDS ============
 const ONES = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
 const TENS = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
-
-function twoDigits(n) {
-  if(n < 20) return ONES[n];
-  return TENS[Math.floor(n/10)] + (n%10 ? ' ' + ONES[n%10] : '');
-}
-
-function threeDigits(n) {
-  if(n < 100) return twoDigits(n);
-  return ONES[Math.floor(n/100)] + ' Hundred' + (n%100 ? ' ' + twoDigits(n%100) : '');
-}
-
+function twoDigits(n) { if(n < 20) return ONES[n]; return TENS[Math.floor(n/10)] + (n%10 ? ' ' + ONES[n%10] : ''); }
+function threeDigits(n) { if(n < 100) return twoDigits(n); return ONES[Math.floor(n/100)] + ' Hundred' + (n%100 ? ' ' + twoDigits(n%100) : ''); }
 function numberToWordsIndian(num) {
-  num = Math.floor(Math.abs(num));
-  if(num === 0) return 'Zero';
+  num = Math.floor(Math.abs(num)); if(num === 0) return 'Zero';
   const parts = [];
   const crore = Math.floor(num / 10000000); num %= 10000000;
   const lakh = Math.floor(num / 100000); num %= 100000;
@@ -630,22 +847,17 @@ function numberToWordsIndian(num) {
   if(hundreds) parts.push(threeDigits(hundreds));
   return parts.join(' ');
 }
-
 function numberToWordsInternational(num) {
-  num = Math.floor(Math.abs(num));
-  if(num === 0) return 'Zero';
+  num = Math.floor(Math.abs(num)); if(num === 0) return 'Zero';
   const units = ['','Thousand','Million','Billion','Trillion'];
-  const parts = [];
-  let i = 0;
+  const parts = []; let i = 0;
   while(num > 0) {
     const chunk = num % 1000;
     if(chunk) parts.unshift(threeDigits(chunk) + (units[i] ? ' ' + units[i] : ''));
-    num = Math.floor(num / 1000);
-    i++;
+    num = Math.floor(num / 1000); i++;
   }
   return parts.join(' ');
 }
-
 function amountInWords(amount) {
   const fmt = document.getElementById('wordsFormat').value;
   if(fmt === 'none') return '';
@@ -664,39 +876,33 @@ function amountInWords(amount) {
 function calcTotals() {
   const subtotal = items.reduce((s, it) => s + calcLineTotal(it), 0);
   let taxParts = [];
-  let totalTaxRate = 0;
   if(taxMode === 'single') {
     const name = document.getElementById('taxName')?.value || 'Tax';
     const rate = parseFloat(document.getElementById('taxRate')?.value) || 0;
     taxParts.push({name, rate, amount: subtotal * rate / 100});
-    totalTaxRate = rate;
   } else if(taxMode === 'gst') {
     const c = parseFloat(document.getElementById('cgstRate')?.value) || 0;
     const s = parseFloat(document.getElementById('sgstRate')?.value) || 0;
     taxParts.push({name:'CGST', rate:c, amount:subtotal*c/100});
     taxParts.push({name:'SGST', rate:s, amount:subtotal*s/100});
-    totalTaxRate = c + s;
   } else if(taxMode === 'igst') {
     const r = parseFloat(document.getElementById('igstRate')?.value) || 0;
     taxParts.push({name:'IGST', rate:r, amount:subtotal*r/100});
-    totalTaxRate = r;
   }
   const taxAmount = taxParts.reduce((s, t) => s + t.amount, 0);
-  
   const discVal = parseFloat(document.getElementById('discountValue')?.value) || 0;
   const discType = document.getElementById('discountType')?.value || 'amount';
   const discountAmount = discType === 'percent' ? subtotal * discVal / 100 : discVal;
-  
   let total = subtotal + taxAmount - discountAmount;
   const roundMode = document.getElementById('roundOff').value;
   let rounded = total;
   if(roundMode === 'nearest') rounded = Math.round(total);
   else if(roundMode === 'up') rounded = Math.ceil(total);
-  
   const advance = parseFloat(document.getElementById('advancePaid')?.value) || 0;
-  const balance = rounded - advance;
-  
-  return {subtotal, taxParts, taxAmount, discountAmount, total, rounded, advance, balance, roundOff: rounded - total};
+  const extraPayments = payments.reduce((s, p) => s + (p.amount || 0), 0);
+  const totalPaid = advance + extraPayments;
+  const balance = rounded - totalPaid;
+  return {subtotal, taxParts, taxAmount, discountAmount, total, rounded, advance, extraPayments, totalPaid, balance, roundOff: rounded - total};
 }
 
 // ============ PREVIEW ============
@@ -707,6 +913,7 @@ function schedulePreview() {
 
 function generateInvoice() {
   const t = calcTotals();
+  const L = getLabels();
   const company = document.getElementById('companyName').value || 'Your Business';
   const client = document.getElementById('clientName').value || 'Client';
   const clientAddr = document.getElementById('clientAddress').value;
@@ -715,7 +922,11 @@ function generateInvoice() {
   const dueDate = formatDate(document.getElementById('dueDate').value);
   const status = document.getElementById('invoiceStatus').value;
   const poNum = document.getElementById('poNumber').value;
-  const sym = getCurrencySymbol();
+  const docType = document.getElementById('documentType').value;
+  const bizType = document.getElementById('businessType').value;
+  const revCharge = document.getElementById('reverseCharge').value;
+  const companyState = document.getElementById('companyState').value;
+  const clientState = document.getElementById('clientState').value;
   
   document.documentElement.style.setProperty('--preview-accent', currentColor);
   
@@ -728,12 +939,16 @@ function generateInvoice() {
   const clientEmail = document.getElementById('clientEmail').value;
   const clientPhone = document.getElementById('clientPhone').value;
   
+  const docTitle = docType === 'invoice' ? (bizType === 'composition' ? 'BILL OF SUPPLY' : L.invoice) :
+                   docType === 'proforma' ? 'PROFORMA INVOICE' :
+                   docType === 'quotation' ? 'QUOTATION' : 'CREDIT NOTE';
+  
   const itemsHtml = items.filter(it => it.desc || it.price).map((it, i) => {
     const lineTotal = calcLineTotal(it);
     const disc = parseDiscount(it.discount, (it.qty||0)*(it.price||0));
     return `<tr>
       <td>${i+1}</td>
-      <td>${escapeHtml(it.desc) || '—'}${disc > 0 ? `<div style="font-size:.75rem;color:#64748b">Discount: -${formatAmount(disc)}</div>` : ''}</td>
+      <td>${escapeHtml(it.desc) || '—'}${it.hsn ? `<div style="font-size:.7rem;color:#64748b">HSN/SAC: ${escapeHtml(it.hsn)}</div>` : ''}${disc > 0 ? `<div style="font-size:.72rem;color:#64748b">Discount: -${formatAmount(disc)}</div>` : ''}</td>
       <td>${it.qty}</td>
       <td style="text-align:right">${formatAmount(it.price)}</td>
       <td style="text-align:right">${formatAmount(lineTotal)}</td>
@@ -744,116 +959,108 @@ function generateInvoice() {
     `<tr><td>${tp.name} (${tp.rate}%)</td><td>${formatAmount(tp.amount)}</td></tr>`
   ).join('');
   
-  const discRowHtml = t.discountAmount > 0 ? 
-    `<tr><td>Discount</td><td>-${formatAmount(t.discountAmount)}</td></tr>` : '';
-  const roundRowHtml = t.roundOff !== 0 ? 
-    `<tr><td>Round Off</td><td>${t.roundOff > 0 ? '+' : ''}${formatAmount(t.roundOff)}</td></tr>` : '';
-  const advanceRowHtml = t.advance > 0 ? 
-    `<tr><td>Advance Paid</td><td>-${formatAmount(t.advance)}</td></tr>` : '';
+  const discRowHtml = t.discountAmount > 0 ? `<tr><td>${L.discount}</td><td>-${formatAmount(t.discountAmount)}</td></tr>` : '';
+  const roundRowHtml = t.roundOff !== 0 ? `<tr><td>Round Off</td><td>${t.roundOff > 0 ? '+' : ''}${formatAmount(t.roundOff)}</td></tr>` : '';
+  const advanceRowHtml = t.totalPaid > 0 ? `<tr><td>Paid</td><td>-${formatAmount(t.totalPaid)}</td></tr>` : '';
   
-  // QR Code
   const upiId = document.getElementById('upiId').value;
   const showQrMode = document.getElementById('showQr').value;
   let qrHtml = '';
   if((showQrMode === 'always' || (showQrMode === 'auto' && upiId)) && upiId && t.balance > 0) {
-    const upiUrl = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(company)}&am=${t.balance.toFixed(2)}&cu=INR&tn=${encodeURIComponent('Invoice ' + invNo)}`;
     qrHtml = `<div class="qr-section">
       <div id="qrcode"></div>
-      <div class="qr-info">
-        <strong>💳 Scan to Pay via UPI</strong><br>
-        UPI ID: ${escapeHtml(upiId)}<br>
-        Amount: ${formatAmount(t.balance)}
-      </div>
+      <div class="qr-info"><strong>💳 ${L.scanToPay}</strong><br>UPI ID: ${escapeHtml(upiId)}<br>Amount: ${formatAmount(t.balance)}</div>
     </div>`;
   }
   
-  // Bank details
   const bankName = document.getElementById('bankName').value;
   const bankAcct = document.getElementById('bankAccount').value;
   const bankIfsc = document.getElementById('bankIfsc').value;
   const paymentNotes = document.getElementById('paymentNotes').value;
   let bankHtml = '';
   if(bankName || bankAcct || bankIfsc) {
-    bankHtml = `<div class="terms-section">
-      <strong>🏦 Bank Details</strong><br>
-      ${bankName ? `Bank: ${escapeHtml(bankName)}<br>` : ''}
-      ${bankAcct ? `A/C: ${escapeHtml(bankAcct)}<br>` : ''}
-      ${bankIfsc ? `IFSC: ${escapeHtml(bankIfsc)}<br>` : ''}
-      ${paymentNotes ? `<br><em>${escapeHtml(paymentNotes)}</em>` : ''}
-    </div>`;
+    bankHtml = `<div class="terms-section"><strong>🏦 ${L.bankDetails}</strong><br>${bankName ? `Bank: ${escapeHtml(bankName)}<br>` : ''}${bankAcct ? `A/C: ${escapeHtml(bankAcct)}<br>` : ''}${bankIfsc ? `IFSC: ${escapeHtml(bankIfsc)}<br>` : ''}${paymentNotes ? `<br><em>${escapeHtml(paymentNotes)}</em>` : ''}</div>`;
   }
   
   const terms = document.getElementById('termsConditions').value;
-  const termsHtml = terms ? `<div class="terms-section"><strong>📋 Terms & Conditions</strong><br>${escapeHtml(terms).replace(/\n/g, '<br>')}</div>` : '';
+  const termsHtml = terms ? `<div class="terms-section"><strong>📋 ${L.terms}</strong><br>${escapeHtml(terms).replace(/\n/g, '<br>')}</div>` : '';
   
   const sigHtml = signatureDataUrl ? 
-    `<div style="text-align:center"><img src="${signatureDataUrl}" style="max-height:50px"><br><small>Authorized Signatory</small></div>` : 
-    `<div style="text-align:center"><div style="border-top:1px solid #ccc;width:200px;margin:40px auto 4px"></div><small>Authorized Signatory</small></div>`;
+    `<div style="text-align:center"><img src="${signatureDataUrl}" style="max-height:50px"><br><small>${L.authorizedSignatory}</small></div>` : 
+    `<div style="text-align:center"><div style="border-top:1px solid #ccc;width:200px;margin:40px auto 4px"></div><small>${L.authorizedSignatory}</small></div>`;
   
   const wordsHtml = amountInWords(t.balance > 0 ? t.balance : t.rounded);
   
-  const statusBadge = `<span class="status-badge status-${status}" style="display:inline-block;padding:4px 12px;border-radius:12px;font-size:.75rem;font-weight:700;background:${{draft:'#f1f5f9',sent:'#dbeafe',paid:'#d1fae5',overdue:'#fee2e2'}[status]};color:${{draft:'#64748b',sent:'#1e40af',paid:'#065f46',overdue:'#991b1b'}[status]}">${status.toUpperCase()}</span>`;
+  const statusBadge = `<span class="status-badge status-${status}" style="display:inline-block;padding:4px 12px;border-radius:12px;font-size:.72rem;font-weight:700;background:${{draft:'#f1f5f9',sent:'#dbeafe',paid:'#d1fae5',overdue:'#fee2e2'}[status]};color:${{draft:'#64748b',sent:'#1e40af',paid:'#065f46',overdue:'#991b1b'}[status]}">${status.toUpperCase()}</span>`;
+  
+  const placeOfSupplyHtml = (clientState && companyState && clientState !== companyState && taxMode !== 'none') ? 
+    `<div style="margin-top:8px;font-size:.82rem;color:#64748b"><strong>Place of Supply:</strong> ${escapeHtml(clientState)} (Inter-state — IGST applicable)</div>` : '';
+  
+  const revChargeHtml = revCharge === 'yes' ? 
+    `<div style="margin-top:8px;font-size:.82rem;color:#991b1b"><strong>Reverse Charge:</strong> Yes — Tax payable by recipient</div>` : '';
   
   const html = `
     <div class="preview-header">
       <div>
         ${logoHtml}
         <div class="preview-company">${escapeHtml(company)}</div>
-        ${companyAddr ? `<div style="font-size:.85rem;color:#64748b;white-space:pre-line">${escapeHtml(companyAddr)}</div>` : ''}
-        ${companyEmail ? `<div style="font-size:.85rem;color:#64748b">✉ ${escapeHtml(companyEmail)}</div>` : ''}
-        ${companyPhone ? `<div style="font-size:.85rem;color:#64748b">📞 ${escapeHtml(companyPhone)}</div>` : ''}
-        ${companyTaxId ? `<div style="font-size:.85rem;color:#64748b">GSTIN: ${escapeHtml(companyTaxId)}</div>` : ''}
+        ${companyAddr ? `<div style="font-size:.82rem;color:#64748b;white-space:pre-line">${escapeHtml(companyAddr)}</div>` : ''}
+        ${companyEmail ? `<div style="font-size:.82rem;color:#64748b">✉ ${escapeHtml(companyEmail)}</div>` : ''}
+        ${companyPhone ? `<div style="font-size:.82rem;color:#64748b">📞 ${escapeHtml(companyPhone)}</div>` : ''}
+        ${companyTaxId ? `<div style="font-size:.82rem;color:#64748b">GSTIN: ${escapeHtml(companyTaxId)}</div>` : ''}
+        ${companyState ? `<div style="font-size:.82rem;color:#64748b">State: ${escapeHtml(companyState)}</div>` : ''}
       </div>
       <div class="preview-meta">
-        <div class="preview-title">INVOICE</div>
+        <div class="preview-title">${docTitle}</div>
         ${statusBadge}
-        <div style="margin-top:8px"><strong>Invoice #:</strong> ${escapeHtml(invNo)}</div>
-        <div><strong>Date:</strong> ${date}</div>
-        ${dueDate ? `<div><strong>Due:</strong> ${dueDate}</div>` : ''}
-        ${poNum ? `<div><strong>PO:</strong> ${escapeHtml(poNum)}</div>` : ''}
+        <div style="margin-top:8px"><strong>${L.invoiceNo}:</strong> ${escapeHtml(invNo)}</div>
+        <div><strong>${L.date}:</strong> ${date}</div>
+        ${dueDate ? `<div><strong>${L.due}:</strong> ${dueDate}</div>` : ''}
+        ${poNum ? `<div><strong>${L.po}:</strong> ${escapeHtml(poNum)}</div>` : ''}
       </div>
     </div>
     
     <div class="bill-to">
-      <strong>Bill To:</strong><br>
+      <strong>${L.billTo}:</strong><br>
       ${escapeHtml(client)}
-      ${clientAddr ? `<br><span style="font-size:.85rem;color:#64748b;white-space:pre-line">${escapeHtml(clientAddr)}</span>` : ''}
-      ${clientEmail ? `<br><span style="font-size:.85rem;color:#64748b">✉ ${escapeHtml(clientEmail)}</span>` : ''}
-      ${clientPhone ? `<br><span style="font-size:.85rem;color:#64748b">📞 ${escapeHtml(clientPhone)}</span>` : ''}
-      ${clientTaxId ? `<br><span style="font-size:.85rem;color:#64748b">GSTIN: ${escapeHtml(clientTaxId)}</span>` : ''}
+      ${clientAddr ? `<br><span style="font-size:.82rem;color:#64748b;white-space:pre-line">${escapeHtml(clientAddr)}</span>` : ''}
+      ${clientEmail ? `<br><span style="font-size:.82rem;color:#64748b">✉ ${escapeHtml(clientEmail)}</span>` : ''}
+      ${clientPhone ? `<br><span style="font-size:.82rem;color:#64748b">📞 ${escapeHtml(clientPhone)}</span>` : ''}
+      ${clientTaxId ? `<br><span style="font-size:.82rem;color:#64748b">GSTIN: ${escapeHtml(clientTaxId)}</span>` : ''}
+      ${clientState ? `<br><span style="font-size:.82rem;color:#64748b">State: ${escapeHtml(clientState)}</span>` : ''}
+      ${placeOfSupplyHtml}
+      ${revChargeHtml}
     </div>
     
     <table class="items-table">
-      <thead><tr><th>#</th><th>Description</th><th>Qty</th><th style="text-align:right">Price</th><th style="text-align:right">Total</th></tr></thead>
+      <thead><tr><th>#</th><th>${L.description}</th><th>${L.qty}</th><th style="text-align:right">${L.price}</th><th style="text-align:right">${L.total}</th></tr></thead>
       <tbody>${itemsHtml || '<tr><td colspan="5" style="text-align:center;color:#94a3b8;padding:20px">No items added</td></tr>'}</tbody>
     </table>
     
     <div class="preview-totals">
       <table class="totals-table">
-        <tr><td>Subtotal</td><td>${formatAmount(t.subtotal)}</td></tr>
+        <tr><td>${L.subtotal}</td><td>${formatAmount(t.subtotal)}</td></tr>
         ${taxRowsHtml}
         ${discRowHtml}
         ${roundRowHtml}
         ${advanceRowHtml}
-        <tr><td>${t.advance > 0 ? 'Balance Due' : 'Total'}</td><td>${formatAmount(t.balance > 0 ? t.balance : t.rounded)}</td></tr>
+        <tr><td>${t.totalPaid > 0 ? L.balanceDue : L.total}</td><td>${formatAmount(t.balance > 0 ? t.balance : t.rounded)}</td></tr>
       </table>
     </div>
     
-    ${wordsHtml ? `<div class="amount-words"><strong>Amount in words:</strong> ${wordsHtml}</div>` : ''}
-    
+    ${wordsHtml ? `<div class="amount-words"><strong>${L.amountWords}:</strong> ${wordsHtml}</div>` : ''}
     ${qrHtml}
     ${bankHtml}
     ${termsHtml}
     
     <div class="signature-section">
-      <div style="font-size:.8rem;color:#64748b">Generated with freetoolindia.com</div>
+      <div style="font-size:.78rem;color:#64748b">Generated with freetoolindia.com</div>
       ${sigHtml}
     </div>
   `;
   
   document.getElementById('invoicePreview').innerHTML = html;
   
-  // Generate QR code if needed
   if(qrHtml) {
     const qrContainer = document.getElementById('qrcode');
     if(qrContainer) {
@@ -880,6 +1087,66 @@ function downloadPDF() {
   html2pdf().set(opt).from(el).save().then(() => showToast('✅ PDF downloaded!'));
 }
 
+// ============ CLIENT PROFILES ============
+function saveCurrentClient() {
+  const name = document.getElementById('clientName').value;
+  if(!name) { showToast('⚠️ Enter client name first', true); return; }
+  const client = {
+    id: Date.now(),
+    name,
+    taxId: document.getElementById('clientTaxId').value,
+    address: document.getElementById('clientAddress').value,
+    email: document.getElementById('clientEmail').value,
+    phone: document.getElementById('clientPhone').value,
+    state: document.getElementById('clientState').value
+  };
+  savedClients = savedClients.filter(c => c.name !== name);
+  savedClients.unshift(client);
+  localStorage.setItem('ft_clients', JSON.stringify(savedClients));
+  renderClients();
+  showToast('✅ Client saved');
+}
+
+function renderClients() {
+  const el = document.getElementById('clientsList');
+  if(!savedClients.length) {
+    el.innerHTML = '<div class="empty-state"><div class="icon">👥</div><p>No saved clients. Fill client details and click "Save Current Client".</p></div>';
+    return;
+  }
+  el.innerHTML = savedClients.map(c => `
+    <div class="history-item">
+      <div class="info">
+        <div class="inv-num">${escapeHtml(c.name)}</div>
+        <div class="inv-client">${escapeHtml(c.email || '')} ${c.phone ? '• ' + escapeHtml(c.phone) : ''}</div>
+      </div>
+      <div class="inv-actions">
+        <button class="btn btn-outline btn-small" onclick="loadClient(${c.id})">📂 Load</button>
+        <button class="btn btn-danger btn-small" onclick="deleteClient(${c.id})">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function loadClient(id) {
+  const c = savedClients.find(x => x.id === id);
+  if(!c) return;
+  document.getElementById('clientName').value = c.name;
+  document.getElementById('clientTaxId').value = c.taxId || '';
+  document.getElementById('clientAddress').value = c.address || '';
+  document.getElementById('clientEmail').value = c.email || '';
+  document.getElementById('clientPhone').value = c.phone || '';
+  document.getElementById('clientState').value = c.state || '';
+  generateInvoice();
+  showToast('✅ Client loaded');
+}
+
+function deleteClient(id) {
+  savedClients = savedClients.filter(c => c.id !== id);
+  localStorage.setItem('ft_clients', JSON.stringify(savedClients));
+  renderClients();
+  showToast('🗑️ Client deleted');
+}
+
 // ============ SAVE / HISTORY ============
 function getFormData() {
   return {
@@ -890,17 +1157,22 @@ function getFormData() {
     companyAddress: document.getElementById('companyAddress').value,
     companyEmail: document.getElementById('companyEmail').value,
     companyPhone: document.getElementById('companyPhone').value,
+    companyState: document.getElementById('companyState').value,
+    businessType: document.getElementById('businessType').value,
     clientName: document.getElementById('clientName').value,
     clientTaxId: document.getElementById('clientTaxId').value,
     clientAddress: document.getElementById('clientAddress').value,
     clientEmail: document.getElementById('clientEmail').value,
     clientPhone: document.getElementById('clientPhone').value,
+    clientState: document.getElementById('clientState').value,
     invoiceNo: document.getElementById('invoiceNo').value,
     invoiceDate: document.getElementById('invoiceDate').value,
     dueDate: document.getElementById('dueDate').value,
     paymentTerms: document.getElementById('paymentTerms').value,
     invoiceStatus: document.getElementById('invoiceStatus').value,
     poNumber: document.getElementById('poNumber').value,
+    documentType: document.getElementById('documentType').value,
+    reverseCharge: document.getElementById('reverseCharge').value,
     currency: document.getElementById('currency').value,
     taxMode,
     taxData: taxMode === 'gst' ? {cgst:document.getElementById('cgstRate')?.value, sgst:document.getElementById('sgstRate')?.value} :
@@ -917,6 +1189,7 @@ function getFormData() {
     paymentNotes: document.getElementById('paymentNotes').value,
     termsConditions: document.getElementById('termsConditions').value,
     items: JSON.parse(JSON.stringify(items)),
+    payments: JSON.parse(JSON.stringify(payments)),
     logo: logoDataUrl,
     signature: signatureDataUrl,
     template: currentTemplate,
@@ -925,6 +1198,7 @@ function getFormData() {
     amountFormat: document.getElementById('amountFormat').value,
     wordsFormat: document.getElementById('wordsFormat').value,
     showQr: document.getElementById('showQr').value,
+    invoiceLanguage: document.getElementById('invoiceLanguage').value,
     total: calcTotals().balance
   };
 }
@@ -935,7 +1209,6 @@ function saveInvoice() {
     return;
   }
   const data = getFormData();
-  // Remove duplicate invoice number
   invoicesHistory = invoicesHistory.filter(i => i.invoiceNo !== data.invoiceNo);
   invoicesHistory.unshift(data);
   localStorage.setItem('ft_invoices', JSON.stringify(invoicesHistory));
@@ -966,17 +1239,19 @@ function renderHistory() {
 }
 
 function getCurrencySymbolFromCode(code) {
-  return {INR:'₹',USD:'$',EUR:'€',GBP:'£',AED:'د.إ',SGD:'S$',AUD:'A$',CAD:'C$',JPY:'¥',CNY:'¥'}[code] || code;
+  const map = {INR:'₹',USD:'$',EUR:'€',GBP:'£',AED:'د.إ',SGD:'S$',AUD:'A$',CAD:'C$',JPY:'¥',CNY:'¥'};
+  return map[code] || code;
 }
 
 function loadInvoice(id) {
   const inv = invoicesHistory.find(i => i.id === id);
   if(!inv) return;
-  ['companyName','companyTaxId','companyAddress','companyEmail','companyPhone','clientName','clientTaxId','clientAddress','clientEmail','clientPhone','invoiceNo','invoiceDate','dueDate','paymentTerms','invoiceStatus','poNumber','currency','discountValue','discountType','advancePaid','roundOff','upiId','bankName','bankAccount','bankIfsc','paymentNotes','termsConditions','dateFormat','amountFormat','wordsFormat','showQr'].forEach(k => {
+  ['companyName','companyTaxId','companyAddress','companyEmail','companyPhone','companyState','businessType','clientName','clientTaxId','clientAddress','clientEmail','clientPhone','clientState','invoiceNo','invoiceDate','dueDate','paymentTerms','invoiceStatus','poNumber','documentType','reverseCharge','currency','discountValue','discountType','advancePaid','roundOff','upiId','bankName','bankAccount','bankIfsc','paymentNotes','termsConditions','dateFormat','amountFormat','wordsFormat','showQr','invoiceLanguage'].forEach(k => {
     const el = document.getElementById(k);
     if(el && inv[k] !== undefined) el.value = inv[k];
   });
   items = JSON.parse(JSON.stringify(inv.items || []));
+  payments = JSON.parse(JSON.stringify(inv.payments || []));
   logoDataUrl = inv.logo || '';
   signatureDataUrl = inv.signature || '';
   currentTemplate = inv.template || 'modern';
@@ -986,7 +1261,6 @@ function loadInvoice(id) {
   if(logoDataUrl) { const img = document.getElementById('logoPreview'); img.src = logoDataUrl; img.style.display = 'block'; }
   if(signatureDataUrl) { const img = document.getElementById('signaturePreview'); img.src = signatureDataUrl; img.style.display = 'block'; }
   
-  // Restore tax mode
   setTaxMode(inv.taxMode || 'none', document.querySelector(`[data-mode="${inv.taxMode || 'none'}"]`));
   setTimeout(() => {
     if(inv.taxMode === 'gst') {
@@ -1001,6 +1275,7 @@ function loadInvoice(id) {
   }, 50);
   
   renderItems();
+  renderPayments();
   generateInvoice();
   switchPanel('business', document.querySelector('[data-panel="business"]'));
   showToast('✅ Invoice loaded');
@@ -1071,7 +1346,58 @@ function exportCSV() {
   showToast('📊 CSV exported');
 }
 
-// ============ SHARE / RESET ============
+function exportGSTR1() {
+  if(!invoicesHistory.length) { showToast('No invoices to export', true); return; }
+  const gstr1 = {
+    gstin: document.getElementById('companyTaxId').value || 'YOUR_GSTIN',
+    fp: new Date().toISOString().slice(0,7).replace('-',''),
+    b2b: invoicesHistory.filter(i => i.clientTaxId).map(i => ({
+      ctin: i.clientTaxId,
+      inv: [{
+        inum: i.invoiceNo,
+        idt: formatDateISO(i.invoiceDate),
+        val: i.total,
+        pos: i.clientState || '27',
+        rchrg: i.reverseCharge === 'yes' ? 'Y' : 'N',
+        inv_typ: 'R',
+        itms: (i.items || []).map((it, idx) => ({
+          num: idx + 1,
+          itm_det: {
+            txval: (it.qty || 0) * (it.price || 0),
+            rt: 18,
+            camt: 0,
+            samt: 0,
+            iamt: 0,
+            csamt: 0
+          }
+        }))
+      }]
+    })),
+    b2cs: invoicesHistory.filter(i => !i.clientTaxId).map(i => ({
+      typ: 'OE',
+      txval: i.total,
+      rt: 18,
+      camt: 0,
+      samt: 0,
+      iamt: 0,
+      csamt: 0
+    }))
+  };
+  const blob = new Blob([JSON.stringify(gstr1, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `gstr1-${gstr1.fp}.json`;
+  a.click();
+  showToast('🇮🇳 GSTR-1 JSON exported');
+}
+
+function formatDateISO(d) {
+  if(!d) return '';
+  const date = new Date(d);
+  return `${String(date.getDate()).padStart(2,'0')}-${String(date.getMonth()+1).padStart(2,'0')}-${date.getFullYear()}`;
+}
+
+// ============ SHARE / RESET / CONVERT ============
 function shareInvoice() {
   generateInvoice();
   const txt = `Invoice ${document.getElementById('invoiceNo').value} from ${document.getElementById('companyName').value} — ${getCurrencySymbol()}${calcTotals().balance.toFixed(2)}`;
@@ -1081,6 +1407,14 @@ function shareInvoice() {
     navigator.clipboard.writeText(txt + ' ' + location.href);
     showToast('✅ Copied to clipboard');
   }
+}
+
+function convertToInvoice() {
+  const dt = document.getElementById('documentType').value;
+  if(dt === 'invoice') { showToast('Already a Tax Invoice', true); return; }
+  document.getElementById('documentType').value = 'invoice';
+  generateInvoice();
+  showToast('🔄 Converted to Tax Invoice');
 }
 
 function resetForm() {
@@ -1101,9 +1435,10 @@ function loadFromStorage() {
     const d = JSON.parse(data);
     Object.keys(d).forEach(k => {
       const el = document.getElementById(k);
-      if(el && d[k] !== undefined && k !== 'items') el.value = d[k];
+      if(el && d[k] !== undefined && k !== 'items' && k !== 'payments') el.value = d[k];
     });
     if(d.items) { items = d.items; renderItems(); }
+    if(d.payments) { payments = d.payments; renderPayments(); }
     if(d.logo) { logoDataUrl = d.logo; const img = document.getElementById('logoPreview'); img.src = d.logo; img.style.display = 'block'; }
     if(d.signature) { signatureDataUrl = d.signature; const img = document.getElementById('signaturePreview'); img.src = d.signature; img.style.display = 'block'; }
     if(d.color) { currentColor = d.color; document.documentElement.style.setProperty('--preview-accent', d.color); }
@@ -1137,6 +1472,17 @@ document.addEventListener('keydown', e => {
 document.querySelectorAll('input,select,textarea').forEach(el => {
   el.addEventListener('change', saveFormState);
 });
+
+// ScrollTrigger for FAQ
+if(typeof ScrollTrigger !== 'undefined' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  gsap.registerPlugin(ScrollTrigger);
+  document.querySelectorAll('.faq-item').forEach((item, i) => {
+    gsap.from(item, {
+      scrollTrigger: {trigger: item, start: 'top 85%', once: true},
+      opacity: 0, y: 20, duration: 0.4, delay: i * 0.05, ease: 'power2.out'
+    });
+  });
+}
 </script>
 </body>
 </html>
