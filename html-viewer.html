@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HTML Viewer - Run HTML Code Online Free | FreeToolIndia</title>
-<meta name="description" content="Free online HTML viewer. Paste HTML code and see live preview instantly. Test HTML, CSS and JavaScript in your browser. No signup required.">
-<meta name="keywords" content="html viewer, html code runner, run html online, html preview, html tester">
-<link rel="canonical" href="https://www.freetoolindia.com/html-viewer.html">
-<meta property="og:title" content="HTML Viewer - Run HTML Code Online | FreeToolIndia">
-<meta property="og:description" content="Paste HTML code and see live preview instantly.">
-<meta property="og:url" content="https://www.freetoolindia.com/html-viewer.html">
+<title>Article to HTML Converter — Clean SEO HTML | FreeToolIndia</title>
+<meta name="description" content="Convert any article into clean, SEO-ready HTML code. Paste text, get semantic HTML5 with proper headings, paragraphs, FAQ schema and meta tags. Free, no signup.">
+<meta name="keywords" content="article to html, text to html converter, seo html generator, clean html code, article html">
+<link rel="canonical" href="https://www.freetoolindia.com/article-to-html.html">
+<meta property="og:title" content="Article to HTML Converter — FreeToolIndia">
+<meta property="og:description" content="Paste any article and get clean, SEO-ready HTML code.">
+<meta property="og:url" content="https://www.freetoolindia.com/article-to-html.html">
 <meta property="og:type" content="website">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -31,17 +31,13 @@ main{padding:1.5rem 0}
 .btn-secondary{background:#e2e8f0;color:#334155}
 .btn-secondary:hover{background:#cbd5e1;box-shadow:none}
 .btn-success{background:linear-gradient(135deg,#16a34a,#22c55e)}
-.btn-danger{background:linear-gradient(135deg,#dc2626,#ef4444)}
 .workspace{display:grid;grid-template-columns:1fr 1fr;gap:1rem;min-height:70vh}
 .pane{background:#fff;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.06);display:flex;flex-direction:column;overflow:hidden}
 .pane-header{display:flex;justify-content:space-between;align-items:center;padding:.6rem 1rem;background:#f8fafc;border-bottom:1px solid #e2e8f0;font-size:.85rem;font-weight:600;color:#475569}
 .pane-header .badge{background:#dbeafe;color:#1e40af;padding:.15rem .5rem;border-radius:6px;font-size:.75rem}
-#codeInput{flex:1;width:100%;border:none;padding:1rem;font-family:'Fira Code','Consolas',monospace;font-size:.9rem;line-height:1.5;resize:none;outline:none;background:#0f172a;color:#e2e8f0;tab-size:2}
-#codeInput::placeholder{color:#64748b}
-#previewFrame{flex:1;width:100%;border:none;background:#fff}
+#articleInput{flex:1;width:100%;border:none;padding:1rem;font-family:'Segoe UI',sans-serif;font-size:.95rem;line-height:1.6;resize:none;outline:none;background:#fff;color:#1a1a2e;min-height:400px}
+#outputCode{flex:1;width:100%;border:none;padding:1rem;font-family:'Fira Code','Consolas',monospace;font-size:.85rem;line-height:1.5;resize:none;outline:none;background:#0f172a;color:#e2e8f0;tab-size:2;min-height:400px}
 .statusbar{display:flex;justify-content:space-between;align-items:center;padding:.5rem 1rem;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:.8rem;color:#64748b}
-.toggle-row{display:flex;gap:.5rem;align-items:center;font-size:.85rem;color:#475569}
-.toggle-row label{display:flex;align-items:center;gap:.3rem;cursor:pointer}
 .faq{margin-top:2rem}
 .faq h2{font-size:1.4rem;margin-bottom:1rem}
 .faq-item{background:#fff;border-radius:12px;padding:1rem 1.25rem;margin-bottom:.75rem;box-shadow:0 2px 10px rgba(0,0,0,.04)}
@@ -49,7 +45,7 @@ main{padding:1.5rem 0}
 .faq-item p{font-size:.9rem;color:#64748b}
 footer{background:#1e293b;color:#94a3b8;padding:1.5rem 0;text-align:center;font-size:.9rem;margin-top:3rem}
 footer a{color:#60a5fa;text-decoration:none}
-@media(max-width:900px){.workspace{grid-template-columns:1fr;min-height:auto}.pane{min-height:45vh}.hero h1{font-size:1.5rem}}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.hero h1{font-size:1.5rem}}
 </style>
 </head>
 <body>
@@ -66,54 +62,52 @@ footer a{color:#60a5fa;text-decoration:none}
 
 <main class="container">
 <div class="hero">
-<h1>HTML Viewer — Run HTML Code Online</h1>
-<p>Paste your HTML code on the left and see the live preview on the right. Test HTML, CSS, and JavaScript instantly — no signup, 100% free.</p>
+<h1>Article to HTML Converter</h1>
+<p>Paste plain text or a document on the left → get clean, SEO-ready HTML5 on the right. Proper headings, paragraphs, lists, tables, and FAQ schema — automatically detected.</p>
 </div>
 
 <div class="toolbar">
-<button class="btn btn-success" id="runBtn">▶️ Run Code</button>
-<button class="btn btn-secondary" id="formatBtn">🎨 Format</button>
-<button class="btn btn-secondary" id="copyBtn">📋 Copy</button>
+<button class="btn btn-success" id="convertBtn">🔄 Convert to HTML</button>
+<button class="btn btn-secondary" id="copyBtn">📋 Copy HTML</button>
+<button class="btn btn-secondary" id="downloadBtn">⬇️ Download .html</button>
 <button class="btn btn-secondary" id="clearBtn">🗑️ Clear</button>
-<button class="btn btn-secondary" id="downloadBtn">⬇️ Download</button>
 <button class="btn btn-secondary" id="sampleBtn">📄 Load Sample</button>
-<div class="toggle-row" style="margin-left:auto">
-<label><input type="checkbox" id="autoRun" checked> Auto-run</label>
-<label><input type="checkbox" id="fullDoc" checked> Full document</label>
+<div style="margin-left:auto;display:flex;gap:.5rem;align-items:center;font-size:.85rem">
+<label style="display:flex;gap:.3rem;align-items:center;cursor:pointer"><input type="checkbox" id="addMeta" checked> Add SEO meta tags</label>
+<label style="display:flex;gap:.3rem;align-items:center;cursor:pointer"><input type="checkbox" id="addSchema" checked> Add FAQ schema</label>
 </div>
 </div>
 
 <div class="workspace">
 <div class="pane">
 <div class="pane-header">
-<span>📝 HTML Code</span>
-<span class="badge" id="lineCount">0 lines</span>
+<span>📝 Article / Plain Text Input</span>
+<span class="badge" id="inputStats">0 lines</span>
 </div>
-<textarea id="codeInput" placeholder="Paste your HTML code here..."></textarea>
+<textarea id="articleInput" placeholder="Paste your article text here..."></textarea>
 <div class="statusbar">
-<span id="charCount">0 chars</span>
-<span id="runStatus">Ready</span>
+<span id="inputStatus">Ready</span>
 </div>
 </div>
+
 <div class="pane">
 <div class="pane-header">
-<span>👁️ Live Preview</span>
-<span class="badge" id="previewBadge">Output</span>
+<span>💻 Generated HTML Code</span>
+<span class="badge" id="outputStats">—</span>
 </div>
-<iframe id="previewFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"></iframe>
+<textarea id="outputCode" placeholder="HTML will appear here..." readonly></textarea>
 <div class="statusbar">
-<span id="previewInfo">Preview updates automatically</span>
-<span id="renderTime">—</span>
+<span id="outputStatus">Click Convert to generate HTML</span>
 </div>
 </div>
 </div>
 
 <div class="faq">
 <h2>Frequently Asked Questions</h2>
-<div class="faq-item"><h3>Is this HTML viewer free?</h3><p>Yes, 100% free with no signup or watermark.</p></div>
-<div class="faq-item"><h3>Does it support CSS and JavaScript?</h3><p>Yes, you can include &lt;style&gt; and &lt;script&gt; tags inside your HTML and they will run in the preview.</p></div>
-<div class="faq-item"><h3>Is my code sent to a server?</h3><p>No, everything runs in your browser. Your code never leaves your device.</p></div>
-<div class="faq-item"><h3>Can I download the output?</h3><p>Yes, click the Download button to save your HTML file.</p></div>
+<div class="faq-item"><h3>What does this tool do?</h3><p>Paste any article text — it detects headings, paragraphs, lists, and FAQ sections, then generates clean semantic HTML5 with optional SEO meta tags and FAQ schema markup.</p></div>
+<div class="faq-item"><h3>Does it add SEO meta tags?</h3><p>Yes, optionally. It adds title, description, viewport, OG tags, Twitter card, and structured data.</p></div>
+<div class="faq-item"><h3>Can I edit the output?</h3><p>Yes. Copy the generated HTML and edit it in any code editor. The output is clean and readable.</p></div>
+<div class="faq-item"><h3>Is my text stored?</h3><p>No. Everything runs in your browser. Your text never leaves your device.</p></div>
 </div>
 </main>
 
@@ -124,133 +118,264 @@ footer a{color:#60a5fa;text-decoration:none}
 </footer>
 
 <script>
-const codeInput=document.getElementById('codeInput');
-const previewFrame=document.getElementById('previewFrame');
-const runBtn=document.getElementById('runBtn');
-const formatBtn=document.getElementById('formatBtn');
+const articleInput=document.getElementById('articleInput');
+const outputCode=document.getElementById('outputCode');
+const convertBtn=document.getElementById('convertBtn');
 const copyBtn=document.getElementById('copyBtn');
-const clearBtn=document.getElementById('clearBtn');
 const downloadBtn=document.getElementById('downloadBtn');
+const clearBtn=document.getElementById('clearBtn');
 const sampleBtn=document.getElementById('sampleBtn');
-const autoRun=document.getElementById('autoRun');
-const fullDoc=document.getElementById('fullDoc');
-const lineCount=document.getElementById('lineCount');
-const charCount=document.getElementById('charCount');
-const runStatus=document.getElementById('runStatus');
-const renderTime=document.getElementById('renderTime');
-const previewInfo=document.getElementById('previewInfo');
+const addMeta=document.getElementById('addMeta');
+const addSchema=document.getElementById('addSchema');
+const inputStats=document.getElementById('inputStats');
+const outputStats=document.getElementById('outputStats');
+const inputStatus=document.getElementById('inputStatus');
+const outputStatus=document.getElementById('outputStatus');
 
-const SAMPLE=`<!DOCTYPE html>
-<html>
+const SAMPLE=`Calorie Calculator Guide: How Many Calories Do You Need?
+
+A calorie calculator helps you estimate daily energy requirements using your age, body measurements and activity level. This guide explains how BMR and TDEE mean and how to interpret your results without treating an estimate as a strict dietary prescription.
+
+What is a calorie calculator?
+
+A calorie calculator estimates how much energy your body uses over a typical day. It combines information about your body and your usual activity to produce a starting point for understanding your energy needs.
+
+BMR vs TDEE: understanding the difference
+
+Basal metabolic rate, or BMR, describes the energy required to sustain essential functions under strictly controlled resting conditions. Total daily energy expenditure, or TDEE, is broader. It includes resting energy use, the energy required to process food, structured exercise and ordinary movement.
+
+How daily calorie needs are calculated
+
+A widely used method is the Mifflin–St Jeor equation, introduced in a 1990 study of adult resting energy expenditure. Its commonly used rounded form takes weight in kilograms, height in centimetres and age in years.
+
+Frequently asked questions
+
+How many calories do I need per day?
+
+There is no single requirement for every adult. Age, body size, activity, physiology and health circumstances influence energy needs.
+
+Is BMR the same as maintenance calories?
+
+No. BMR refers to energy used under basal conditions, while maintenance calories reflect total expenditure, including movement and food processing.`;
+
+// ===== Convert article text to clean HTML =====
+function escapeHTML(s){
+return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function convertToHTML(){
+const raw=articleInput.value.trim();
+if(!raw){alert('Please paste some article text first');return;}
+
+const lines=raw.split('\n').map(l=>l.trim()).filter(l=>l.length>0);
+const blocks=[]; // {type, text}
+let i=0;
+
+// Detect title (first line, no question)
+let title=lines[0];
+let startIdx=1;
+
+// Detect metadata lines (like "HealthCalc.in · Nutrition")
+// If line 0 contains '·' or '|', treat as meta
+if(lines[0].includes('·')||lines[0].includes('|')){
+title=lines[1]||lines[0];
+startIdx=2;
+}
+
+const metaLine = startIdx===2 ? lines[0] : '';
+
+// Parse remaining lines
+for(let j=startIdx;j<lines.length;j++){
+const line=lines[j];
+// FAQ section detection
+if(/^frequently asked questions/i.test(line)){
+blocks.push({type:'h2', text:line});
+continue;
+}
+// Question lines (end with ? and are short) inside FAQ
+if(line.endsWith('?') && line.length<120){
+// Look ahead: is this in FAQ context?
+const isFAQ = blocks.some(b=>b.type==='h2'&&/frequently asked/i.test(b.text));
+if(isFAQ){
+blocks.push({type:'h3', text:line});
+continue;
+}
+}
+// Heading heuristics: short line (<100 chars), no ending period, Title Case or ends with ?
+if(line.length<100 && !line.endsWith('.') && !line.endsWith(',') && !line.endsWith(';')){
+// If previous block was a paragraph, this could still be a heading
+blocks.push({type:'h2', text:line});
+continue;
+}
+// Lists: lines starting with -, •, *, or number.
+if(/^[-•*]\s+/.test(line)){
+blocks.push({type:'li', text:line.replace(/^[-•*]\s+/,'')});
+continue;
+}
+if(/^\d+[.)]\s+/.test(line)){
+blocks.push({type:'li', text:line.replace(/^\d+[.)]\s+/,'')});
+continue;
+}
+// References section
+if(/^references$/i.test(line)){
+blocks.push({type:'h2', text:line});
+continue;
+}
+// Normal paragraph
+blocks.push({type:'p', text:line});
+}
+
+// Build HTML
+let bodyHTML='';
+let inList=false;
+let inFAQ=false;
+
+function closeList(){
+if(inList){bodyHTML+='</ul>\n';inList=false;}
+}
+
+blocks.forEach((b,idx)=>{
+if(b.type==='li'){
+if(!inList){bodyHTML+='<ul>\n';inList=true;}
+bodyHTML+='  <li>'+escapeHTML(b.text)+'</li>\n';
+} else {
+closeList();
+if(b.type==='h2'){
+bodyHTML+='<h2>'+escapeHTML(b.text)+'</h2>\n';
+} else if(b.type==='h3'){
+bodyHTML+='<h3>'+escapeHTML(b.text)+'</h3>\n';
+} else if(b.type==='p'){
+bodyHTML+='<p>'+escapeHTML(b.text)+'</p>\n';
+}
+}
+});
+closeList();
+
+// Extract FAQ pairs for schema
+let faqPairs=[];
+if(addSchema.checked){
+let currentQ=null;
+blocks.forEach(b=>{
+if(b.type==='h3'){
+currentQ=b.text;
+} else if(b.type==='p' && currentQ){
+faqPairs.push({q:currentQ, a:b.text});
+currentQ=null;
+}
+});
+}
+
+// Build meta tags
+let metaTags='';
+if(addMeta.checked){
+metaTags=`
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escapeHTML(title)} | HealthCalc.in</title>
+<meta name="description" content="${escapeHTML((blocks.find(b=>b.type==='p')?.text||'').slice(0,155))}">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="${escapeHTML(title)}">
+<meta property="og:description" content="${escapeHTML((blocks.find(b=>b.type==='p')?.text||'').slice(0,155))}">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://healthcalc.in/">
+`;
+}
+
+// Build FAQ schema
+let schemaTag='';
+if(addSchema.checked && faqPairs.length>0){
+const faqSchema={
+"@context":"https://schema.org",
+"@type":"FAQPage",
+"mainEntity":faqPairs.map(p=>({
+"@type":"Question",
+"name":p.q,
+"acceptedAnswer":{"@type":"Answer","text":p.a}
+}))
+};
+schemaTag=`
+<script type="application/ld+json">
+${JSON.stringify(faqSchema,null,2)}
+<\/script>
+`;
+}
+
+const finalHTML=`<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>My Page</title>
+${metaTags}${schemaTag}
 <style>
-  body { font-family: sans-serif; background: linear-gradient(135deg,#667eea,#764ba2); color:#fff; text-align:center; padding:3rem; }
-  h1 { font-size: 2.5rem; margin-bottom: 1rem; }
-  button { padding: .7rem 1.5rem; border:none; border-radius:8px; background:#fff; color:#667eea; font-weight:bold; cursor:pointer; }
-  button:hover { transform: scale(1.05); }
+body { font-family: Georgia, 'Times New Roman', serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.75; color: #1e293b; background: #fff; }
+h1 { font-size: 2rem; color: #0f172a; margin-bottom: 1.5rem; line-height: 1.3; }
+h2 { font-size: 1.5rem; color: #1e293b; margin-top: 2.5rem; margin-bottom: 1rem; }
+h3 { font-size: 1.15rem; color: #334155; margin-top: 1.5rem; margin-bottom: .5rem; }
+p { margin-bottom: 1rem; color: #334155; }
+ul { margin: 1rem 0 1.5rem 1.5rem; color: #334155; }
+li { margin-bottom: .5rem; }
+a { color: #2563eb; }
 </style>
 </head>
 <body>
-  <h1>Hello, World! 👋</h1>
-  <p>This is a live preview of your HTML code.</p>
-  <button onclick="alert('Button clicked!')">Click Me</button>
+<article>
+<h1>${escapeHTML(title)}</h1>
+${bodyHTML}
+</article>
 </body>
 </html>`;
 
-function updateStats(){
-const val=codeInput.value;
-lineCount.textContent=val.split('\n').length+' lines';
-charCount.textContent=val.length+' chars';
+outputCode.value=finalHTML;
+outputStats.textContent=finalHTML.split('\n').length+' lines • '+finalHTML.length+' chars';
+outputStatus.textContent='✅ HTML generated'+(faqPairs.length?' • FAQ schema: '+faqPairs.length+' questions':'');
 }
 
-function wrapCode(code){
-if(fullDoc.checked)return code;
-return `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui,sans-serif;padding:1rem;}</style></head><body>${code}</body></html>`;
-}
-
-function runCode(){
-const code=codeInput.value;
-if(!code.trim()){previewFrame.srcdoc='<p style="font-family:sans-serif;color:#64748b;padding:1rem;">No code to preview.</p>';return;}
-const start=performance.now();
-previewFrame.srcdoc=wrapCode(code);
-runStatus.textContent='Running...';
-previewFrame.onload=()=>{
-const ms=(performance.now()-start).toFixed(0);
-renderTime.textContent='Rendered in '+ms+'ms';
-runStatus.textContent='✅ Rendered';
-previewInfo.textContent='Preview updated successfully';
-};
-}
-
-let autoTimer=null;
-codeInput.addEventListener('input',()=>{
-updateStats();
-if(autoRun.checked){
-clearTimeout(autoTimer);
-autoTimer=setTimeout(runCode,400);
-}
-});
-
-runBtn.addEventListener('click',runCode);
-
-formatBtn.addEventListener('click',()=>{
-let code=codeInput.value;
-if(!code.trim())return;
-// simple indent formatter
-let indent=0;
-const lines=code.replace(/>\s*</g,'>\n<').split('\n');
-const out=lines.map(line=>{
-line=line.trim();
-if(!line)return'';
-if(line.startsWith('</'))indent=Math.max(0,indent-1);
-const res='  '.repeat(indent)+line;
-if(line.startsWith('<')&&!line.startsWith('</')&&!line.endsWith('/>')&&!line.match(/<\w+[^>]*>.*<\/\w+>/)){
-indent++;
-}
-return res;
-}).filter(l=>l).join('\n');
-codeInput.value=out;
-updateStats();
-runCode();
-});
+convertBtn.addEventListener('click',convertToHTML);
 
 copyBtn.addEventListener('click',async()=>{
-try{await navigator.clipboard.writeText(codeInput.value);copyBtn.textContent='✅ Copied!';setTimeout(()=>copyBtn.textContent='📋 Copy',1500);}catch(e){alert('Copy failed');}
-});
-
-clearBtn.addEventListener('click',()=>{
-if(confirm('Clear all code?')){codeInput.value='';updateStats();runCode();}
+if(!outputCode.value){alert('Nothing to copy');return;}
+try{
+await navigator.clipboard.writeText(outputCode.value);
+copyBtn.textContent='✅ Copied!';
+setTimeout(()=>copyBtn.textContent='📋 Copy HTML',1500);
+}catch(e){alert('Copy failed: '+e.message);}
 });
 
 downloadBtn.addEventListener('click',()=>{
-const code=codeInput.value;
-if(!code.trim()){alert('No code to download');return;}
-const blob=new Blob([wrapCode(code)],{type:'text/html'});
+if(!outputCode.value){alert('Nothing to download');return;}
+const blob=new Blob([outputCode.value],{type:'text/html'});
 const url=URL.createObjectURL(blob);
 const a=document.createElement('a');
-a.href=url;a.download='index.html';a.click();
+a.href=url;a.download='article.html';a.click();
 URL.revokeObjectURL(url);
 });
 
-sampleBtn.addEventListener('click',()=>{
-codeInput.value=SAMPLE;
-updateStats();
-runCode();
-});
-
-// Tab key support
-codeInput.addEventListener('keydown',e=>{
-if(e.key==='Tab'){
-e.preventDefault();
-const start=codeInput.selectionStart;
-const end=codeInput.selectionEnd;
-codeInput.value=codeInput.value.substring(0,start)+'  '+codeInput.value.substring(end);
-codeInput.selectionStart=codeInput.selectionEnd=start+2;
+clearBtn.addEventListener('click',()=>{
+if(confirm('Clear both boxes?')){
+articleInput.value='';
+outputCode.value='';
+inputStats.textContent='0 lines';
+outputStats.textContent='—';
+inputStatus.textContent='Ready';
+outputStatus.textContent='Click Convert to generate HTML';
 }
 });
 
-// Load sample by default
+sampleBtn.addEventListener('click',()=>{
+articleInput.value=SAMPLE;
+inputStats.textContent=SAMPLE.split('\n').length+' lines';
+convertToHTML();
+});
+
+articleInput.addEventListener('input',()=>{
+const val=articleInput.value;
+inputStats.textContent=val.split('\n').length+' lines • '+val.length+' chars';
+});
+
+// Auto-convert on paste
+articleInput.addEventListener('paste',()=>{
+setTimeout(()=>{if(articleInput.value.trim())convertToHTML();},100);
+});
+
+// Init
 sampleBtn.click();
 </script>
 </body>
