@@ -3,153 +3,72 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Article to HTML Converter — Clean SEO HTML Generator | FreeToolIndia</title>
-<meta name="description" content="Paste any article and get clean, SEO-ready HTML5 in the same structure. Auto-detects headings, paragraphs, lists, tables, FAQ and references. Includes meta tags, FAQ schema, live preview and download.">
-<meta name="keywords" content="article to html, text to html converter, seo html generator, clean html code, markdown to html, article html">
+<title>Article to HTML Converter — HealthCalc Style | FreeToolIndia</title>
+<meta name="description" content="Paste any article and get clean, SEO-ready HTML in HealthCalc blog style. Auto-detects headings, paragraphs, lists, tables, FAQ, references. Includes meta tags, schema, TOC, live preview, copy and download.">
+<meta name="keywords" content="article to html, text to html converter, seo html generator, healthcalc style, blog html generator">
 <link rel="canonical" href="https://www.freetoolindia.com/article-to-html.html">
-<meta property="og:title" content="Article to HTML Converter — FreeToolIndia">
-<meta property="og:description" content="Paste any article and get clean, SEO-ready HTML code in the same structure.">
+<meta property="og:title" content="Article to HTML Converter — HealthCalc Style">
+<meta property="og:description" content="Paste any article and get clean HTML in HealthCalc blog style.">
 <meta property="og:url" content="https://www.freetoolindia.com/article-to-html.html">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#667eea">
-
-<!-- ============ FREETOOLINDIA SITE CSS ============ -->
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.6; overflow-x: hidden; }
-
-/* ============ HEADER ============ */
-.site-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1rem 0; box-shadow: 0 2px 12px rgba(102,126,234,0.25); position: sticky; top: 0; z-index: 100; }
-.site-header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
-.site-logo { font-size: 1.3rem; font-weight: 800; text-decoration: none; color: white; letter-spacing: -0.02em; }
-.site-logo:hover { opacity: 0.9; }
-.site-nav { display: flex; gap: 1rem; flex-wrap: wrap; }
-.site-nav a { color: white; text-decoration: none; font-size: 0.92rem; font-weight: 600; opacity: 0.92; transition: opacity 0.2s; }
-.site-nav a:hover { opacity: 1; text-decoration: underline; }
-
-/* ============ CONTAINER ============ */
-.container { max-width: 1400px; margin: 0 auto; padding: 0 20px; }
-
-/* ============ HERO ============ */
-.hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 40%, #f093fb 100%); color: white; padding: 60px 20px 70px; text-align: center; position: relative; overflow: hidden; margin-bottom: 0; }
-.hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.12) 1px, transparent 1px); background-size: 32px 32px; opacity: 0.35; animation: float 20s linear infinite; }
-@keyframes float { 0% { transform: translate(0, 0); } 100% { transform: translate(32px, 32px); } }
-.hero-content { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; }
-.hero-badge { display: inline-block; background: rgba(255,255,255,0.25); padding: 6px 16px; border-radius: 25px; font-size: 0.78rem; font-weight: 700; margin-bottom: 16px; backdrop-filter: blur(10px); letter-spacing: 0.4px; }
-.hero h1 { font-size: 2.6rem; font-weight: 900; letter-spacing: -0.03em; margin-bottom: 12px; line-height: 1.15; }
-.hero h1 .gradient { background: linear-gradient(135deg, #fef3c7, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-.hero p { font-size: 1.05rem; opacity: 0.95; max-width: 680px; margin: 0 auto; }
-
-/* ============ TOOL CARD WRAP ============ */
-.tool-wrap { background: white; border-radius: 20px; padding: 24px; box-shadow: 0 8px 30px rgba(102,126,234,0.12); margin: -30px auto 30px; max-width: 1400px; position: relative; z-index: 2; border: 1px solid #e2e8f0; }
-
-/* ============ TOOLBAR ============ */
-.toolbar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; align-items: center; }
-.btn { background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 0.65rem 1.2rem; border-radius: 10px; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.4rem; font-family: inherit; box-shadow: 0 4px 14px rgba(102,126,234,0.3); }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(102,126,234,0.4); }
-.btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
-.btn:active { transform: translateY(0); }
-.btn-secondary { background: #f1f5f9; color: #334155; box-shadow: none; }
-.btn-secondary:hover { background: #e2e8f0; box-shadow: none; }
-.btn-success { background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 4px 14px rgba(16,185,129,0.3); }
-.btn-success:hover { box-shadow: 0 8px 22px rgba(16,185,129,0.4); }
-.btn-warning { background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 4px 14px rgba(245,158,11,0.3); }
-.btn-warning:hover { box-shadow: 0 8px 22px rgba(245,158,11,0.4); }
-.btn-copy { background: linear-gradient(135deg, #6366f1, #4f46e5); box-shadow: 0 4px 14px rgba(99,102,241,0.3); }
-.btn-copy:hover { box-shadow: 0 8px 22px rgba(99,102,241,0.4); }
-
-/* ============ OPTIONS ROW ============ */
-.options { display: flex; gap: 0.8rem; flex-wrap: wrap; align-items: center; font-size: 0.84rem; margin-bottom: 1rem; background: #f8fafc; border-radius: 12px; padding: 0.8rem 1rem; border: 1px solid #e2e8f0; }
-.options label { display: flex; align-items: center; gap: 0.35rem; cursor: pointer; color: #334155; font-weight: 600; }
-.options input[type=text], .options input[type=url] { padding: 0.4rem 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.82rem; font-family: inherit; outline: none; min-width: 180px; background: white; }
-.options input[type=text]:focus, .options input[type=url]:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102,126,234,0.15); }
-.options input[type=checkbox] { accent-color: #667eea; width: 16px; height: 16px; cursor: pointer; }
-
-/* ============ WORKSPACE ============ */
-.workspace { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; min-height: 65vh; }
-.pane { background: #fff; border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); display: flex; flex-direction: column; overflow: hidden; border: 1px solid #e2e8f0; }
-.pane-header { display: flex; justify-content: space-between; align-items: center; padding: 0.7rem 1rem; background: linear-gradient(135deg, #f8fafc, #eef2ff); border-bottom: 1px solid #e2e8f0; font-size: 0.86rem; font-weight: 800; color: #4f46e5; gap: 0.5rem; flex-wrap: wrap; }
-.pane-header .badge { background: #dbeafe; color: #1e40af; padding: 0.18rem 0.55rem; border-radius: 6px; font-size: 0.72rem; font-weight: 700; }
-.pane-header .tabs { display: flex; gap: 0.3rem; }
-.pane-header .tab { padding: 0.3rem 0.7rem; border: 1px solid #e2e8f0; background: #fff; border-radius: 7px; font-size: 0.75rem; font-weight: 700; cursor: pointer; color: #475569; transition: all 0.2s; font-family: inherit; }
-.pane-header .tab.active { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; border-color: transparent; }
-.pane-header .tab:hover:not(.active) { background: #f1f5f9; }
-
-#articleInput { flex: 1; width: 100%; border: none; padding: 1rem; font-family: 'Segoe UI', system-ui, sans-serif; font-size: 0.95rem; line-height: 1.65; resize: none; outline: none; background: #fff; color: #0f172a; min-height: 450px; }
-#articleInput::placeholder { color: #94a3b8; }
-
-#outputCode { flex: 1; width: 100%; border: none; padding: 1rem; font-family: 'Fira Code', 'Consolas', 'Monaco', monospace; font-size: 0.82rem; line-height: 1.55; resize: none; outline: none; background: #0f172a; color: #e2e8f0; tab-size: 2; min-height: 450px; display: none; }
-#outputCode::placeholder { color: #475569; }
-
-#previewFrame { flex: 1; width: 100%; border: none; background: #fff; min-height: 450px; display: none; }
-
-/* ============ STATUS BAR ============ */
-.statusbar { display: flex; justify-content: space-between; align-items: center; padding: 0.55rem 1rem; background: #f8fafc; border-top: 1px solid #e2e8f0; font-size: 0.78rem; color: #64748b; gap: 0.5rem; flex-wrap: wrap; }
-.statusbar span { display: inline-flex; align-items: center; gap: 0.3rem; }
-
-/* ============ COPY FLOATING BUTTON ============ */
-.copy-float { position: absolute; top: 12px; right: 12px; background: linear-gradient(135deg, #6366f1, #4f46e5); color: white; border: none; padding: 0.45rem 0.85rem; border-radius: 8px; font-size: 0.78rem; font-weight: 800; cursor: pointer; box-shadow: 0 4px 14px rgba(99,102,241,0.35); transition: all 0.2s; display: none; align-items: center; gap: 0.35rem; font-family: inherit; z-index: 5; }
-.copy-float:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(99,102,241,0.45); }
-.copy-float.show { display: inline-flex; }
-.output-pane { position: relative; }
-
-/* ============ INFO BANNER ============ */
-.info-banner { background: linear-gradient(135deg, #fef3c7, #fde68a); border-left: 5px solid #f59e0b; border-radius: 12px; padding: 14px 18px; margin-bottom: 1rem; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.info-banner .icon { font-size: 1.5rem; flex-shrink: 0; }
-.info-banner .txt { flex: 1; min-width: 240px; font-size: 0.88rem; color: #78350f; line-height: 1.5; }
-.info-banner .txt strong { color: #92400e; display: block; font-size: 0.92rem; margin-bottom: 2px; }
-
-/* ============ FAQ ============ */
-.faq-section { padding: 40px 0 20px; max-width: 900px; margin: 0 auto; }
-.faq-section h2 { text-align: center; font-size: 1.8rem; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 8px; }
-.faq-section .sub { text-align: center; color: #64748b; font-size: 0.98rem; margin-bottom: 30px; }
-.faq-item { background: #fff; border-radius: 14px; margin-bottom: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-left: 4px solid #667eea; overflow: hidden; }
-.faq-q { padding: 18px 22px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-weight: 800; color: #0f172a; font-size: 0.98rem; transition: background 0.2s; }
-.faq-q:hover { background: #f8fafc; }
-.faq-q .plus { font-size: 1.4rem; color: #667eea; font-weight: 800; transition: transform 0.3s; }
-.faq-item.open .faq-q .plus { transform: rotate(45deg); }
-.faq-a { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; padding: 0 22px; color: #475569; font-size: 0.92rem; line-height: 1.7; }
-.faq-item.open .faq-a { padding: 0 22px 18px; }
-
-/* ============ FOOTER ============ */
-footer { background: linear-gradient(135deg, #0f172a, #1e293b); color: #94a3b8; padding: 50px 20px 25px; margin-top: 40px; }
-.footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 30px; }
-.footer-col h4 { color: #fff; font-size: 0.98rem; font-weight: 800; margin-bottom: 16px; }
-.footer-col p { color: #94a3b8; font-size: 0.88rem; line-height: 1.7; margin-bottom: 12px; }
-.footer-col ul { list-style: none; }
-.footer-col li { margin-bottom: 9px; }
-.footer-col a { color: #94a3b8; text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
-.footer-col a:hover { color: #a5b4fc; }
-.footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 25px; border-top: 1px solid #334155; text-align: center; font-size: 0.84rem; }
-.footer-bottom p { margin-bottom: 5px; }
-
-/* ============ RESPONSIVE ============ */
-@media (max-width: 900px) {
-  .workspace { grid-template-columns: 1fr; }
-  .pane { min-height: 45vh; }
-  .hero h1 { font-size: 1.9rem; }
-  .hero { padding: 40px 15px 55px; }
-  .tool-wrap { margin: -20px 15px 20px; padding: 18px; }
-  .footer-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
-  #articleInput, #outputCode, #previewFrame { min-height: 350px; }
-}
-@media (max-width: 500px) {
-  .footer-grid { grid-template-columns: 1fr; }
-  .hero h1 { font-size: 1.5rem; }
-  .toolbar .btn { flex: 1; justify-content: center; min-width: 120px; }
-  .options { font-size: 0.8rem; }
-  .options input[type=text], .options input[type=url] { min-width: 140px; }
-}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f4f6fb;color:#1a1a2e;line-height:1.6}
+header{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:1rem 0;box-shadow:0 2px 12px rgba(0,0,0,.1)}
+.container{max-width:1400px;margin:0 auto;padding:0 1rem}
+header .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.logo{font-size:1.4rem;font-weight:700;text-decoration:none;color:#fff}
+nav a{color:#fff;text-decoration:none;margin-left:1rem;font-size:.95rem;opacity:.9}
+nav a:hover{opacity:1;text-decoration:underline}
+main{padding:1.5rem 0}
+.hero{text-align:center;margin-bottom:1.5rem}
+.hero h1{font-size:2rem;margin-bottom:.5rem;color:#1e293b}
+.hero p{color:#64748b;max-width:750px;margin:0 auto}
+.toolbar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center}
+.btn{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:none;padding:.6rem 1.1rem;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:.4rem}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,99,235,.3)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn-secondary{background:#e2e8f0;color:#334155}
+.btn-secondary:hover{background:#cbd5e1;box-shadow:none}
+.btn-success{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.btn-warning{background:linear-gradient(135deg,#d97706,#f59e0b)}
+.btn-copy{background:linear-gradient(135deg,#0ea5e9,#0284c7);font-weight:700}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:1rem;min-height:72vh}
+.pane{background:#fff;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.06);display:flex;flex-direction:column;overflow:hidden}
+.pane-header{display:flex;justify-content:space-between;align-items:center;padding:.6rem 1rem;background:#f8fafc;border-bottom:1px solid #e2e8f0;font-size:.85rem;font-weight:600;color:#475569;gap:.5rem;flex-wrap:wrap}
+.pane-header .badge{background:#dbeafe;color:#1e40af;padding:.15rem .5rem;border-radius:6px;font-size:.75rem}
+.pane-header .tabs{display:flex;gap:.3rem}
+.pane-header .tab{padding:.3rem .7rem;border:1px solid #e2e8f0;background:#fff;border-radius:6px;font-size:.75rem;font-weight:600;cursor:pointer;color:#475569;transition:.2s}
+.pane-header .tab.active{background:#2563eb;color:#fff;border-color:#2563eb}
+.pane-header .tab:hover:not(.active){background:#f1f5f9}
+#articleInput{flex:1;width:100%;border:none;padding:1rem;font-family:'Segoe UI',sans-serif;font-size:.95rem;line-height:1.6;resize:none;outline:none;background:#fff;color:#1a1a2e;min-height:450px}
+#outputCode{flex:1;width:100%;border:none;padding:1rem;font-family:'Fira Code','Consolas',monospace;font-size:.82rem;line-height:1.5;resize:none;outline:none;background:#0f172a;color:#e2e8f0;tab-size:2;min-height:450px;display:none}
+#previewFrame{flex:1;width:100%;border:none;background:#fff;min-height:450px;display:none}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:.5rem 1rem;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:.8rem;color:#64748b;gap:.5rem;flex-wrap:wrap}
+.options{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;font-size:.82rem;margin-bottom:1rem;background:#fff;border-radius:10px;padding:.7rem 1rem;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.options label{display:flex;align-items:center;gap:.35rem;cursor:pointer;color:#334155;font-weight:500}
+.options input[type=text],.options input[type=url]{padding:.35rem .6rem;border:1px solid #cbd5e1;border-radius:6px;font-size:.82rem;font-family:inherit;outline:none;min-width:180px}
+.options input[type=text]:focus,.options input[type=url]:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.copy-toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);background:#16a34a;color:#fff;padding:.7rem 1.4rem;border-radius:10px;font-weight:600;font-size:.9rem;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:9999;transition:transform .3s ease;display:flex;align-items:center;gap:.5rem}
+.copy-toast.show{transform:translateX(-50%) translateY(0)}
+.faq{margin-top:2rem}
+.faq h2{font-size:1.4rem;margin-bottom:1rem}
+.faq-item{background:#fff;border-radius:12px;padding:1rem 1.25rem;margin-bottom:.75rem;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.faq-item h3{font-size:1rem;margin-bottom:.35rem;color:#1e293b}
+.faq-item p{font-size:.9rem;color:#64748b}
+footer{background:#1e293b;color:#94a3b8;padding:1.5rem 0;text-align:center;font-size:.9rem;margin-top:3rem}
+footer a{color:#60a5fa;text-decoration:none}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.pane{min-height:45vh}.hero h1{font-size:1.5rem}}
 </style>
 </head>
 <body>
 
-<!-- ============ HEADER ============ -->
-<header class="site-header">
+<div class="copy-toast" id="copyToast">✅ HTML copied to clipboard!</div>
+
+<header>
 <div class="container">
-<a href="/" class="site-logo">🛠️ FreeToolIndia</a>
-<nav class="site-nav">
+<a href="/" class="logo">🛠️ FreeToolIndia</a>
+<nav>
 <a href="/">Home</a>
 <a href="/about.html">About</a>
 <a href="/contact.html">Contact</a>
@@ -157,52 +76,33 @@ footer { background: linear-gradient(135deg, #0f172a, #1e293b); color: #94a3b8; 
 </div>
 </header>
 
-<!-- ============ HERO ============ -->
-<section class="hero">
-<div class="hero-content">
-<div class="hero-badge">✨ 100% Free • No Sign-Up • Runs in Your Browser</div>
-<h1>Article to <span class="gradient">HTML</span> Converter</h1>
-<p>Paste any article on the left → get clean, SEO-ready HTML5 in the same structure on the right. Auto-detects headings, paragraphs, lists, tables, FAQ and references — with meta tags, FAQ schema and live preview.</p>
-</div>
-</section>
-
-<!-- ============ TOOL CARD ============ -->
-<div class="container">
-<div class="tool-wrap">
-
-<div class="info-banner">
-<div class="icon">💡</div>
-<div class="txt">
-<strong>How to use</strong>
-Paste your article → HTML generates automatically → click <strong>📋 Copy HTML</strong> (top-right of output box) or <strong>⬇️ Download .html</strong>. Use the <strong>Live Preview</strong> tab to see the rendered result.
-</div>
+<main class="container">
+<div class="hero">
+<h1>Article to HTML Converter <span style="background:linear-gradient(135deg,#dc2626,#991b1b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">— HealthCalc Style</span></h1>
+<p>Paste any article on the left → get clean, SEO-ready HTML in <strong>HealthCalc blog style</strong> on the right. Auto-detects headings, paragraphs, lists, tables, FAQ, references. Includes meta tags, schema, TOC, live preview, copy and download.</p>
 </div>
 
-<!-- ============ OPTIONS ============ -->
 <div class="options">
 <label><input type="checkbox" id="addMeta" checked> SEO meta tags</label>
 <label><input type="checkbox" id="addSchema" checked> FAQ schema</label>
-<label><input type="checkbox" id="addStyles" checked> Clean CSS</label>
-<label><input type="checkbox" id="makeTOC" checked> Auto Table of Contents</label>
-<label><input type="checkbox" id="minify"> Minify output</label>
-<label>Site name: <input type="text" id="siteName" value="HealthCalc.in" placeholder="e.g. HealthCalc.in"></label>
-<label>Canonical URL: <input type="url" id="canonicalUrl" value="https://healthcalc.in/" placeholder="https://example.com/"></label>
+<label><input type="checkbox" id="addStyles" checked> HealthCalc CSS</label>
+<label><input type="checkbox" id="makeTOC" checked> Auto TOC</label>
+<label><input type="checkbox" id="minify"> Minify</label>
+<label>Site name: <input type="text" id="siteName" value="HealthCalc" placeholder="HealthCalc"></label>
+<label>Canonical URL: <input type="url" id="canonicalUrl" value="https://healthcalc.in/blog/" placeholder="https://healthcalc.in/blog/"></label>
 </div>
 
-<!-- ============ TOOLBAR ============ -->
 <div class="toolbar">
 <button class="btn btn-success" id="convertBtn">🔄 Convert to HTML</button>
 <button class="btn btn-warning" id="formatBtn">🎨 Format</button>
 <button class="btn btn-copy" id="copyBtn">📋 Copy HTML</button>
+<button class="btn btn-secondary" id="copyPreviewBtn">📋 Copy Preview HTML</button>
 <button class="btn btn-secondary" id="downloadBtn">⬇️ Download .html</button>
 <button class="btn btn-secondary" id="clearBtn">🗑️ Clear</button>
 <button class="btn btn-secondary" id="sampleBtn">📄 Load Sample</button>
 </div>
 
-<!-- ============ WORKSPACE ============ -->
 <div class="workspace">
-
-<!-- LEFT: INPUT -->
 <div class="pane">
 <div class="pane-header">
 <span>📝 Article Input</span>
@@ -214,8 +114,7 @@ Paste your article → HTML generates automatically → click <strong>📋 Copy 
 </div>
 </div>
 
-<!-- RIGHT: OUTPUT -->
-<div class="pane output-pane">
+<div class="pane">
 <div class="pane-header">
 <span>💻 Output</span>
 <div class="tabs">
@@ -224,7 +123,6 @@ Paste your article → HTML generates automatically → click <strong>📋 Copy 
 </div>
 <span class="badge" id="outputStats">—</span>
 </div>
-<button class="copy-float" id="copyFloatBtn" title="Copy HTML to clipboard">📋 Copy</button>
 <textarea id="outputCode" placeholder="HTML code will appear here..." readonly></textarea>
 <iframe id="previewFrame" sandbox="allow-same-origin"></iframe>
 <div class="statusbar">
@@ -232,82 +130,21 @@ Paste your article → HTML generates automatically → click <strong>📋 Copy 
 <span id="renderTime">—</span>
 </div>
 </div>
-
-</div>
-</div>
 </div>
 
-<!-- ============ FAQ ============ -->
-<section class="faq-section">
-<div class="container">
+<div class="faq">
 <h2>Frequently Asked Questions</h2>
-<p class="sub">Everything you need to know about the converter.</p>
+<div class="faq-item"><h3>Does it match HealthCalc article style?</h3><p>Yes. The generated HTML includes the exact HealthCalc blog CSS — red primary color, card layout, TOC box, tables, info/warning/danger boxes, FAQ accordion, author box, sources box, share buttons and more.</p></div>
+<div class="faq-item"><h3>How do I copy the HTML?</h3><p>Click the "Copy HTML" button (blue). It copies the full HTML code to your clipboard. You'll see a green toast confirmation.</p></div>
+<div class="faq-item"><h3>What is "Copy Preview HTML"?</h3><p>It copies the HTML from the live preview (after browser rendering). Useful if you want the exact rendered output.</p></div>
+<div class="faq-item"><h3>Does it preserve my article structure?</h3><p>Yes. Paragraphs → &lt;p&gt;, headings → &lt;h2&gt;/&lt;h3&gt;, lists → &lt;ul&gt;/&lt;ol&gt;, tables → &lt;table&gt;, FAQ → &lt;details&gt; accordion, references → &lt;ul&gt;.</p></div>
+<div class="faq-item"><h3>Is my text stored?</h3><p>No. Everything runs in your browser. Your text never leaves your device.</p></div>
+</div>
+</main>
 
-<div class="faq-list">
-<div class="faq-item">
-<div class="faq-q" onclick="toggleFaq(this)">How does this tool detect headings? <span class="plus">+</span></div>
-<div class="faq-a">Short lines that don't end with a period are treated as headings. The first line becomes the H1 title. FAQ section automatically splits questions (ending with ?) and answers.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q" onclick="toggleFaq(this)">Does it preserve the original format? <span class="plus">+</span></div>
-<div class="faq-a">Yes. Paragraphs → &lt;p&gt;, lists → &lt;ul&gt;/&lt;li&gt;, numbered lists → &lt;ol&gt;/&lt;li&gt;, tables → &lt;table&gt;, FAQ → &lt;h3&gt;+&lt;p&gt;, references → &lt;ul&gt;. The output structure matches your input.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q" onclick="toggleFaq(this)">How do I copy the generated HTML? <span class="plus">+</span></div>
-<div class="faq-a">Click the "📋 Copy HTML" button in the toolbar, or the floating "📋 Copy" button at the top-right of the output box. Both copy the full HTML to your clipboard.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q" onclick="toggleFaq(this)">Is my text stored? <span class="plus">+</span></div>
-<div class="faq-a">No. Everything runs in your browser. Your text never leaves your device.</div>
-</div>
-<div class="faq-item">
-<div class="faq-q" onclick="toggleFaq(this)">Can I preview the result? <span class="plus">+</span></div>
-<div class="faq-a">Yes. Click the "Live Preview" tab to see the rendered HTML before downloading.</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- ============ FOOTER ============ -->
 <footer>
-<div class="footer-grid">
-<div class="footer-col">
-<h4>🌍 FreeToolIndia</h4>
-<p>Powerful free tools for everyone. No login, no tracking, no watermark. Built with ❤️ in India, made for the world.</p>
-</div>
-<div class="footer-col">
-<h4>Tools</h4>
-<ul>
-<li><a href="/resume-builder.html">Resume Builder</a></li>
-<li><a href="/ats-scanner.html">ATS Scanner</a></li>
-<li><a href="/tax-calculator.html">Tax Calculator</a></li>
-<li><a href="/html-viewer.html">HTML Viewer</a></li>
-<li><a href="/code-runner.html">Code Runner</a></li>
-<li><a href="/article-to-html.html">Article to HTML</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4>Company</h4>
-<ul>
-<li><a href="/about.html">About Us</a></li>
-<li><a href="/contact.html">Contact</a></li>
-<li><a href="/privacy.html">Privacy Policy</a></li>
-<li><a href="/terms.html">Terms & Conditions</a></li>
-<li><a href="/disclaimer.html">Disclaimer</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4>Connect</h4>
-<ul>
-<li><a href="mailto:contact@freetoolindia.com">📧 Email Us</a></li>
-<li><a href="mailto:suggest@freetoolindia.com">💡 Suggest a Tool</a></li>
-<li><a href="mailto:bug@freetoolindia.com">🐞 Report a Bug</a></li>
-</ul>
-</div>
-</div>
-<div class="footer-bottom">
-<p>© 2025 FreeToolIndia.com — All tools free forever. Made with ❤️ for the World.</p>
-<p style="font-size: 0.78rem; opacity: 0.7;">Privacy-first • No tracking • No data collection</p>
+<div class="container">
+<p>© 2025 <a href="https://www.freetoolindia.com">FreeToolIndia</a> — Free online tools for India. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
 </div>
 </footer>
 
@@ -318,7 +155,7 @@ const previewFrame=document.getElementById('previewFrame');
 const convertBtn=document.getElementById('convertBtn');
 const formatBtn=document.getElementById('formatBtn');
 const copyBtn=document.getElementById('copyBtn');
-const copyFloatBtn=document.getElementById('copyFloatBtn');
+const copyPreviewBtn=document.getElementById('copyPreviewBtn');
 const downloadBtn=document.getElementById('downloadBtn');
 const clearBtn=document.getElementById('clearBtn');
 const sampleBtn=document.getElementById('sampleBtn');
@@ -336,80 +173,333 @@ const outputStatus=document.getElementById('outputStatus');
 const renderTime=document.getElementById('renderTime');
 const tabHTML=document.getElementById('tabHTML');
 const tabPreview=document.getElementById('tabPreview');
+const copyToast=document.getElementById('copyToast');
 
-// ===== SAMPLE ARTICLE =====
-const SAMPLE=`Calorie Calculator Guide: How Many Calories Do You Need?
+// ===== HEALTHCALC ARTICLE CSS (embedded in generated HTML) =====
+const HEALTHCALC_CSS = `
+:root {
+  --primary: #dc2626; --primary-hover: #b91c1c; --primary-light: #fef2f2;
+  --secondary: #2563eb; --success: #10b981; --warning: #f59e0b;
+  --card-bg: #ffffff; --text: #1e293b; --text-muted: #64748b; --border: #e2e8f0;
+  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #fef2f2 100%);
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.02);
+  --shadow-md: 0 8px 16px rgba(0,0,0,0.06);
+  --shadow-hover: 0 20px 40px rgba(220, 38, 38, 0.1);
+  --radius-md: 12px; --radius-lg: 20px; --radius-xl: 28px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+body.dark {
+  --primary-light: #450a0a; --card-bg: #1e293b; --text: #f8fafc;
+  --text-muted: #94a3b8; --border: #334155;
+  --bg-gradient: linear-gradient(135deg, #020617 0%, #0f172a 100%);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg-gradient); color: var(--text); line-height: 1.7; min-height: 100vh; }
+.container { max-width: 850px; margin: 0 auto; padding: 20px; }
 
-A calorie calculator helps you estimate daily energy requirements using your age, body measurements and activity level. This guide explains how the HealthCalc tool works, what BMR and TDEE mean, and how to interpret your results without treating an estimate as a strict dietary prescription.
+.top-nav { background: var(--card-bg); backdrop-filter: blur(12px); padding: 16px 240px 16px 24px; border-radius: 100px; margin-bottom: 24px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); position: sticky; top: 16px; z-index: 1000; }
+.nav-inner { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.nav-inner a { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 14px; padding: 8px 20px; border-radius: 50px; transition: var(--transition); }
+.nav-inner a:hover, .nav-inner a.active { background: var(--primary); color: white; }
 
-What is a calorie calculator?
+.breadcrumb { font-size: 13px; color: var(--text-muted); margin-bottom: 20px; }
+.breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 600; }
+.breadcrumb a:hover { text-decoration: underline; }
 
-A calorie calculator estimates how much energy your body uses over a typical day. It combines information about your body and your usual activity to produce a starting point for understanding your energy needs.
+.article-header { text-align: center; padding: 10px 0 30px; }
+.article-category { display: inline-block; padding: 6px 16px; background: var(--primary-light); color: var(--primary); border-radius: 20px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 16px; }
+.article-title { font-size: clamp(28px, 4.5vw, 42px); font-weight: 900; line-height: 1.2; margin-bottom: 16px; color: var(--text); letter-spacing: -0.5px; }
+.article-meta { display: flex; justify-content: center; gap: 24px; font-size: 13px; color: var(--text-muted); flex-wrap: wrap; margin-top: 16px; }
+.article-meta span { display: inline-flex; align-items: center; gap: 6px; }
 
-BMR vs TDEE: understanding the difference
+.toc-box { background: var(--card-bg); border-radius: var(--radius-lg); padding: 24px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); margin: 24px 0; }
+.toc-box h3 { font-size: 16px; font-weight: 800; margin-bottom: 12px; color: var(--primary); }
+.toc-box ol { list-style: none; counter-reset: toc; padding-left: 0; }
+.toc-box li { counter-increment: toc; padding: 6px 0; font-size: 14px; }
+.toc-box li::before { content: counter(toc) '. '; color: var(--primary); font-weight: 700; margin-right: 8px; }
+.toc-box a { color: var(--text); text-decoration: none; font-weight: 500; }
+.toc-box a:hover { color: var(--primary); }
 
-Basal metabolic rate, or BMR, describes the energy required to sustain essential functions under strictly controlled resting conditions. Total daily energy expenditure, or TDEE, is broader. It includes resting energy use, the energy required to process food, structured exercise and ordinary movement.
+.article-content { background: var(--card-bg); border-radius: var(--radius-lg); padding: 36px; box-shadow: var(--shadow-md); border: 1px solid var(--border); }
+.article-content h2 { font-size: 26px; font-weight: 800; margin: 32px 0 14px; color: var(--primary); scroll-margin-top: 100px; }
+.article-content h2:first-child { margin-top: 0; }
+.article-content h3 { font-size: 19px; font-weight: 700; margin: 24px 0 10px; color: var(--text); }
+.article-content p { margin-bottom: 16px; color: var(--text); font-size: 16px; }
+.article-content strong { color: var(--primary); font-weight: 700; }
+.article-content ul, .article-content ol { margin: 16px 0; padding-left: 28px; }
+.article-content li { margin-bottom: 10px; font-size: 16px; }
+.article-content a { color: var(--primary); font-weight: 600; text-decoration: underline; }
 
-How daily calorie needs are calculated
+.article-content table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; box-shadow: var(--shadow-sm); border-radius: var(--radius-md); overflow: hidden; }
+.article-content th { background: var(--primary); color: white; padding: 14px 16px; text-align: left; font-weight: 700; }
+.article-content td { padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.article-content tr:last-child td { border-bottom: none; }
+.article-content tr:nth-child(even) td { background: var(--primary-light); }
+body.dark .article-content tr:nth-child(even) td { background: rgba(220, 38, 38, 0.1); }
 
-A widely used method is the Mifflin–St Jeor equation, introduced in a 1990 study of adult resting energy expenditure.
+.article-content blockquote { border-left: 4px solid var(--primary); padding: 16px 20px; background: var(--primary-light); margin: 20px 0; border-radius: 8px; font-style: italic; }
+body.dark .article-content blockquote { background: rgba(220, 38, 38, 0.15); }
 
-- Male: RMR = 10 × weight + 6.25 × height − 5 × age + 5
-- Female: RMR = 10 × weight + 6.25 × height − 5 × age − 161
+.info-box { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 2px solid #3b82f6; border-radius: var(--radius-md); padding: 20px; margin: 20px 0; }
+body.dark .info-box { background: rgba(59, 130, 246, 0.1); border-color: #3b82f6; }
+.info-box h4 { font-size: 15px; font-weight: 800; color: #1e40af; margin-bottom: 10px; }
+body.dark .info-box h4 { color: #60a5fa; }
+.info-box p { margin-bottom: 8px; font-size: 14px; }
+body.dark .info-box p { color: #cbd5e1; }
 
-After estimating resting expenditure, a simple calculator multiplies that number by an activity factor to approximate total daily expenditure.
+.warning-box { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 2px solid #f59e0b; border-radius: var(--radius-md); padding: 20px; margin: 20px 0; }
+body.dark .warning-box { background: rgba(245, 158, 11, 0.1); }
+.warning-box h4 { font-size: 15px; font-weight: 800; color: #78350f; margin-bottom: 10px; }
+body.dark .warning-box h4 { color: #fcd34d; }
+.warning-box p { margin-bottom: 8px; font-size: 14px; color: #78350f; }
+body.dark .warning-box p { color: #fcd34d; }
 
-Worked example: from resting energy to maintenance
+.danger-box { background: linear-gradient(135deg, #fee2e2, #fecaca); border: 2px solid #dc2626; border-radius: var(--radius-md); padding: 20px; margin: 20px 0; }
+body.dark .danger-box { background: rgba(220, 38, 38, 0.15); }
+.danger-box h4 { font-size: 15px; font-weight: 800; color: #991b1b; margin-bottom: 10px; }
+body.dark .danger-box h4 { color: #fca5a5; }
+.danger-box p { margin-bottom: 8px; font-size: 14px; color: #991b1b; }
+body.dark .danger-box p { color: #fca5a5; }
 
-Consider a fictional 30-year-old adult in the male equation category who weighs 70 kilograms and is 175 centimetres tall.
+.cta-box { background: linear-gradient(135deg, var(--primary), #991b1b); color: white; padding: 28px; border-radius: var(--radius-lg); text-align: center; margin: 32px 0; }
+.cta-box h3 { font-size: 22px; margin-bottom: 8px; font-weight: 800; }
+.cta-box p { margin-bottom: 18px; opacity: 0.9; font-size: 15px; }
+.cta-btn { display: inline-block; background: white; color: var(--primary); padding: 14px 32px; border-radius: 50px; font-weight: 700; text-decoration: none; transition: all 0.3s; font-size: 15px; }
+.cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.25); }
 
-- Weight term: 700
-- Height term: 1,093.75
-- Age term: 150
-- Estimated resting expenditure: 1,648.75 kcal per day
+.medical-disclaimer { background: var(--primary-light); border-left: 4px solid var(--primary); padding: 20px; border-radius: 0 var(--radius-md) var(--radius-md) 0; margin: 32px 0; font-size: 13px; line-height: 1.7; }
+body.dark .medical-disclaimer { background: rgba(220, 38, 38, 0.15); }
+.medical-disclaimer strong { color: var(--primary); }
 
-Maintenance, weight loss and weight gain
+.author-box { background: var(--card-bg); border-radius: var(--radius-lg); padding: 24px; margin: 32px 0; box-shadow: var(--shadow-md); display: flex; gap: 20px; align-items: center; flex-wrap: wrap; border: 1px solid var(--border); }
+.author-avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), #991b1b); display: flex; align-items: center; justify-content: center; color: white; font-size: 22px; font-weight: 800; flex-shrink: 0; }
+.author-info h4 { font-weight: 800; margin-bottom: 4px; font-size: 16px; }
+.author-info p { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
 
-Weight maintenance describes a situation in which energy intake and expenditure are broadly balanced over time. A calorie deficit means energy intake is lower than energy expenditure over a period of time. A surplus means intake is higher.
+.sources-box { background: var(--card-bg); border-radius: var(--radius-lg); padding: 24px; margin: 32px 0; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+.sources-box h3 { font-size: 16px; font-weight: 800; margin-bottom: 14px; color: var(--primary); }
+.sources-box ul { list-style: none; padding: 0; }
+.sources-box li { padding: 8px 0; font-size: 13px; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+.sources-box li:last-child { border-bottom: none; }
 
-Applying calorie information to Indian meals
+.faq-section { margin: 32px 0; }
+.faq-section h2 { font-size: 26px; font-weight: 800; margin-bottom: 16px; color: var(--primary); }
+.faq-section details { background: var(--card-bg); padding: 18px 22px; border-radius: var(--radius-md); margin-bottom: 12px; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+.faq-section summary { font-weight: 700; cursor: pointer; font-size: 15px; color: var(--text); list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.faq-section summary::-webkit-details-marker { display: none; }
+.faq-section summary::after { content: '+'; color: var(--primary); font-size: 22px; font-weight: 700; }
+.faq-section details[open] summary::after { content: '−'; }
+.faq-section p { margin-top: 12px; color: var(--text-muted); font-size: 14px; line-height: 1.7; }
 
-Indian meals vary widely across regions, households and cooking traditions. A calorie estimate is most useful when it accommodates familiar foods instead of requiring a completely different cuisine.
+.share-buttons { display: flex; gap: 10px; margin: 24px 0; flex-wrap: wrap; justify-content: center; }
+.share-btn { padding: 10px 20px; border-radius: 50px; border: none; cursor: pointer; font-weight: 600; font-size: 13px; color: white; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.3s; font-family: inherit; }
+.share-btn:hover { transform: translateY(-2px); }
+.share-twitter { background: #1da1f2; }
+.share-facebook { background: #1877f2; }
+.share-whatsapp { background: #25d366; }
+.share-copy { background: var(--primary); }
+
+.back-to-blog { display: inline-flex; align-items: center; gap: 8px; color: var(--primary); text-decoration: none; font-weight: 600; margin: 20px 0; }
+.back-to-blog:hover { text-decoration: underline; }
+
+footer { text-align: center; padding: 30px 16px; color: var(--text-muted); font-size: 13px; border-top: 1px solid var(--border); margin-top: 40px; }
+footer a { color: var(--primary); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+@media(max-width: 768px) {
+  .top-nav { padding: 10px 140px 10px 14px; }
+  .article-content { padding: 24px 20px; }
+  .article-content h2 { font-size: 22px; }
+  .article-content h3 { font-size: 17px; }
+}
+@media(max-width: 480px) {
+  .top-nav { padding: 10px 120px 10px 14px; }
+  .article-content { padding: 20px 16px; }
+  .article-title { font-size: 24px; }
+}
+`;
+
+// ===== SAMPLE (aapke ASCVD article ka trimmed version) =====
+const SAMPLE=`ASCVD Risk Score Kya Hai? 10-Year Heart Attack Risk Explained (India + International 2026)
+
+ASCVD risk score kya hai? ASCVD (Atherosclerotic Cardiovascular Disease) risk score ek percentage hai jo agle 10 saal me heart attack, stroke, ya cardiovascular death hone ki probability batata hai. Ye ACC/AHA Pooled Cohort Equations se calculate hota hai — age, blood pressure, cholesterol, smoking, diabetes, aur other factors ke basis par.
+
+Aapne Google par "ASCVD risk kya hai", "10-year heart attack risk", ya "heart risk calculator" search kiya hoga. Ye article sab kuch cover karta hai — full form se lekar statin decision tak, India (CSI) se international (ACC/AHA) tak.
+
+ASCVD Kya Hai? (Full Form & Meaning)
+
+ASCVD ka full form: Atherosclerotic Cardiovascular Disease
+
+- Atherosclerotic — atherosclerosis (artery blockage due to plaque buildup)
+- Cardiovascular — heart and blood vessels
+- Disease — condition affecting the heart and blood vessels
+
+ASCVD ek umbrella term hai jo in conditions ko cover karta hai:
+
+- Heart attack (myocardial infarction)
+- Stroke (ischemic stroke)
+- Cardiovascular death (sudden cardiac death, fatal MI, fatal stroke)
+- Angina (chest pain due to reduced blood flow)
+- Peripheral artery disease (PAD — leg artery blockage)
+
+Important: Ye sab ek hi underlying condition se aate hain — atherosclerosis (arteries me plaque buildup).
+
+ASCVD Risk Score Kya Hai?
+
+ASCVD risk score ek percentage hai (0%–100%) jo batata hai ki agle 10 saal me aapko heart attack, stroke, ya cardiovascular death hone ki probability kitni hai.
+
+Example:
+
+- ASCVD risk 3% — 10 saal me 3% chance (low risk)
+- ASCVD risk 8% — 10 saal me 8% chance (intermediate risk)
+- ASCVD risk 25% — 10 saal me 25% chance (high risk)
+
+Ye score screening tool hai — iska kaam ye identify karna hai ki kisko further medical evaluation ya treatment (statin, BP control) ki zaroorat hai.
+
+ACC/AHA Pooled Cohort Equations (PCE)
+
+Pooled Cohort Equations (PCE) 2013 me ACC/AHA ne develop kiye the. Ye 4 large US cohort studies (Framingham, ARIC, CARDIA, CHS) ke data se derived hain — 25,000+ participants.
+
+PCE me use hone wale factors:
+
+- Age (years)
+- Sex (male/female)
+- Race (White/African American — South Asian separately)
+- Total cholesterol (mg/dL)
+- HDL cholesterol (mg/dL)
+- Systolic BP (mmHg)
+- BP medication (yes/no)
+- Smoking (yes/no)
+- Diabetes (yes/no)
+
+PCE accuracy: C-index ~0.70–0.75 (US cohorts me). Ye "moderate" accuracy hai.
+
+Risk Categories: India vs International
+
+Sabse important difference: India (CSI 2023) ke thresholds lower hain kyunki Indian populations me baseline risk higher hai.
+
+Risk Category | ACC/AHA (US) | CSI (India) | NICE/QRISK3 (UK)
+Low | <5% | <5% | <10%
+Borderline | 5–<7.5% | 5–<10% | 10–<15%
+Intermediate | 7.5–<20% | 10–<20% | 15–<20%
+High | ≥20% | ≥20% | ≥20%
+
+Why South Asians Have Higher Risk
+
+South Asians (including Indians) me ASCVD risk Western populations se zyada hota hai — even at the same BMI and lifestyle.
+
+Reasons:
+
+- Genetics: South Asians me ASCVD 5–10 years earlier develop hota hai
+- Body composition: Same BMI par 2–4x higher body fat, especially visceral fat
+- Lower muscle mass: South Asian phenotype me muscle mass kam hota hai
+- Insulin resistance: Indians me lower BMI par bhi insulin resistance hoti hai
+- Lipoprotein(a): Lp(a) levels South Asians me higher hote hain
+
+Risk Enhancers (ACC/AHA 2018)
+
+Risk enhancers wo factors hain jo base PCE equation se zyada ASCVD risk badhate hain.
+
+Risk Enhancer | Threshold | What It Means
+Family history of premature ASCVD | Male <55, Female <65 | Parent/sibling had heart attack/stroke early
+Chronic kidney disease | eGFR <60 | Kidney disease increases CV risk
+Metabolic syndrome | 3+ of: belly fat, high BP, high sugar | Clusters of CV risk factors
+Triglycerides ≥175 mg/dL | ≥175 mg/dL | High TG = higher CV risk
+hsCRP ≥2 mg/L | ≥2 mg/L | High-sensitivity CRP = inflammation marker
+Lp(a) ≥50 mg/dL | ≥50 mg/dL | Genetic Lp(a) = independent risk factor
+
+Statin Decision: When to Start
+
+Statin therapy ASCVD prevention ke liye sabse effective medication hai. Decision risk score + enhancers + patient preference par based hai.
+
+ASCVD Risk | Enhancers? | Statin Recommendation
+<5% (Low) | No | Lifestyle only
+5–<7.5% (Borderline) | No | Lifestyle + risk discussion
+5–<7.5% (Borderline) | Yes (≥1) | Consider moderate-intensity statin
+7.5–<20% (Intermediate) | Any | Moderate-intensity statin
+≥20% (High) | Any | High-intensity statin
+
+Heart Age / Vascular Age
+
+Heart Age (Vascular Age) wo age hai jis par ek person with IDEAL risk factors ko aapke current 10-year ASCVD risk ke barabar risk hota hai.
+
+How to Lower Your ASCVD Risk
+
+ASCVD risk modifiable hai. Ye lifestyle changes risk ko significantly reduce karte hain:
+
+1. Stop Smoking (Biggest Impact)
+Quitting can cut risk by ~50% within 1–2 years.
+
+2. Control Blood Pressure
+Target: <130/80 mmHg (if tolerated). Reduce salt (<5g/day), DASH diet, exercise.
+
+3. Improve Cholesterol
+Target LDL: <100 mg/dL (or <70 if high risk). Reduce saturated fat, trans fat.
+
+4. Manage Diabetes
+Target HbA1c: <7%. Tight sugar control reduces CV risk.
+
+5. Exercise
+ICMR: 60 min/day moderate activity. WHO: 150 min/week moderate.
+
+6. Indian Heart-Healthy Diet
+Eat: Dal, sabzi, whole wheat roti, brown rice, curd, fruits, vegetables, nuts.
+Limit: Deep-fried foods, sweets, sugary drinks, excess oil, ghee.
 
 References
 
-Mifflin et al. A new predictive equation for resting energy expenditure in healthy individuals (1990).
-National Academies: Dietary Reference Intakes for Energy, factors affecting energy expenditure (2023).
-Academy of Nutrition and Dietetics: energy estimation equations.
+Goff DC Jr, et al. (2013) ACC/AHA Guideline on the Assessment of Cardiovascular Risk. Circulation. 2014;129(25 Suppl 2):S49-73.
+2018 AHA/ACC Cholesterol Guideline (Grundy SM, et al.)
+Cardiological Society of India (CSI) 2023 Lipid Guidelines
+NICE CG181 (QRISK3) — Cardiovascular Disease: Risk Assessment
+ESC 2021 SCORE2 / SCORE2-OP Guidelines
 
 Frequently asked questions
 
-How many calories do I need per day?
+ASCVD full form kya hai?
 
-There is no single requirement for every adult. Age, body size, activity, physiology and health circumstances influence energy needs. A TDEE estimate can provide an initial reference, but individual assessment may be necessary.
+ASCVD ka full form Atherosclerotic Cardiovascular Disease hai. Ye ek umbrella term hai jo heart attack, stroke, and cardiovascular death ko cover karta hai — sab ek hi underlying condition (atherosclerosis — artery blockage) se aate hain.
 
-Is BMR the same as maintenance calories?
+ASCVD risk score kya hai?
 
-No. BMR refers to energy used under basal conditions, while maintenance calories reflect total expenditure, including movement and food processing. The two values serve different purposes.
+ASCVD risk score ek percentage hai jo agle 10 saal me heart attack, stroke, ya cardiovascular death hone ki probability batata hai. Ye ACC/AHA Pooled Cohort Equations se calculate hota hai.
 
-Can I use a calorie calculator without exercising?
+High ASCVD risk score kya hai India me?
 
-Yes. Select the activity category that reflects your usual routine. Your body still uses energy for essential functions and ordinary movement even without structured workouts.
+India (CSI 2023) ke according, 10-year ASCVD risk 10% ya zyada high risk mana jata hai aur statin therapy recommend ki jati hai.
 
-Do I need to count calories every day?
+South Asian risk alag kyun hai?
 
-No. Many people use meal routines, appetite awareness and varied food choices without numerical tracking. If tracking is stressful or medically inappropriate, consider other approaches with professional support.`;
+South Asians (Indians) me ASCVD 5–10 years earlier develop hota hai aur same BMI par Western populations se 2–4x higher risk hota hai. Isliye ×1.4 calibration option diya jata hai.
 
-// ===== HELPERS =====
-function escapeHTML(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-function slugify(s){ return s.toLowerCase().trim().replace(/[^a-z0-9\s-]/g,'').replace(/\s+/g,'-').replace(/-+/g,'-').slice(0,60); }
+Statin kab start karna chahiye?
 
-// ===== PARSE ARTICLE =====
+ACC/AHA 2018 ke according: Low risk (<5%) no enhancers = lifestyle only. Borderline (5–7.5%) with ≥1 enhancer = consider moderate statin. Intermediate (7.5–20%) = moderate statin. High (≥20%) = high-intensity statin.
+
+Heart Age kya hai?
+
+Heart Age (Vascular Age) wo age hai jis par ek person with IDEAL risk factors ko aapke current 10-year ASCVD risk ke barabar risk hota hai.`;
+
+// ===== Helpers =====
+function escapeHTML(s){
+return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function slugify(s){
+return s.toLowerCase().trim()
+.replace(/[^a-z0-9\s-]/g,'')
+.replace(/\s+/g,'-')
+.replace(/-+/g,'-')
+.slice(0,60);
+}
+
+// ===== Block parsing =====
 function parseBlocks(raw){
 const lines=raw.replace(/\r\n/g,'\n').split('\n').map(l=>l.replace(/\s+$/,'')).filter(l=>l.trim().length>0);
 const blocks=[];
-let title='';
 let startIdx=0;
+let title='';
+
 if(lines.length>0){
 const first=lines[0].trim();
 if(first.includes('·')||first.includes('|')){
@@ -420,6 +510,7 @@ title=first;
 startIdx=1;
 }
 }
+
 let currentSection='body';
 let inReferences=false;
 
@@ -427,18 +518,22 @@ for(let j=startIdx;j<lines.length;j++){
 const line=lines[j].trim();
 if(!line)continue;
 
-if(/^frequently asked questions$/i.test(line)){
-blocks.push({type:'h2',text:line});
+// FAQ section start
+if(/^frequently asked questions/i.test(line)){
+blocks.push({type:'h2', text:line});
 currentSection='faq';
 continue;
 }
+
+// References section
 if(/^references$/i.test(line)){
-blocks.push({type:'h2',text:line});
+blocks.push({type:'h2', text:line});
+currentSection='references';
 inReferences=true;
 continue;
 }
 
-// Table detection
+// Table detection: pipes
 if(line.includes('|')&&line.split('|').length>=2&&!/^https?:\/\//.test(line)){
 const cells=line.split('|').map(c=>c.trim()).filter(c=>c.length>0);
 if(cells.length>=2){
@@ -448,9 +543,9 @@ while(k<lines.length){
 const nl=lines[k].trim();
 if(!nl||!nl.includes('|')||/^https?:\/\//.test(nl))break;
 const nc=nl.split('|').map(c=>c.trim()).filter(c=>c.length>0);
-if(nc.length>=2){rows.push(nc);k++;}else break;
+if(nc.length>=2){rows.push(nc);k++;} else break;
 }
-blocks.push({type:'table',rows});
+blocks.push({type:'table', rows});
 j=k-1;
 continue;
 }
@@ -458,78 +553,145 @@ continue;
 
 // Numbered list
 if(/^\d+[.)]\s+/.test(line)){
-blocks.push({type:'ol-li',text:line.replace(/^\d+[.)]\s+/,'')});
+blocks.push({type:'ol-li', text:line.replace(/^\d+[.)]\s+/,'')});
 continue;
 }
+
 // Bullet list
 if(/^[-•*–—]\s+/.test(line)){
-blocks.push({type:'ul-li',text:line.replace(/^[-•*–—]\s+/,'')});
+blocks.push({type:'ul-li', text:line.replace(/^[-•*–—]\s+/,'')});
 continue;
 }
+
 // FAQ question
-if(currentSection==='faq'&&line.endsWith('?')&&line.length<150){
-blocks.push({type:'h3',text:line});
+if(currentSection==='faq' && line.endsWith('?') && line.length<200){
+blocks.push({type:'h3', text:line});
 continue;
 }
-// In FAQ
+
+// In FAQ: if previous was h3, this is answer; else if previous was p, join
 if(currentSection==='faq'){
-if(blocks.length>0&&blocks[blocks.length-1].type==='h3'){
-blocks.push({type:'p',text:line});
-} else if(blocks.length>0&&blocks[blocks.length-1].type==='p'){
+if(blocks.length>0 && blocks[blocks.length-1].type==='h3'){
+blocks.push({type:'p', text:line});
+} else if(blocks.length>0 && blocks[blocks.length-1].type==='p'){
 blocks[blocks.length-1].text+=' '+line;
 } else {
-blocks.push({type:'p',text:line});
+blocks.push({type:'p', text:line});
 }
 continue;
 }
-// References
+
+// In references
 if(inReferences){
-blocks.push({type:'ul-li',text:line});
+blocks.push({type:'ul-li', text:line});
 continue;
 }
+
 // Heading detection
 const wordCount=line.split(/\s+/).length;
 const endsWithPunct=/[.,;:]$/.test(line);
 const isShort=line.length<120;
 const isTitleCase=/^[A-Z0-9]/.test(line)||/^\d/.test(line);
 const hasSentenceStructure=wordCount>18;
-if(isShort&&!endsWithPunct&&isTitleCase&&!hasSentenceStructure){
-blocks.push({type:'h2',text:line});
+
+if(isShort && !endsWithPunct && isTitleCase && !hasSentenceStructure){
+blocks.push({type:'h2', text:line});
 continue;
 }
-blocks.push({type:'p',text:line});
-}
-return {title,blocks};
+
+blocks.push({type:'p', text:line});
 }
 
-// ===== BUILD HTML =====
+return {title, blocks};
+}
+
+// ===== Build HTML =====
 function buildHTML(){
 const raw=articleInput.value.trim();
 if(!raw){alert('Please paste an article first');return;}
 
-const {title,blocks}=parseBlocks(raw);
+const {title, blocks}=parseBlocks(raw);
 
-// TOC
+// Extract FAQ pairs
+let faqPairs=[];
+let currentQ=null;
+blocks.forEach(b=>{
+if(b.type==='h3' && b.text.endsWith('?')){
+currentQ=b.text;
+} else if(b.type==='p' && currentQ){
+faqPairs.push({q:currentQ, a:b.text});
+currentQ=null;
+}
+});
+
+// Auto TOC
 let tocHTML='';
-if(makeTOC.checked){
 const headings=blocks.filter(b=>b.type==='h2');
-if(headings.length>=3){
-tocHTML='<nav class="toc" aria-label="Table of contents">\n<h2>Contents</h2>\n<ul>\n';
+if(makeTOC.checked && headings.length>=2){
+tocHTML='<div class="toc-box">\n<h3>📋 Table of Contents</h3>\n<ol>\n';
 headings.forEach(h=>{
 tocHTML+='  <li><a href="#'+slugify(h.text)+'">'+escapeHTML(h.text)+'</a></li>\n';
 });
-tocHTML+='</ul>\n</nav>\n';
-}
+tocHTML+='</ol>\n</div>\n';
 }
 
-// Body
+// Body HTML
 let bodyHTML='';
 let listMode=null;
+let inReferences=false;
+let inFAQ=false;
+let faqOpenCount=0;
+
 function closeList(){
 if(listMode){bodyHTML+='</'+listMode+'>\n';listMode=null;}
 }
 
 blocks.forEach(b=>{
+// Track FAQ section
+if(b.type==='h2' && /frequently asked questions/i.test(b.text)){
+inFAQ=true;
+closeList();
+bodyHTML+='</article>\n\n<section class="faq-section">\n<h2>'+escapeHTML(b.text)+'</h2>\n';
+return;
+}
+
+// Track References
+if(b.type==='h2' && /^references$/i.test(b.text)){
+closeList();
+inReferences=true;
+bodyHTML+='<div class="sources-box">\n<h3>📚 '+escapeHTML(b.text)+'</h3>\n<ul>\n';
+return;
+}
+
+// If we're in references and hit h2, close sources box
+if(inReferences && b.type==='h2'){
+bodyHTML+='</ul>\n</div>\n';
+inReferences=false;
+}
+
+// FAQ section rendering (use <details> accordion)
+if(inFAQ){
+if(b.type==='h3' && b.text.endsWith('?')){
+const openAttr = faqOpenCount===0 ? ' open' : '';
+bodyHTML+='<details'+openAttr+'>\n<summary>'+escapeHTML(b.text)+'</summary>\n';
+faqOpenCount++;
+return;
+}
+if(b.type==='p'){
+bodyHTML+='<p>'+escapeHTML(b.text)+'</p>\n</details>\n';
+return;
+}
+}
+
+// References list items
+if(inReferences){
+if(b.type==='ul-li'||b.type==='p'){
+bodyHTML+='  <li>'+escapeHTML(b.text)+'</li>\n';
+}
+return;
+}
+
+// Regular content
 if(b.type==='ul-li'){
 if(listMode!=='ul'){closeList();bodyHTML+='<ul>\n';listMode='ul';}
 bodyHTML+='  <li>'+escapeHTML(b.text)+'</li>\n';
@@ -539,11 +701,20 @@ bodyHTML+='  <li>'+escapeHTML(b.text)+'</li>\n';
 } else {
 closeList();
 if(b.type==='h2'){
-bodyHTML+='<h2 id="'+slugify(b.text)+'">'+escapeHTML(b.text)+'</h2>\n';
+const id=slugify(b.text);
+bodyHTML+='<h2 id="'+id+'">'+escapeHTML(b.text)+'</h2>\n';
 } else if(b.type==='h3'){
 bodyHTML+='<h3>'+escapeHTML(b.text)+'</h3>\n';
 } else if(b.type==='p'){
-bodyHTML+='<p>'+escapeHTML(b.text)+'</p>\n';
+// Detect special boxes by keywords
+const txt=b.text;
+if(/^important:/i.test(txt)||/^warning:/i.test(txt)){
+bodyHTML+='<div class="warning-box">\n<h4>⚠️ Important</h4>\n<p>'+escapeHTML(txt)+'</p>\n</div>\n';
+} else if(/^note:/i.test(txt)){
+bodyHTML+='<div class="info-box">\n<h4>💡 Note</h4>\n<p>'+escapeHTML(txt)+'</p>\n</div>\n';
+} else {
+bodyHTML+='<p>'+escapeHTML(txt)+'</p>\n';
+}
 } else if(b.type==='table'){
 bodyHTML+='<table>\n<thead>\n<tr>\n';
 b.rows[0].forEach(c=>{bodyHTML+='  <th>'+escapeHTML(c)+'</th>\n';});
@@ -557,23 +728,22 @@ bodyHTML+='</tbody>\n</table>\n';
 }
 }
 });
+
 closeList();
 
-// FAQ pairs
-let faqPairs=[];
-let currentQ=null;
-blocks.forEach(b=>{
-if(b.type==='h3'&&b.text.endsWith('?')){
-currentQ=b.text;
-} else if(b.type==='p'&&currentQ){
-faqPairs.push({q:currentQ,a:b.text});
-currentQ=null;
+// Close any open containers
+if(inReferences){
+bodyHTML+='</ul>\n</div>\n';
 }
-});
+if(inFAQ){
+bodyHTML+='</section>\n';
+} else {
+bodyHTML+='</article>\n';
+}
 
-// Meta
+// Meta tags
 const descSource=(blocks.find(b=>b.type==='p')?.text||'').slice(0,155);
-const siteName=siteNameInput.value.trim()||'Example.com';
+const siteName=siteNameInput.value.trim()||'HealthCalc';
 const canonicalUrl=canonicalUrlInput.value.trim()||'';
 
 let metaTags='';
@@ -596,9 +766,9 @@ ${canonicalUrl?'<link rel="canonical" href="'+escapeHTML(canonicalUrl)+'">':''}
 `;
 }
 
-// Schema
+// FAQ schema
 let schemaTag='';
-if(addSchema.checked&&faqPairs.length>0){
+if(addSchema.checked && faqPairs.length>0){
 const faqSchema={
 "@context":"https://schema.org",
 "@type":"FAQPage",
@@ -619,30 +789,7 @@ ${JSON.stringify(faqSchema,null,2)}
 let styleTag='';
 if(addStyles.checked){
 styleTag=`
-<style>
-:root { --text: #1e293b; --muted: #64748b; --accent: #2563eb; --border: #e2e8f0; }
-* { box-sizing: border-box; }
-body { font-family: Georgia, 'Times New Roman', serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.75; color: var(--text); background: #fff; }
-article > h1 { font-size: 2.1rem; color: #0f172a; margin: 0 0 1.5rem; line-height: 1.25; font-weight: 800; }
-h2 { font-size: 1.5rem; color: #0f172a; margin: 2.5rem 0 1rem; font-weight: 700; line-height: 1.35; }
-h3 { font-size: 1.15rem; color: #1e293b; margin: 1.5rem 0 .5rem; font-weight: 700; }
-p { margin: 0 0 1rem; color: var(--text); }
-ul, ol { margin: 1rem 0 1.5rem 1.5rem; color: var(--text); }
-li { margin-bottom: .5rem; }
-a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
-a:hover { color: #1d4ed8; }
-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: .95rem; }
-th, td { padding: .7rem .9rem; text-align: left; border-bottom: 1px solid var(--border); }
-th { background: #f8fafc; font-weight: 700; color: #0f172a; }
-tr:hover td { background: #f8fafc; }
-.toc { background: #f8fafc; border-left: 4px solid var(--accent); border-radius: 8px; padding: 1.2rem 1.5rem; margin: 0 0 2rem; }
-.toc h2 { font-size: 1.05rem; margin: 0 0 .7rem; color: #0f172a; }
-.toc ul { margin: 0; padding-left: 1.2rem; }
-.toc li { margin-bottom: .35rem; font-size: .93rem; }
-.toc a { color: #334155; text-decoration: none; }
-.toc a:hover { color: var(--accent); text-decoration: underline; }
-@media (max-width: 640px) { body { margin: 20px auto; padding: 0 16px; } article > h1 { font-size: 1.6rem; } h2 { font-size: 1.25rem; } table { font-size: .85rem; } th, td { padding: .5rem .6rem; } }
-</style>
+<style>${HEALTHCALC_CSS}</style>
 `;
 }
 
@@ -652,32 +799,53 @@ let finalHTML=`<!DOCTYPE html>
 <head>
 ${metaTags}${schemaTag}${styleTag}</head>
 <body>
-<article>
-<h1>${escapeHTML(title)}</h1>
-${tocHTML}${bodyHTML}</article>
+
+<div class="container">
+
+<header class="article-header">
+<span class="article-category">📄 Article</span>
+<h1 class="article-title">${escapeHTML(title)}</h1>
+<div class="article-meta">
+<span>👤 ${escapeHTML(siteName)} Team</span>
+<span>📅 ${new Date().toLocaleDateString('en-US',{year:'numeric',month:'short',day:'numeric'})}</span>
+</div>
+</header>
+
+${tocHTML}${bodyHTML}
+
+<div class="medical-disclaimer">
+<strong>Disclaimer:</strong> This article is for educational purposes only. Always consult a qualified healthcare professional for personal advice.
+</div>
+
+</div>
+
 </body>
 </html>`;
 
 if(minifyOpt.checked){
-finalHTML=finalHTML.replace(/\n\s*/g,'\n').replace(/>\s+</g,'><').replace(/\s{2,}/g,' ').trim();
+finalHTML=finalHTML
+.replace(/\n\s*/g,'\n')
+.replace(/>\s+</g,'><')
+.replace(/\s{2,}/g,' ')
+.trim();
 }
 
 outputCode.value=finalHTML;
 outputStats.textContent=finalHTML.split('\n').length+' lines • '+finalHTML.length+' chars';
 
 const faqCount=faqPairs.length;
-const headingCount=blocks.filter(b=>b.type==='h2').length;
+const headingCount=headings.length;
 outputStatus.textContent='✅ Generated • '+headingCount+' sections'+(faqCount?' • '+faqCount+' FAQ':'');
-copyFloatBtn.classList.add('show');
 }
 
-// ===== TABS =====
+// ===== Show preview / HTML tabs =====
 function showHTML(){
 outputCode.style.display='block';
 previewFrame.style.display='none';
 tabHTML.classList.add('active');
 tabPreview.classList.remove('active');
 }
+
 function showPreview(){
 outputCode.style.display='none';
 previewFrame.style.display='block';
@@ -692,16 +860,22 @@ renderTime.textContent='Rendered in '+ms+'ms';
 };
 }
 }
+
 tabHTML.addEventListener('click',showHTML);
 tabPreview.addEventListener('click',showPreview);
 
-// ===== CONVERT =====
-convertBtn.addEventListener('click',()=>{buildHTML();showHTML();});
+// ===== Convert =====
+convertBtn.addEventListener('click',()=>{
+buildHTML();
+showHTML();
+});
 
+// Auto-convert on paste
 articleInput.addEventListener('paste',()=>{
 setTimeout(()=>{if(articleInput.value.trim()){buildHTML();showHTML();}},150);
 });
 
+// Auto-convert on input (debounced)
 let convertTimer=null;
 articleInput.addEventListener('input',()=>{
 const val=articleInput.value;
@@ -712,7 +886,7 @@ if(val.trim().length>50){buildHTML();showHTML();}
 },800);
 });
 
-// ===== FORMAT =====
+// ===== Format =====
 formatBtn.addEventListener('click',()=>{
 if(!outputCode.value.trim()){alert('Nothing to format. Click Convert first.');return;}
 const formatted=formatHTML(outputCode.value);
@@ -729,51 +903,88 @@ const tokens=html.split(/(?=<)/);
 for(let tok of tokens){
 const line=tok.trim();
 if(!line)continue;
-if(/^<\//.test(line)){indent=Math.max(0,indent-1);out.push('  '.repeat(indent)+line);continue;}
-if(/^<!/.test(line)){out.push('  '.repeat(indent)+line);continue;}
-if(/^<\w+[^>]*\/>$/.test(line)||/^<(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)\b[^>]*>$/i.test(line)){out.push('  '.repeat(indent)+line);continue;}
-if(/^<\w+[^>]*>.*<\/\w+>$/.test(line)){out.push('  '.repeat(indent)+line);continue;}
-if(/^<\w+[^>]*>$/.test(line)){out.push('  '.repeat(indent)+line);indent++;continue;}
+if(/^<\//.test(line)){
+indent=Math.max(0,indent-1);
+out.push('  '.repeat(indent)+line);
+continue;
+}
+if(/^<!/.test(line)){
+out.push('  '.repeat(indent)+line);
+continue;
+}
+if(/^<\w+[^>]*\/>$/.test(line)||/^<(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)\b[^>]*>$/i.test(line)){
+out.push('  '.repeat(indent)+line);
+continue;
+}
+if(/^<\w+[^>]*>.*<\/\w+>$/.test(line)){
+out.push('  '.repeat(indent)+line);
+continue;
+}
+if(/^<\w+[^>]*>$/.test(line)){
+out.push('  '.repeat(indent)+line);
+indent++;
+continue;
+}
 out.push('  '.repeat(indent)+line);
 }
 return out.join('\n');
 }
 
-// ===== COPY (both buttons) =====
-async function copyHTML(){
+// ===== Toast =====
+function showToast(msg){
+copyToast.textContent=msg;
+copyToast.classList.add('show');
+setTimeout(()=>copyToast.classList.remove('show'),2000);
+}
+
+// ===== COPY HTML =====
+copyBtn.addEventListener('click',async()=>{
 if(!outputCode.value){alert('Nothing to copy. Click Convert first.');return;}
 try{
 await navigator.clipboard.writeText(outputCode.value);
-// Feedback
-const origText=copyBtn.innerHTML;
 copyBtn.innerHTML='✅ Copied!';
-copyBtn.style.background='linear-gradient(135deg, #10b981, #059669)';
-setTimeout(()=>{copyBtn.innerHTML=origText;copyBtn.style.background='';},1800);
-// Float button feedback
-const origFloat=copyFloatBtn.innerHTML;
-copyFloatBtn.innerHTML='✅ Copied!';
-setTimeout(()=>{copyFloatBtn.innerHTML=origFloat;},1800);
-outputStatus.textContent='✅ HTML copied to clipboard';
+showToast('✅ HTML copied to clipboard!');
+setTimeout(()=>copyBtn.innerHTML='📋 Copy HTML',2000);
 }catch(e){
-alert('Copy failed: '+e.message+'\n\nPlease select the code and press Ctrl+C.');
+// Fallback: select textarea + execCommand
+outputCode.select();
+try{
+document.execCommand('copy');
+copyBtn.innerHTML='✅ Copied!';
+showToast('✅ HTML copied to clipboard!');
+setTimeout(()=>copyBtn.innerHTML='📋 Copy HTML',2000);
+}catch(err){
+alert('Copy failed: '+e.message+'\n\nPlease select the text manually and press Ctrl+C.');
 }
 }
-copyBtn.addEventListener('click',copyHTML);
-copyFloatBtn.addEventListener('click',copyHTML);
+});
 
-// ===== DOWNLOAD =====
+// ===== COPY PREVIEW HTML (from rendered iframe) =====
+copyPreviewBtn.addEventListener('click',async()=>{
+if(!previewFrame.srcdoc){alert('Preview not loaded. Click "Live Preview" tab first, then try again.');return;}
+try{
+const doc=previewFrame.contentDocument||previewFrame.contentWindow.document;
+const html='<!DOCTYPE html>\n'+doc.documentElement.outerHTML;
+await navigator.clipboard.writeText(html);
+copyPreviewBtn.innerHTML='✅ Copied!';
+showToast('✅ Preview HTML copied!');
+setTimeout(()=>copyPreviewBtn.innerHTML='📋 Copy Preview HTML',2000);
+}catch(e){
+alert('Failed: '+e.message+'\n\nMake sure the "Live Preview" tab is active and preview is loaded.');
+}
+});
+
+// ===== Download =====
 downloadBtn.addEventListener('click',()=>{
 if(!outputCode.value){alert('Nothing to download. Click Convert first.');return;}
 const blob=new Blob([outputCode.value],{type:'text/html'});
 const url=URL.createObjectURL(blob);
 const a=document.createElement('a');
-a.href=url;
-a.download=(slugify(articleInput.value.split('\n')[0])||'article')+'.html';
-a.click();
+a.href=url;a.download=(slugify(articleInput.value.split('\n')[0])||'article')+'.html';a.click();
 URL.revokeObjectURL(url);
 });
 
-// ===== CLEAR =====
+// ===== Clear =====
 clearBtn.addEventListener('click',()=>{
 if(confirm('Clear both boxes?')){
 articleInput.value='';
@@ -783,12 +994,11 @@ outputStats.textContent='—';
 inputStatus.textContent='Ready';
 outputStatus.textContent='Click Convert to generate HTML';
 renderTime.textContent='—';
-copyFloatBtn.classList.remove('show');
 showHTML();
 }
 });
 
-// ===== SAMPLE =====
+// ===== Sample =====
 sampleBtn.addEventListener('click',()=>{
 articleInput.value=SAMPLE;
 inputStats.textContent=SAMPLE.split('\n').length+' lines • '+SAMPLE.length+' chars';
@@ -796,25 +1006,9 @@ buildHTML();
 showHTML();
 });
 
-// ===== FAQ ACCORDION =====
-function toggleFaq(header){
-const item=header.parentElement;
-const answer=item.querySelector('.faq-a');
-const isOpen=item.classList.contains('open');
-document.querySelectorAll('.faq-item').forEach(i=>{
-i.classList.remove('open');
-i.querySelector('.faq-a').style.maxHeight='0';
-});
-if(!isOpen){
-item.classList.add('open');
-answer.style.maxHeight=answer.scrollHeight+'px';
-}
-}
-
-// ===== INIT =====
+// ===== Init =====
 sampleBtn.click();
 showHTML();
 </script>
-
 </body>
 </html>
