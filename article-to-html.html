@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Article to HTML Converter — Clean SEO HTML Generator | FreeToolIndia</title>
+<meta name="description" content="Paste any article and get clean, SEO-ready HTML5 in the same structure. Auto-detects headings, paragraphs, lists, tables, FAQ and references. Includes meta tags, FAQ schema, live preview and download.">
+<meta name="keywords" content="article to html, text to html converter, seo html generator, clean html code, markdown to html, article html">
+<link rel="canonical" href="https://www.freetoolindia.com/article-to-html.html">
+<meta property="og:title" content="Article to HTML Converter — FreeToolIndia">
+<meta property="og:description" content="Paste any article and get clean, SEO-ready HTML code in the same structure.">
+<meta property="og:url" content="https://www.freetoolindia.com/article-to-html.html">
+<meta property="og:type" content="website">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f4f6fb;color:#1a1a2e;line-height:1.6}
+header{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:1rem 0;box-shadow:0 2px 12px rgba(0,0,0,.1)}
+.container{max-width:1400px;margin:0 auto;padding:0 1rem}
+header .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.logo{font-size:1.4rem;font-weight:700;text-decoration:none;color:#fff}
+nav a{color:#fff;text-decoration:none;margin-left:1rem;font-size:.95rem;opacity:.9}
+nav a:hover{opacity:1;text-decoration:underline}
+main{padding:1.5rem 0}
+.hero{text-align:center;margin-bottom:1.5rem}
+.hero h1{font-size:2rem;margin-bottom:.5rem;color:#1e293b}
+.hero p{color:#64748b;max-width:750px;margin:0 auto}
+.toolbar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center}
+.btn{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:none;padding:.6rem 1.1rem;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:.4rem}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,99,235,.3)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn-secondary{background:#e2e8f0;color:#334155}
+.btn-secondary:hover{background:#cbd5e1;box-shadow:none}
+.btn-success{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.btn-warning{background:linear-gradient(135deg,#d97706,#f59e0b)}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:1rem;min-height:72vh}
+.pane{background:#fff;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.06);display:flex;flex-direction:column;overflow:hidden}
+.pane-header{display:flex;justify-content:space-between;align-items:center;padding:.6rem 1rem;background:#f8fafc;border-bottom:1px solid #e2e8f0;font-size:.85rem;font-weight:600;color:#475569;gap:.5rem;flex-wrap:wrap}
+.pane-header .badge{background:#dbeafe;color:#1e40af;padding:.15rem .5rem;border-radius:6px;font-size:.75rem}
+.pane-header .tabs{display:flex;gap:.3rem}
+.pane-header .tab{padding:.3rem .7rem;border:1px solid #e2e8f0;background:#fff;border-radius:6px;font-size:.75rem;font-weight:600;cursor:pointer;color:#475569;transition:.2s}
+.pane-header .tab.active{background:#2563eb;color:#fff;border-color:#2563eb}
+.pane-header .tab:hover:not(.active){background:#f1f5f9}
+#articleInput{flex:1;width:100%;border:none;padding:1rem;font-family:'Segoe UI',sans-serif;font-size:.95rem;line-height:1.6;resize:none;outline:none;background:#fff;color:#1a1a2e;min-height:450px}
+#outputCode{flex:1;width:100%;border:none;padding:1rem;font-family:'Fira Code','Consolas',monospace;font-size:.85rem;line-height:1.5;resize:none;outline:none;background:#0f172a;color:#e2e8f0;tab-size:2;min-height:450px;display:none}
+#previewFrame{flex:1;width:100%;border:none;background:#fff;min-height:450px;display:none}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:.5rem 1rem;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:.8rem;color:#64748b;gap:.5rem;flex-wrap:wrap}
+.options{display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;font-size:.82rem;margin-bottom:1rem;background:#fff;border-radius:10px;padding:.7rem 1rem;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.options label{display:flex;align-items:center;gap:.35rem;cursor:pointer;color:#334155;font-weight:500}
+.options input[type=text],.options input[type=url]{padding:.35rem .6rem;border:1px solid #cbd5e1;border-radius:6px;font-size:.82rem;font-family:inherit;outline:none;min-width:180px}
+.options input[type=text]:focus,.options input[type=url]:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.faq{margin-top:2rem}
+.faq h2{font-size:1.4rem;margin-bottom:1rem}
+.faq-item{background:#fff;border-radius:12px;padding:1rem 1.25rem;margin-bottom:.75rem;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.faq-item h3{font-size:1rem;margin-bottom:.35rem;color:#1e293b}
+.faq-item p{font-size:.9rem;color:#64748b}
+footer{background:#1e293b;color:#94a3b8;padding:1.5rem 0;text-align:center;font-size:.9rem;margin-top:3rem}
+footer a{color:#60a5fa;text-decoration:none}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.pane{min-height:45vh}.hero h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<a href="/" class="logo">🛠️ FreeToolIndia</a>
+<nav>
+<a href="/">Home</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+</nav>
+</div>
+</header>
+
+<main class="container">
+<div class="hero">
+<h1>Article to HTML Converter</h1>
+<p>Paste any article on the left → get clean, SEO-ready HTML5 in the exact same structure on the right. Auto-detects headings, paragraphs, lists, FAQ, references, tables and more.</p>
+</div>
+
+<div class="options">
+<label><input type="checkbox" id="addMeta" checked> SEO meta tags</label>
+<label><input type="checkbox" id="addSchema" checked> FAQ schema</label>
+<label><input type="checkbox" id="addStyles" checked> Clean CSS</label>
+<label><input type="checkbox" id="makeTOC" checked> Auto Table of Contents</label>
+<label><input type="checkbox" id="minify"> Minify output</label>
+<label>Site name: <input type="text" id="siteName" value="HealthCalc.in" placeholder="e.g. HealthCalc.in"></label>
+<label>Canonical URL: <input type="url" id="canonicalUrl" value="https://healthcalc.in/" placeholder="https://example.com/"></label>
+</div>
+
+<div class="toolbar">
+<button class="btn btn-success" id="convertBtn">🔄 Convert to HTML</button>
+<button class="btn btn-warning" id="formatBtn">🎨 Format</button>
+<button class="btn btn-secondary" id="copyBtn">📋 Copy HTML</button>
+<button class="btn btn-secondary" id="downloadBtn">⬇️ Download .html</button>
+<button class="btn btn-secondary" id="clearBtn">🗑️ Clear</button>
+<button class="btn btn-secondary" id="sampleBtn">📄 Load Sample</button>
+</div>
+
+<div class="workspace">
+<div class="pane">
+<div class="pane-header">
+<span>📝 Article Input</span>
+<span class="badge" id="inputStats">0 lines</span>
+</div>
+<textarea id="articleInput" placeholder="Paste your article here..."></textarea>
+<div class="statusbar">
+<span id="inputStatus">Ready</span>
+</div>
+</div>
+
+<div class="pane">
+<div class="pane-header">
+<span>💻 Output</span>
+<div class="tabs">
+<button class="tab active" id="tabHTML">HTML Code</button>
+<button class="tab" id="tabPreview">Live Preview</button>
+</div>
+<span class="badge" id="outputStats">—</span>
+</div>
+<textarea id="outputCode" placeholder="HTML code will appear here..." readonly></textarea>
+<iframe id="previewFrame" sandbox="allow-same-origin"></iframe>
+<div class="statusbar">
+<span id="outputStatus">Click Convert to generate HTML</span>
+<span id="renderTime">—</span>
+</div>
+</div>
+</div>
+
+<div class="faq">
+<h2>Frequently Asked Questions</h2>
+<div class="faq-item"><h3>How does this tool detect headings?</h3><p>Short lines that don't end with a period are treated as headings. The first line becomes the H1 title. FAQ section automatically splits questions (ending with ?) and answers.</p></div>
+<div class="faq-item"><h3>Does it preserve the original format?</h3><p>Yes. Paragraphs → &lt;p&gt;, lists → &lt;ul&gt;/&lt;li&gt;, numbered lists → &lt;ol&gt;/&lt;li&gt;, tables → &lt;table&gt;, FAQ → &lt;h3&gt;+&lt;p&gt;, references → &lt;ul&gt;.</p></div>
+<div class="faq-item"><h3>Is my text stored?</h3><p>No. Everything runs in your browser. Your text never leaves your device.</p></div>
+<div class="faq-item"><h3>Can I preview the result?</h3><p>Yes. Click the "Live Preview" tab to see the rendered HTML before downloading.</p></div>
+</div>
+</main>
+
+<footer>
+<div class="container">
+<p>© 2025 <a href="https://www.freetoolindia.com">FreeToolIndia</a> — Free online tools for India. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+</div>
+</footer>
+
+<script>
+const articleInput=document.getElementById('articleInput');
+const outputCode=document.getElementById('outputCode');
+const previewFrame=document.getElementById('previewFrame');
+const convertBtn=document.getElementById('convertBtn');
+const formatBtn=document.getElementById('formatBtn');
+const copyBtn=document.getElementById('copyBtn');
+const downloadBtn=document.getElementById('downloadBtn');
+const clearBtn=document.getElementById('clearBtn');
+const sampleBtn=document.getElementById('sampleBtn');
+const addMeta=document.getElementById('addMeta');
+const addSchema=document.getElementById('addSchema');
+const addStyles=document.getElementById('addStyles');
+const makeTOC=document.getElementById('makeTOC');
+const minifyOpt=document.getElementById('minify');
+const siteNameInput=document.getElementById('siteName');
+const canonicalUrlInput=document.getElementById('canonicalUrl');
+const inputStats=document.getElementById('inputStats');
+const outputStats=document.getElementById('outputStats');
+const inputStatus=document.getElementById('inputStatus');
+const outputStatus=document.getElementById('outputStatus');
+const renderTime=document.getElementById('renderTime');
+const tabHTML=document.getElementById('tabHTML');
+const tabPreview=document.getElementById('tabPreview');
+
+// ===== SAMPLE (aapke HealthCalc article ka trimmed version) =====
+const SAMPLE=`Calorie Calculator Guide: How Many Calories Do You Need?
+
+A calorie calculator helps you estimate daily energy requirements using your age, body measurements and activity level. This guide explains how the HealthCalc tool works, what BMR and TDEE mean, and how to interpret your results without treating an estimate as a strict dietary prescription.
+
+What is a calorie calculator?
+
+A calorie calculator estimates how much energy your body uses over a typical day. It combines information about your body and your usual activity to produce a starting point for understanding your energy needs. Unlike a food diary, which estimates the energy you consume, a daily calorie calculator estimates the energy you expend. Comparing these two quantities can help explain why body weight may change over time.
+
+BMR vs TDEE: understanding the difference
+
+Basal metabolic rate, or BMR, describes the energy required to sustain essential functions under strictly controlled resting conditions. Resting metabolic rate, or RMR, is a closely related measurement taken under somewhat less restrictive conditions.
+
+Total daily energy expenditure, or TDEE, is broader. It includes resting energy use, the energy required to process food, structured exercise and ordinary movement.
+
+For example, two adults might have the same estimated resting energy expenditure. One spends most of the day at a desk and drives to work. The other works on their feet and walks to public transport. Their total daily energy expenditure may be quite different.
+
+How daily calorie needs are calculated
+
+A widely used method is the Mifflin–St Jeor equation, introduced in a 1990 study of adult resting energy expenditure.
+
+Male equation: RMR = 10 × weight + 6.25 × height − 5 × age + 5.
+Female equation: RMR = 10 × weight + 6.25 × height − 5 × age − 161.
+
+After estimating resting expenditure, a simple calculator multiplies that number by an activity factor to approximate total daily expenditure.
+
+Worked example: from resting energy to maintenance
+
+Consider a fictional 30-year-old adult in the male equation category who weighs 70 kilograms and is 175 centimetres tall.
+
+- Weight term: 700
+- Height term: 1,093.75
+- Age term: 150
+- Estimated resting expenditure: 1,648.75 kcal per day
+
+For illustration, suppose an activity multiplier of 1.5 is appropriate. Multiplying 1,648.75 by 1.5 produces approximately 2,473 kcal per day.
+
+Maintenance, weight loss and weight gain
+
+Weight maintenance describes a situation in which energy intake and expenditure are broadly balanced over time. Individual days need not match exactly.
+
+A calorie deficit means energy intake is lower than energy expenditure over a period of time. A surplus means intake is higher. These concepts help explain changes in stored body energy.
+
+Applying calorie information to Indian meals
+
+Indian meals vary widely across regions, households and cooking traditions. A calorie estimate is most useful when it accommodates familiar foods instead of requiring a completely different cuisine.
+
+Rice, roti, idli, dosa, dal, vegetables, curd and other everyday foods can all fit within a varied eating pattern.
+
+Preparation matters when estimating the energy content of a meal. A dry roti and a roti brushed with ghee are not nutritionally identical.
+
+Why calculator results differ and how to interpret them
+
+Predictive equations are developed from groups of people, so an individual may have a resting expenditure above or below the predicted value. Body composition, age, health status and other physiological differences can affect the result.
+
+Who should seek individual nutrition advice?
+
+General adult calorie equations are not designed to meet every clinical or life-stage requirement. Children and adolescents need energy for growth. Pregnancy and breastfeeding involve additional considerations.
+
+People with diabetes, kidney disease, thyroid disorders or other medical conditions should discuss dietary changes with a qualified healthcare professional.
+
+Key takeaway
+
+Use your estimated energy expenditure as a starting point, not a rigid target.
+
+References
+
+Mifflin et al. A new predictive equation for resting energy expenditure in healthy individuals (1990).
+National Academies: Dietary Reference Intakes for Energy, factors affecting energy expenditure (2023).
+Academy of Nutrition and Dietetics: energy estimation equations.
+
+Frequently asked questions
+
+How many calories do I need per day?
+
+There is no single requirement for every adult. Age, body size, activity, physiology and health circumstances influence energy needs. A TDEE estimate can provide an initial reference, but individual assessment may be necessary.
+
+Is BMR the same as maintenance calories?
+
+No. BMR refers to energy used under basal conditions, while maintenance calories reflect total expenditure, including movement and food processing. The two values serve different purposes.
+
+Can I use a calorie calculator without exercising?
+
+Yes. Select the activity category that reflects your usual routine. Your body still uses energy for essential functions and ordinary movement even without structured workouts.
+
+Do I need to count calories every day?
+
+No. Many people use meal routines, appetite awareness and varied food choices without numerical tracking. If tracking is stressful or medically inappropriate, consider other approaches with professional support.
+
+Does a calorie calculator work with Indian food?
+
+Energy expenditure equations are not tied to a particular cuisine. However, their accuracy varies among individuals. Food intake estimates should reflect actual recipes, portions and preparation methods.`;
+
+// ===== Helpers =====
+function escapeHTML(s){
+return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function slugify(s){
+return s.toLowerCase().trim()
+.replace(/[^a-z0-9\s-]/g,'')
+.replace(/\s+/g,'-')
+.replace(/-+/g,'-')
+.slice(0,60);
+}
+
+// ===== Block detection =====
+function parseBlocks(raw){
+const lines=raw.replace(/\r\n/g,'\n').split('\n').map(l=>l.replace(/\s+$/,'')).filter(l=>l.trim().length>0);
+const blocks=[];
+let i=0;
+
+// First line = title unless it looks like meta
+let title='';
+let startIdx=0;
+
+if(lines.length>0){
+const first=lines[0].trim();
+// If first line contains · or | or is short without period, treat as title
+if(first.includes('·')||first.includes('|')){
+// Meta line like "HealthCalc.in · Nutrition" — find next non-empty as title
+title=lines[1]||first;
+startIdx=2;
+} else {
+title=first;
+startIdx=1;
+}
+}
+
+// Detect section: FAQ starts at "Frequently asked questions"
+let currentSection='body';
+let inReferences=false;
+
+for(let j=startIdx;j<lines.length;j++){
+const line=lines[j].trim();
+if(!line)continue;
+
+// FAQ section start
+if(/^frequently asked questions$/i.test(line)){
+blocks.push({type:'h2', text:line, level:2});
+currentSection='faq';
+continue;
+}
+
+// References section
+if(/^references$/i.test(line)){
+blocks.push({type:'h2', text:line, level:2});
+currentSection='references';
+inReferences=true;
+continue;
+}
+
+// Table detection: lines with | or tabs
+if(line.includes('|')&&line.split('|').length>=2&&!/^https?:\/\//.test(line)){
+// Try to detect table rows
+const cells=line.split('|').map(c=>c.trim()).filter(c=>c.length>0);
+if(cells.length>=2){
+// Find consecutive table rows
+let rows=[cells];
+let k=j+1;
+while(k<lines.length){
+const nl=lines[k].trim();
+if(!nl||!nl.includes('|')||/^https?:\/\//.test(nl))break;
+const nc=nl.split('|').map(c=>c.trim()).filter(c=>c.length>0);
+if(nc.length>=2){rows.push(nc);k++;} else break;
+}
+blocks.push({type:'table', rows});
+j=k-1;
+continue;
+}
+}
+
+// Numbered list: "1. ", "2. " etc
+if(/^\d+[.)]\s+/.test(line)){
+blocks.push({type:'ol-li', text:line.replace(/^\d+[.)]\s+/,'')});
+continue;
+}
+
+// Bullet list
+if(/^[-•*–—]\s+/.test(line)){
+blocks.push({type:'ul-li', text:line.replace(/^[-•*–—]\s+/,'')});
+continue;
+}
+
+// Question mark line in FAQ section → question heading (H3)
+if(currentSection==='faq' && line.endsWith('?') && line.length<150){
+blocks.push({type:'h3', text:line});
+continue;
+}
+
+// Heading detection: short line, doesn't end with period, no lowercase start
+const wordCount=line.split(/\s+/).length;
+const endsWithPunct=/[.,;:]$/.test(line);
+const isShort=line.length<120;
+const isTitleCase=/^[A-Z0-9]/.test(line)||/^\d/.test(line);
+const hasSentenceStructure=wordCount>18;
+
+// If in FAQ section and line is not ending with ?, treat as answer (p)
+if(currentSection==='faq'){
+// If previous block is h3, this is the answer
+if(blocks.length>0 && blocks[blocks.length-1].type==='h3'){
+blocks.push({type:'p', text:line});
+} else if(blocks.length>0 && blocks[blocks.length-1].type==='p'){
+// Continuation of answer
+blocks[blocks.length-1].text+=' '+line;
+} else {
+blocks.push({type:'p', text:line});
+}
+continue;
+}
+
+// In references section → list items
+if(inReferences){
+blocks.push({type:'ul-li', text:line});
+continue;
+}
+
+// General heading: short, no ending punct, not too long
+if(isShort && !endsWithPunct && isTitleCase && !hasSentenceStructure){
+blocks.push({type:'h2', text:line});
+continue;
+}
+
+// Normal paragraph
+blocks.push({type:'p', text:line});
+}
+
+return {title, blocks};
+}
+
+// ===== Build HTML =====
+function buildHTML(){
+const raw=articleInput.value.trim();
+if(!raw){alert('Please paste an article first');return;}
+
+const {title, blocks}=parseBlocks(raw);
+
+// Auto-generate TOC from h2 blocks
+let tocHTML='';
+if(makeTOC.checked){
+const headings=blocks.filter(b=>b.type==='h2');
+if(headings.length>=3){
+tocHTML='<nav class="toc" aria-label="Table of contents">\n<h2>Contents</h2>\n<ul>\n';
+headings.forEach(h=>{
+tocHTML+='  <li><a href="#'+slugify(h.text)+'">'+escapeHTML(h.text)+'</a></li>\n';
+});
+tocHTML+='</ul>\n</nav>\n';
+}
+}
+
+// Build body HTML
+let bodyHTML='';
+let listMode=null; // 'ul' or 'ol' or null
+let inReferences=false;
+
+function closeList(){
+if(listMode){bodyHTML+='</'+listMode+'>\n';listMode=null;}
+}
+
+blocks.forEach(b=>{
+if(b.type==='ul-li'){
+if(listMode!=='ul'){closeList();bodyHTML+='<ul>\n';listMode='ul';}
+bodyHTML+='  <li>'+escapeHTML(b.text)+'</li>\n';
+} else if(b.type==='ol-li'){
+if(listMode!=='ol'){closeList();bodyHTML+='<ol>\n';listMode='ol';}
+bodyHTML+='  <li>'+escapeHTML(b.text)+'</li>\n';
+} else {
+closeList();
+if(b.type==='h2'){
+const id=slugify(b.text);
+bodyHTML+='<h2 id="'+id+'">'+escapeHTML(b.text)+'</h2>\n';
+} else if(b.type==='h3'){
+bodyHTML+='<h3>'+escapeHTML(b.text)+'</h3>\n';
+} else if(b.type==='p'){
+bodyHTML+='<p>'+escapeHTML(b.text)+'</p>\n';
+} else if(b.type==='table'){
+bodyHTML+='<table>\n<thead>\n<tr>\n';
+b.rows[0].forEach(c=>{bodyHTML+='  <th>'+escapeHTML(c)+'</th>\n';});
+bodyHTML+='</tr>\n</thead>\n<tbody>\n';
+for(let r=1;r<b.rows.length;r++){
+bodyHTML+='<tr>\n';
+b.rows[r].forEach(c=>{bodyHTML+='  <td>'+escapeHTML(c)+'</td>\n';});
+bodyHTML+='</tr>\n';
+}
+bodyHTML+='</tbody>\n</table>\n';
+}
+}
+});
+closeList();
+
+// FAQ schema
+let faqPairs=[];
+let currentQ=null;
+blocks.forEach(b=>{
+if(b.type==='h3' && b.text.endsWith('?')){
+currentQ=b.text;
+} else if(b.type==='p' && currentQ){
+faqPairs.push({q:currentQ, a:b.text});
+currentQ=null;
+}
+});
+
+// Meta tags
+const descSource = (blocks.find(b=>b.type==='p')?.text||'').slice(0,155);
+const siteName=siteNameInput.value.trim()||'Example.com';
+const canonicalUrl=canonicalUrlInput.value.trim()||'';
+
+let metaTags='';
+if(addMeta.checked){
+metaTags=`
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escapeHTML(title)} | ${escapeHTML(siteName)}</title>
+<meta name="description" content="${escapeHTML(descSource)}">
+<meta name="robots" content="index, follow">
+<meta name="author" content="${escapeHTML(siteName)}">
+${canonicalUrl?'<link rel="canonical" href="'+escapeHTML(canonicalUrl)+'">':''}
+<meta property="og:type" content="article">
+<meta property="og:title" content="${escapeHTML(title)}">
+<meta property="og:description" content="${escapeHTML(descSource)}">
+<meta property="og:site_name" content="${escapeHTML(siteName)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${escapeHTML(title)}">
+<meta name="twitter:description" content="${escapeHTML(descSource)}">
+`;
+}
+
+// FAQ schema
+let schemaTag='';
+if(addSchema.checked && faqPairs.length>0){
+const faqSchema={
+"@context":"https://schema.org",
+"@type":"FAQPage",
+"mainEntity":faqPairs.map(p=>({
+"@type":"Question",
+"name":p.q,
+"acceptedAnswer":{"@type":"Answer","text":p.a}
+}))
+};
+schemaTag=`
+<script type="application/ld+json">
+${JSON.stringify(faqSchema,null,2)}
+<\/script>
+`;
+}
+
+// Styles
+let styleTag='';
+if(addStyles.checked){
+styleTag=`
+<style>
+:root { --text: #1e293b; --muted: #64748b; --accent: #2563eb; --border: #e2e8f0; }
+* { box-sizing: border-box; }
+body { font-family: Georgia, 'Times New Roman', serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.75; color: var(--text); background: #fff; }
+article > h1 { font-size: 2.1rem; color: #0f172a; margin: 0 0 1.5rem; line-height: 1.25; font-weight: 800; }
+h2 { font-size: 1.5rem; color: #0f172a; margin: 2.5rem 0 1rem; font-weight: 700; line-height: 1.35; }
+h3 { font-size: 1.15rem; color: #1e293b; margin: 1.5rem 0 .5rem; font-weight: 700; }
+p { margin: 0 0 1rem; color: var(--text); }
+ul, ol { margin: 1rem 0 1.5rem 1.5rem; color: var(--text); }
+li { margin-bottom: .5rem; }
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+a:hover { color: #1d4ed8; }
+table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: .95rem; }
+th, td { padding: .7rem .9rem; text-align: left; border-bottom: 1px solid var(--border); }
+th { background: #f8fafc; font-weight: 700; color: #0f172a; }
+tr:hover td { background: #f8fafc; }
+.toc { background: #f8fafc; border-left: 4px solid var(--accent); border-radius: 8px; padding: 1.2rem 1.5rem; margin: 0 0 2rem; }
+.toc h2 { font-size: 1.05rem; margin: 0 0 .7rem; color: #0f172a; }
+.toc ul { margin: 0; padding-left: 1.2rem; }
+.toc li { margin-bottom: .35rem; font-size: .93rem; }
+.toc a { color: #334155; text-decoration: none; }
+.toc a:hover { color: var(--accent); text-decoration: underline; }
+@media (max-width: 640px) { body { margin: 20px auto; padding: 0 16px; } article > h1 { font-size: 1.6rem; } h2 { font-size: 1.25rem; } table { font-size: .85rem; } th, td { padding: .5rem .6rem; } }
+</style>
+`;
+}
+
+// Assemble
+let finalHTML=`<!DOCTYPE html>
+<html lang="en">
+<head>
+${metaTags}${schemaTag}${styleTag}</head>
+<body>
+<article>
+<h1>${escapeHTML(title)}</h1>
+${tocHTML}${bodyHTML}</article>
+</body>
+</html>`;
+
+// Minify option
+if(minifyOpt.checked){
+finalHTML=finalHTML
+.replace(/\n\s*/g,'\n')
+.replace(/>\s+</g,'><')
+.replace(/\s{2,}/g,' ')
+.trim();
+}
+
+outputCode.value=finalHTML;
+outputStats.textContent=finalHTML.split('\n').length+' lines • '+finalHTML.length+' chars';
+
+const faqCount=faqPairs.length;
+const headingCount=blocks.filter(b=>b.type==='h2').length;
+outputStatus.textContent='✅ Generated • '+headingCount+' sections'+(faqCount?' • '+faqCount+' FAQ':'');
+}
+
+// ===== Show preview / HTML tabs =====
+function showHTML(){
+outputCode.style.display='block';
+previewFrame.style.display='none';
+tabHTML.classList.add('active');
+tabPreview.classList.remove('active');
+}
+
+function showPreview(){
+outputCode.style.display='none';
+previewFrame.style.display='block';
+tabPreview.classList.add('active');
+tabHTML.classList.remove('active');
+if(outputCode.value.trim()){
+const start=performance.now();
+previewFrame.srcdoc=outputCode.value;
+previewFrame.onload=()=>{
+const ms=(performance.now()-start).toFixed(0);
+renderTime.textContent='Rendered in '+ms+'ms';
+};
+}
+}
+
+tabHTML.addEventListener('click',showHTML);
+tabPreview.addEventListener('click',showPreview);
+
+// ===== Convert =====
+convertBtn.addEventListener('click',()=>{
+buildHTML();
+showHTML();
+});
+
+// Auto-convert on paste
+articleInput.addEventListener('paste',()=>{
+setTimeout(()=>{if(articleInput.value.trim()){buildHTML();showHTML();}},150);
+});
+
+// Auto-convert on input (debounced)
+let convertTimer=null;
+articleInput.addEventListener('input',()=>{
+const val=articleInput.value;
+inputStats.textContent=val.split('\n').length+' lines • '+val.length+' chars';
+clearTimeout(convertTimer);
+convertTimer=setTimeout(()=>{
+if(val.trim().length>50){buildHTML();showHTML();}
+},800);
+});
+
+// ===== Format HTML =====
+formatBtn.addEventListener('click',()=>{
+if(!outputCode.value.trim()){alert('Nothing to format. Click Convert first.');return;}
+const formatted=formatHTML(outputCode.value);
+outputCode.value=formatted;
+outputStats.textContent=formatted.split('\n').length+' lines • '+formatted.length+' chars';
+outputStatus.textContent='✅ Formatted';
+});
+
+function formatHTML(html){
+// Simple formatter
+html=html.replace(/>\s+</g,'><');
+let indent=0;
+const out=[];
+const tokens=html.split(/(?=<)/);
+for(let tok of tokens){
+const line=tok.trim();
+if(!line)continue;
+if(/^<\//.test(line)){
+indent=Math.max(0,indent-1);
+out.push('  '.repeat(indent)+line);
+continue;
+}
+if(/^<!/.test(line)){
+out.push('  '.repeat(indent)+line);
+continue;
+}
+if(/^<\w+[^>]*\/>$/.test(line)||/^<(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)\b[^>]*>$/i.test(line)){
+out.push('  '.repeat(indent)+line);
+continue;
+}
+if(/^<\w+[^>]*>.*<\/\w+>$/.test(line)){
+out.push('  '.repeat(indent)+line);
+continue;
+}
+if(/^<\w+[^>]*>$/.test(line)){
+out.push('  '.repeat(indent)+line);
+indent++;
+continue;
+}
+out.push('  '.repeat(indent)+line);
+}
+return out.join('\n');
+}
+
+// ===== Copy =====
+copyBtn.addEventListener('click',async()=>{
+if(!outputCode.value){alert('Nothing to copy. Click Convert first.');return;}
+try{
+await navigator.clipboard.writeText(outputCode.value);
+copyBtn.textContent='✅ Copied!';
+setTimeout(()=>copyBtn.textContent='📋 Copy HTML',1500);
+}catch(e){alert('Copy failed: '+e.message);}
+});
+
+// ===== Download =====
+downloadBtn.addEventListener('click',()=>{
+if(!outputCode.value){alert('Nothing to download. Click Convert first.');return;}
+const blob=new Blob([outputCode.value],{type:'text/html'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;a.download=(slugify(articleInput.value.split('\n')[0])||'article')+'.html';a.click();
+URL.revokeObjectURL(url);
+});
+
+// ===== Clear =====
+clearBtn.addEventListener('click',()=>{
+if(confirm('Clear both boxes?')){
+articleInput.value='';
+outputCode.value='';
+inputStats.textContent='0 lines';
+outputStats.textContent='—';
+inputStatus.textContent='Ready';
+outputStatus.textContent='Click Convert to generate HTML';
+renderTime.textContent='—';
+showHTML();
+}
+});
+
+// ===== Sample =====
+sampleBtn.addEventListener('click',()=>{
+articleInput.value=SAMPLE;
+inputStats.textContent=SAMPLE.split('\n').length+' lines • '+SAMPLE.length+' chars';
+buildHTML();
+showHTML();
+});
+
+// ===== Init =====
+sampleBtn.click();
+showHTML();
+</script>
+</body>
+</html>
