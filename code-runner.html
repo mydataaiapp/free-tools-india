@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Code Runner - HTML, CSS, JS Playground | FreeToolIndia</title>
+<meta name="description" content="Free online code runner. Write HTML, CSS and JavaScript in separate tabs and see combined live output instantly. Download or share your code.">
+<meta name="keywords" content="code runner, html css js playground, online code editor, html runner, js runner">
+<link rel="canonical" href="https://www.freetoolindia.com/code-runner.html">
+<meta property="og:title" content="Online Code Runner - HTML, CSS, JS | FreeToolIndia">
+<meta property="og:description" content="Write HTML, CSS and JS and see live output instantly.">
+<meta property="og:url" content="https://www.freetoolindia.com/code-runner.html">
+<meta property="og:type" content="website">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f4f6fb;color:#1a1a2e;line-height:1.6}
+header{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:1rem 0;box-shadow:0 2px 12px rgba(0,0,0,.1)}
+.container{max-width:1400px;margin:0 auto;padding:0 1rem}
+header .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.logo{font-size:1.4rem;font-weight:700;text-decoration:none;color:#fff}
+nav a{color:#fff;text-decoration:none;margin-left:1rem;font-size:.95rem;opacity:.9}
+nav a:hover{opacity:1;text-decoration:underline}
+main{padding:1.5rem 0}
+.hero{text-align:center;margin-bottom:1.5rem}
+.hero h1{font-size:2rem;margin-bottom:.5rem;color:#1e293b}
+.hero p{color:#64748b;max-width:700px;margin:0 auto}
+.toolbar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center}
+.btn{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:none;padding:.6rem 1.1rem;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:.4rem}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,99,235,.3)}
+.btn-secondary{background:#e2e8f0;color:#334155}
+.btn-secondary:hover{background:#cbd5e1;box-shadow:none}
+.btn-success{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:1rem;min-height:72vh}
+.editor-col{display:flex;flex-direction:column;background:#fff;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.06);overflow:hidden}
+.tabs{display:flex;background:#f8fafc;border-bottom:1px solid #e2e8f0}
+.tab{padding:.7rem 1.2rem;font-size:.9rem;font-weight:600;cursor:pointer;color:#64748b;border-bottom:2px solid transparent;transition:.2s;display:flex;align-items:center;gap:.4rem}
+.tab:hover{color:#334155;background:#f1f5f9}
+.tab.active{color:#2563eb;border-bottom-color:#2563eb;background:#fff}
+.tab .dot{width:8px;height:8px;border-radius:50%}
+.tab[data-lang="html"] .dot{background:#ef4444}
+.tab[data-lang="css"] .dot{background:#3b82f6}
+.tab[data-lang="js"] .dot{background:#eab308}
+.editor-wrap{flex:1;position:relative;display:flex;flex-direction:column}
+textarea.code{flex:1;width:100%;border:none;padding:1rem;font-family:'Fira Code','Consolas',monospace;font-size:.9rem;line-height:1.5;resize:none;outline:none;background:#0f172a;color:#e2e8f0;tab-size:2;min-height:200px}
+textarea.code::placeholder{color:#64748b}
+.editor-status{display:flex;justify-content:space-between;padding:.4rem 1rem;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:.78rem;color:#64748b}
+.preview-col{display:flex;flex-direction:column;background:#fff;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.06);overflow:hidden}
+.preview-header{display:flex;justify-content:space-between;align-items:center;padding:.6rem 1rem;background:#f8fafc;border-bottom:1px solid #e2e8f0;font-size:.85rem;font-weight:600;color:#475569}
+.preview-header .badge{background:#dbeafe;color:#1e40af;padding:.15rem .5rem;border-radius:6px;font-size:.75rem}
+#previewFrame{flex:1;width:100%;border:none;background:#fff;min-height:400px}
+.preview-status{display:flex;justify-content:space-between;padding:.4rem 1rem;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:.78rem;color:#64748b}
+.device-bar{display:flex;gap:.3rem;padding:.4rem .6rem;background:#f1f5f9;border-bottom:1px solid #e2e8f0}
+.device-btn{background:#fff;border:1px solid #e2e8f0;padding:.3rem .6rem;border-radius:6px;font-size:.75rem;cursor:pointer;color:#475569}
+.device-btn.active{background:#2563eb;color:#fff;border-color:#2563eb}
+.console{background:#0f172a;color:#e2e8f0;font-family:'Fira Code',monospace;font-size:.82rem;padding:.5rem .8rem;max-height:120px;overflow-y:auto;border-top:1px solid #1e293b;display:none}
+.console.show{display:block}
+.console-line{padding:.1rem 0;border-bottom:1px solid #1e293b}
+.console-line.error{color:#f87171}
+.console-line.warn{color:#fbbf24}
+.console-line.log{color:#86efac}
+.console-clear{float:right;background:#334155;color:#e2e8f0;border:none;padding:.1rem .4rem;border-radius:4px;font-size:.7rem;cursor:pointer;margin-bottom:.2rem}
+.faq{margin-top:2rem}
+.faq h2{font-size:1.4rem;margin-bottom:1rem}
+.faq-item{background:#fff;border-radius:12px;padding:1rem 1.25rem;margin-bottom:.75rem;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.faq-item h3{font-size:1rem;margin-bottom:.35rem;color:#1e293b}
+.faq-item p{font-size:.9rem;color:#64748b}
+footer{background:#1e293b;color:#94a3b8;padding:1.5rem 0;text-align:center;font-size:.9rem;margin-top:3rem}
+footer a{color:#60a5fa;text-decoration:none}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.hero h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<a href="/" class="logo">🛠️ FreeToolIndia</a>
+<nav>
+<a href="/">Home</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+</nav>
+</div>
+</header>
+
+<main class="container">
+<div class="hero">
+<h1>Online Code Runner — HTML, CSS, JS Playground</h1>
+<p>Write HTML, CSS and JavaScript in separate tabs and see the combined live output instantly. Perfect for testing and learning.</p>
+</div>
+
+<div class="toolbar">
+<button class="btn btn-success" id="runBtn">▶️ Run All</button>
+<button class="btn btn-secondary" id="formatBtn">🎨 Format</button>
+<button class="btn btn-secondary" id="copyBtn">📋 Copy All</button>
+<button class="btn btn-secondary" id="clearBtn">🗑️ Clear</button>
+<button class="btn btn-secondary" id="downloadBtn">⬇️ Download HTML</button>
+<button class="btn btn-secondary" id="sampleBtn">📄 Load Sample</button>
+<div style="margin-left:auto;display:flex;gap:.5rem;align-items:center;font-size:.85rem">
+<label style="display:flex;gap:.3rem;align-items:center;cursor:pointer"><input type="checkbox" id="autoRun" checked> Auto-run</label>
+</div>
+</div>
+
+<div class="workspace">
+<div class="editor-col">
+<div class="tabs" id="tabs">
+<div class="tab active" data-lang="html"><span class="dot"></span>HTML</div>
+<div class="tab" data-lang="css"><span class="dot"></span>CSS</div>
+<div class="tab" data-lang="js"><span class="dot"></span>JavaScript</div>
+</div>
+<div class="editor-wrap">
+<textarea id="htmlCode" class="code" placeholder="Enter HTML here..."></textarea>
+<textarea id="cssCode" class="code" placeholder="Enter CSS here..." style="display:none"></textarea>
+<textarea id="jsCode" class="code" placeholder="Enter JavaScript here..." style="display:none"></textarea>
+</div>
+<div class="editor-status">
+<span id="editorStats">HTML • 0 lines</span>
+<span id="runStatus">Ready</span>
+</div>
+</div>
+
+<div class="preview-col">
+<div class="preview-header">
+<span>👁️ Live Preview</span>
+<span class="badge" id="previewBadge">Output</span>
+</div>
+<div class="device-bar">
+<button class="device-btn active" data-width="100%">🖥️ Desktop</button>
+<button class="device-btn" data-width="768px">📱 Tablet</button>
+<button class="device-btn" data-width="375px">📱 Mobile</button>
+<button class="device-btn" data-width="320px">📱 Small</button>
+<button class="device-btn" id="openNewTab">🔗 Open in New Tab</button>
+<button class="device-btn" id="consoleToggle">🖥️ Console</button>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;overflow:hidden">
+<iframe id="previewFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"></iframe>
+<div class="console" id="console"></div>
+</div>
+<div class="preview-status">
+<span id="previewInfo">Combined output of HTML + CSS + JS</span>
+<span id="renderTime">—</span>
+</div>
+</div>
+</div>
+
+<div class="faq">
+<h2>Frequently Asked Questions</h2>
+<div class="faq-item"><h3>Is this code runner free?</h3><p>Yes, 100% free with no signup or watermark.</p></div>
+<div class="faq-item"><h3>Can I use console.log?</h3><p>Yes, console.log() output appears in the Console panel — click the Console button to open it.</p></div>
+<div class="faq-item"><h3>Does it support external libraries?</h3><p>Yes, you can include &lt;script src="..."&gt; tags in your HTML to load CDN libraries.</p></div>
+<div class="faq-item"><h3>Is my code saved?</h3><p>Your code is saved in your browser's localStorage automatically — it will be there when you come back.</p></div>
+<div class="faq-item"><h3>Can I download the combined output?</h3><p>Yes, click the Download HTML button to save a single HTML file with everything combined.</p></div>
+</div>
+</main>
+
+<footer>
+<div class="container">
+<p>© 2025 <a href="https://www.freetoolindia.com">FreeToolIndia</a> — Free online tools for India. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+</div>
+</footer>
+
+<script>
+const htmlCode=document.getElementById('htmlCode');
+const cssCode=document.getElementById('cssCode');
+const jsCode=document.getElementById('jsCode');
+const previewFrame=document.getElementById('previewFrame');
+const tabs=document.getElementById('tabs');
+const editorStats=document.getElementById('editorStats');
+const runStatus=document.getElementById('runStatus');
+const renderTime=document.getElementById('renderTime');
+const previewInfo=document.getElementById('previewInfo');
+const consoleEl=document.getElementById('console');
+const consoleToggle=document.getElementById('consoleToggle');
+const runBtn=document.getElementById('runBtn');
+const formatBtn=document.getElementById('formatBtn');
+const copyBtn=document.getElementById('copyBtn');
+const clearBtn=document.getElementById('clearBtn');
+const downloadBtn=document.getElementById('downloadBtn');
+const sampleBtn=document.getElementById('sampleBtn');
+const autoRun=document.getElementById('autoRun');
+
+const SAMPLE={
+html:`<div class="card">
+  <h1>Hello, FreeToolIndia! 👋</h1>
+  <p>This is a live preview of HTML + CSS + JS.</p>
+  <button id="btn">Click Me</button>
+  <p id="output"></p>
+</div>`,
+css:`body { font-family: system-ui, sans-serif; background: linear-gradient(135deg,#667eea,#764ba2); min-height:100vh; display:flex; align-items:center; justify-content:center; margin:0; padding:1rem; }
+.card { background:#fff; padding:2rem; border-radius:16px; text-align:center; box-shadow:0 10px 40px rgba(0,0,0,.2); max-width:400px; }
+h1 { color:#1e293b; margin-bottom:.5rem; }
+p { color:#64748b; margin-bottom:1rem; }
+button { padding:.7rem 1.5rem; border:none; border-radius:8px; background:#2563eb; color:#fff; font-weight:bold; cursor:pointer; font-size:1rem; }
+button:hover { background:#1d4ed8; }
+#output { margin-top:1rem; font-weight:bold; color:#16a34a; }`,
+js:`let count = 0;
+const btn = document.getElementById('btn');
+const output = document.getElementById('output');
+btn.addEventListener('click', () => {
+  count++;
+  output.textContent = 'You clicked ' + count + ' time' + (count > 1 ? 's' : '') + '!';
+  console.log('Button clicked:', count);
+});
+console.log('Script loaded successfully!');`
+};
+
+const LANG_KEYS={html:htmlCode,css:cssCode,js:jsCode};
+
+// Tabs
+tabs.addEventListener('click',e=>{
+const t=e.target.closest('.tab');
+if(!t)return;
+document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+t.classList.add('active');
+const lang=t.dataset.lang;
+Object.keys(LANG_KEYS).forEach(k=>{
+LANG_KEYS[k].style.display=k===lang?'block':'none';
+});
+updateStats();
+});
+
+function updateStats(){
+const active=document.querySelector('.tab.active').dataset.lang;
+const val=LANG_KEYS[active].value;
+editorStats.textContent=active.toUpperCase()+' • '+val.split('\n').length+' lines • '+val.length+' chars';
+}
+
+function buildDoc(){
+return `<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>${cssCode.value}</style>
+</head>
+<body>
+${htmlCode.value}
+<script>
+(function(){
+const _log=console.log,_warn=console.warn,_err=console.error;
+function send(type,args){
+try{parent.postMessage({__codeRunner:true,type,args:Array.from(args).map(a=>{try{return typeof a==='object'?JSON.stringify(a):String(a);}catch(e){return String(a);}})},'*');}catch(e){}
+}
+console.log=function(){_log.apply(console,arguments);send('log',arguments);};
+console.warn=function(){_warn.apply(console,arguments);send('warn',arguments);};
+console.error=function(){_err.apply(console,arguments);send('error',arguments);};
+window.onerror=function(msg,src,line,col,err){send('error',[msg+' (line '+line+')']);};
+})();
+<\/script>
+<script>${jsCode.value}<\/script>
+</body>
+</html>`;
+}
+
+let lastRenderTime=0;
+function runAll(){
+if(performance.now()-lastRenderTime<200)return;
+lastRenderTime=performance.now();
+const start=performance.now();
+runStatus.textContent='Running...';
+previewFrame.srcdoc=buildDoc();
+previewFrame.onload=()=>{
+const ms=(performance.now()-start).toFixed(0);
+renderTime.textContent='Rendered in '+ms+'ms';
+runStatus.textContent='✅ Rendered';
+previewInfo.textContent='Combined output of HTML + CSS + JS';
+};
+}
+
+// Console messages
+window.addEventListener('message',e=>{
+if(!e.data||!e.data.__codeRunner)return;
+const d=e.data;
+const line=document.createElement('div');
+line.className='console-line '+d.type;
+line.textContent='['+d.type+'] '+d.args.join(' ');
+consoleEl.appendChild(line);
+consoleEl.scrollTop=consoleEl.scrollHeight;
+});
+
+consoleToggle.addEventListener('click',()=>{
+consoleEl.classList.toggle('show');
+});
+
+// Clear console button
+const clearConsole=document.createElement('button');
+clearConsole.textContent='Clear';
+clearConsole.className='console-clear';
+clearConsole.onclick=()=>{consoleEl.innerHTML='';consoleEl.appendChild(clearConsole);};
+consoleEl.appendChild(clearConsole);
+
+// Auto-run on input
+let autoTimer=null;
+Object.values(LANG_KEYS).forEach(el=>{
+el.addEventListener('input',()=>{
+updateStats();
+saveToStorage();
+if(autoRun.checked){
+clearTimeout(autoTimer);
+autoTimer=setTimeout(runAll,500);
+}
+});
+el.addEventListener('keydown',e=>{
+if(e.key==='Tab'){
+e.preventDefault();
+const s=el.selectionStart,en=el.selectionEnd;
+el.value=el.value.substring(0,s)+'  '+el.value.substring(en);
+el.selectionStart=el.selectionEnd=s+2;
+}
+});
+});
+
+runBtn.addEventListener('click',runAll);
+
+formatBtn.addEventListener('click',()=>{
+// simple format active editor
+const active=document.querySelector('.tab.active').dataset.lang;
+const el=LANG_KEYS[active];
+if(!el.value.trim())return;
+let indent=0;
+const lines=el.value.split('\n');
+const out=lines.map(l=>{
+l=l.trim();
+if(!l)return'';
+if(l.startsWith('</'))indent=Math.max(0,indent-1);
+const r='  '.repeat(indent)+l;
+if(l.startsWith('<')&&!l.startsWith('</')&&!l.endsWith('/>')&&!l.match(/<\w+[^>]*>.*<\/\w+>/))indent++;
+return r;
+}).filter(Boolean).join('\n');
+el.value=out;
+updateStats();
+saveToStorage();
+runAll();
+});
+
+copyBtn.addEventListener('click',async()=>{
+const combined='<!-- HTML -->\n'+htmlCode.value+'\n\n<!-- CSS -->\n<style>\n'+cssCode.value+'\n</style>\n\n<!-- JS -->\n<script>\n'+jsCode.value+'\n<\/script>';
+try{await navigator.clipboard.writeText(combined);copyBtn.textContent='✅ Copied!';setTimeout(()=>copyBtn.textContent='📋 Copy All',1500);}catch(e){alert('Copy failed');}
+});
+
+clearBtn.addEventListener('click',()=>{
+if(confirm('Clear all code?')){
+htmlCode.value='';cssCode.value='';jsCode.value='';
+updateStats();saveToStorage();runAll();
+}
+});
+
+downloadBtn.addEventListener('click',()=>{
+const blob=new Blob([buildDoc()],{type:'text/html'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;a.download='code-runner-output.html';a.click();
+URL.revokeObjectURL(url);
+});
+
+sampleBtn.addEventListener('click',()=>{
+htmlCode.value=SAMPLE.html;
+cssCode.value=SAMPLE.css;
+jsCode.value=SAMPLE.js;
+updateStats();saveToStorage();runAll();
+});
+
+// Device widths
+document.querySelectorAll('.device-btn[data-width]').forEach(b=>{
+b.addEventListener('click',()=>{
+document.querySelectorAll('.device-btn[data-width]').forEach(x=>x.classList.remove('active'));
+b.classList.add('active');
+previewFrame.style.width=b.dataset.width;
+previewFrame.style.margin='0 auto';
+previewFrame.style.display='block';
+});
+});
+
+document.getElementById('openNewTab').addEventListener('click',()=>{
+const w=window.open('','_blank');
+w.document.write(buildDoc());
+w.document.close();
+});
+
+// localStorage save/load
+function saveToStorage(){
+try{
+localStorage.setItem('freetoolindia_code_runner',JSON.stringify({
+html:htmlCode.value,css:cssCode.value,js:jsCode.value
+}));
+}catch(e){}
+}
+function loadFromStorage(){
+try{
+const d=JSON.parse(localStorage.getItem('freetoolindia_code_runner'));
+if(d){htmlCode.value=d.html||'';cssCode.value=d.css||'';jsCode.value=d.js||'';return true;}
+}catch(e){}
+return false;
+}
+
+// Init
+if(!loadFromStorage()){
+htmlCode.value=SAMPLE.html;
+cssCode.value=SAMPLE.css;
+jsCode.value=SAMPLE.js;
+}
+updateStats();
+runAll();
+</script>
+</body>
+</html>
