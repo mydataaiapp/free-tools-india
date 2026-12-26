@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML to Code Converter - View to HTML Source | FreeToolIndia</title>
+<meta name="description" content="Convert any rendered HTML view back to clean HTML code. Paste HTML, see live preview, then extract formatted HTML source. Also fetch HTML from any URL.">
+<meta name="keywords" content="html to code, view to html, html source extractor, rendered html to code, html formatter, view source online">
+<link rel="canonical" href="https://www.freetoolindia.com/html-to-code.html">
+<meta property="og:title" content="HTML to Code Converter - FreeToolIndia">
+<meta property="og:description" content="Convert rendered HTML view back to clean HTML code.">
+<meta property="og:url" content="https://www.freetoolindia.com/html-to-code.html">
+<meta property="og:type" content="website">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f4f6fb;color:#1a1a2e;line-height:1.6}
+header{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;padding:1rem 0;box-shadow:0 2px 12px rgba(0,0,0,.1)}
+.container{max-width:1400px;margin:0 auto;padding:0 1rem}
+header .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem}
+.logo{font-size:1.4rem;font-weight:700;text-decoration:none;color:#fff}
+nav a{color:#fff;text-decoration:none;margin-left:1rem;font-size:.95rem;opacity:.9}
+nav a:hover{opacity:1;text-decoration:underline}
+main{padding:1.5rem 0}
+.hero{text-align:center;margin-bottom:1.5rem}
+.hero h1{font-size:2rem;margin-bottom:.5rem;color:#1e293b}
+.hero p{color:#64748b;max-width:750px;margin:0 auto}
+.toolbar{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;align-items:center}
+.btn{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border:none;padding:.6rem 1.1rem;border-radius:8px;font-size:.9rem;font-weight:600;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:.4rem}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(37,99,235,.3)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn-secondary{background:#e2e8f0;color:#334155}
+.btn-secondary:hover{background:#cbd5e1;box-shadow:none}
+.btn-success{background:linear-gradient(135deg,#16a34a,#22c55e)}
+.btn-warning{background:linear-gradient(135deg,#d97706,#f59e0b)}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:1rem;min-height:70vh}
+.pane{background:#fff;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.06);display:flex;flex-direction:column;overflow:hidden}
+.pane-header{display:flex;justify-content:space-between;align-items:center;padding:.6rem 1rem;background:#f8fafc;border-bottom:1px solid #e2e8f0;font-size:.85rem;font-weight:600;color:#475569}
+.pane-header .badge{background:#dbeafe;color:#1e40af;padding:.15rem .5rem;border-radius:6px;font-size:.75rem}
+#codeInput{flex:1;width:100%;border:none;padding:1rem;font-family:'Fira Code','Consolas',monospace;font-size:.9rem;line-height:1.5;resize:none;outline:none;background:#0f172a;color:#e2e8f0;tab-size:2;min-height:300px}
+#codeInput::placeholder{color:#64748b}
+#previewFrame{flex:1;width:100%;border:none;background:#fff;min-height:300px}
+#outputCode{flex:1;width:100%;border:none;padding:1rem;font-family:'Fira Code','Consolas',monospace;font-size:.9rem;line-height:1.5;resize:none;outline:none;background:#0f172a;color:#e2e8f0;tab-size:2;min-height:300px;display:none}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:.5rem 1rem;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:.8rem;color:#64748b}
+.url-fetch{background:#fff;border-radius:12px;padding:1rem;box-shadow:0 4px 24px rgba(0,0,0,.06);margin-bottom:1rem}
+.url-fetch h3{font-size:1rem;margin-bottom:.5rem;color:#334155}
+.url-row{display:flex;gap:.5rem;flex-wrap:wrap}
+.url-row input{flex:1;min-width:200px;padding:.6rem;border:1px solid #cbd5e1;border-radius:8px;font-size:.9rem}
+.url-row input:focus{outline:none;border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.note{font-size:.8rem;color:#64748b;margin-top:.4rem}
+.faq{margin-top:2rem}
+.faq h2{font-size:1.4rem;margin-bottom:1rem}
+.faq-item{background:#fff;border-radius:12px;padding:1rem 1.25rem;margin-bottom:.75rem;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.faq-item h3{font-size:1rem;margin-bottom:.35rem;color:#1e293b}
+.faq-item p{font-size:.9rem;color:#64748b}
+footer{background:#1e293b;color:#94a3b8;padding:1.5rem 0;text-align:center;font-size:.9rem;margin-top:3rem}
+footer a{color:#60a5fa;text-decoration:none}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.hero h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<header>
+<div class="container">
+<a href="/" class="logo">🛠️ FreeToolIndia</a>
+<nav>
+<a href="/">Home</a>
+<a href="/about.html">About</a>
+<a href="/contact.html">Contact</a>
+</nav>
+</div>
+</header>
+
+<main class="container">
+<div class="hero">
+<h1>HTML to Code Converter — View to HTML Source</h1>
+<p>Paste HTML → see live preview → convert the rendered view back to clean HTML code. Also fetch HTML from any URL and extract source instantly.</p>
+</div>
+
+<div class="url-fetch">
+<h3>🌐 Fetch HTML from URL (optional)</h3>
+<div class="url-row">
+<input type="url" id="urlInput" placeholder="https://example.com">
+<button class="btn btn-warning" id="fetchBtn">Fetch & Preview</button>
+</div>
+<p class="note">⚠️ Due to browser CORS restrictions, this works only for URLs that allow cross-origin access (or your own site). For other sites, paste the view-source HTML manually below.</p>
+</div>
+
+<div class="toolbar">
+<button class="btn btn-success" id="runBtn">▶️ Run Preview</button>
+<button class="btn btn-warning" id="convertBtn">🔄 Convert View → HTML</button>
+<button class="btn btn-secondary" id="formatBtn">🎨 Format</button>
+<button class="btn btn-secondary" id="minifyBtn">📦 Minify</button>
+<button class="btn btn-secondary" id="copyBtn">📋 Copy Output</button>
+<button class="btn btn-secondary" id="downloadBtn">⬇️ Download HTML</button>
+<button class="btn btn-secondary" id="clearBtn">🗑️ Clear</button>
+<button class="btn btn-secondary" id="sampleBtn">📄 Load Sample</button>
+<div style="margin-left:auto;display:flex;gap:.5rem;align-items:center;font-size:.85rem">
+<label style="display:flex;gap:.3rem;align-items:center;cursor:pointer"><input type="checkbox" id="autoRun" checked> Auto-run</label>
+</div>
+</div>
+
+<div class="workspace">
+<div class="pane">
+<div class="pane-header">
+<span>📝 HTML Input</span>
+<span class="badge" id="inputStats">0 lines</span>
+</div>
+<textarea id="codeInput" placeholder="Paste your HTML code here..."></textarea>
+<div class="statusbar">
+<span id="inputStatus">Ready</span>
+<span id="renderTime">—</span>
+</div>
+</div>
+
+<div class="pane">
+<div class="pane-header">
+<span>👁️ Preview / Extracted HTML</span>
+<div style="display:flex;gap:.3rem">
+<button class="btn btn-secondary" style="padding:.3rem .6rem;font-size:.75rem" id="viewPreview">Preview</button>
+<button class="btn btn-secondary" style="padding:.3rem .6rem;font-size:.75rem" id="viewOutput">HTML Code</button>
+</div>
+</div>
+<iframe id="previewFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"></iframe>
+<textarea id="outputCode" placeholder="Converted HTML code will appear here..."></textarea>
+<div class="statusbar">
+<span id="outputStatus">Preview updates automatically</span>
+<span id="outputStats">—</span>
+</div>
+</div>
+</div>
+
+<div class="faq">
+<h2>Frequently Asked Questions</h2>
+<div class="faq-item"><h3>What does this tool do?</h3><p>It lets you paste HTML, see the rendered preview, and then convert the rendered DOM back into clean, formatted HTML code.</p></div>
+<div class="faq-item"><h3>What is "Convert View → HTML"?</h3><p>It reads the rendered preview (the actual DOM after browser parsing) and serializes it back to HTML source — including any changes made by JavaScript.</p></div>
+<div class="faq-item"><h3>Can I fetch HTML from a URL?</h3><p>Yes, for URLs that allow CORS. For others, paste the view-source HTML manually.</p></div>
+<div class="faq-item"><h3>Is my code stored?</h3><p>No, everything runs in your browser. Your code never leaves your device.</p></div>
+</div>
+</main>
+
+<footer>
+<div class="container">
+<p>© 2025 <a href="https://www.freetoolindia.com">FreeToolIndia</a> — Free online tools for India. <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a></p>
+</div>
+</footer>
+
+<script>
+const codeInput=document.getElementById('codeInput');
+const previewFrame=document.getElementById('previewFrame');
+const outputCode=document.getElementById('outputCode');
+const runBtn=document.getElementById('runBtn');
+const convertBtn=document.getElementById('convertBtn');
+const formatBtn=document.getElementById('formatBtn');
+const minifyBtn=document.getElementById('minifyBtn');
+const copyBtn=document.getElementById('copyBtn');
+const downloadBtn=document.getElementById('downloadBtn');
+const clearBtn=document.getElementById('clearBtn');
+const sampleBtn=document.getElementById('sampleBtn');
+const autoRun=document.getElementById('autoRun');
+const inputStats=document.getElementById('inputStats');
+const outputStats=document.getElementById('outputStats');
+const inputStatus=document.getElementById('inputStatus');
+const outputStatus=document.getElementById('outputStatus');
+const renderTime=document.getElementById('renderTime');
+const viewPreview=document.getElementById('viewPreview');
+const viewOutput=document.getElementById('viewOutput');
+const urlInput=document.getElementById('urlInput');
+const fetchBtn=document.getElementById('fetchBtn');
+
+const SAMPLE=`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sample Page</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: linear-gradient(135deg,#667eea,#764ba2); min-height:100vh; display:flex; align-items:center; justify-content:center; margin:0; padding:1rem; }
+  .card { background:#fff; padding:2rem; border-radius:16px; text-align:center; box-shadow:0 10px 40px rgba(0,0,0,.2); max-width:400px; }
+  h1 { color:#1e293b; margin-bottom:.5rem; }
+  p { color:#64748b; }
+  button { padding:.7rem 1.5rem; border:none; border-radius:8px; background:#2563eb; color:#fff; font-weight:bold; cursor:pointer; margin-top:1rem; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Hello, World! 👋</h1>
+    <p>Click the button to see JS in action.</p>
+    <button onclick="this.textContent='Clicked!'">Click Me</button>
+  </div>
+</body>
+</html>`;
+
+let currentView='preview'; // 'preview' or 'output'
+
+function showPreview(){
+currentView='preview';
+previewFrame.style.display='block';
+outputCode.style.display='none';
+viewPreview.style.background='#2563eb';
+viewPreview.style.color='#fff';
+viewPreview.style.borderColor='#2563eb';
+viewOutput.style.background='#e2e8f0';
+viewOutput.style.color='#334155';
+viewOutput.style.borderColor='#e2e8f0';
+}
+
+function showOutput(){
+currentView='output';
+previewFrame.style.display='none';
+outputCode.style.display='block';
+viewOutput.style.background='#2563eb';
+viewOutput.style.color='#fff';
+viewOutput.style.borderColor='#2563eb';
+viewPreview.style.background='#e2e8f0';
+viewPreview.style.color='#334155';
+viewPreview.style.borderColor='#e2e8f0';
+}
+
+viewPreview.addEventListener('click',showPreview);
+viewOutput.addEventListener('click',showOutput);
+
+function updateInputStats(){
+const val=codeInput.value;
+inputStats.textContent=val.split('\n').length+' lines • '+val.length+' chars';
+}
+
+function runPreview(){
+const code=codeInput.value;
+if(!code.trim()){
+previewFrame.srcdoc='<p style="font-family:sans-serif;color:#64748b;padding:1rem;">No code to preview.</p>';
+return;
+}
+const start=performance.now();
+previewFrame.srcdoc=code;
+inputStatus.textContent='Running...';
+previewFrame.onload=()=>{
+const ms=(performance.now()-start).toFixed(0);
+renderTime.textContent='Rendered in '+ms+'ms';
+inputStatus.textContent='✅ Rendered';
+};
+}
+
+let autoTimer=null;
+codeInput.addEventListener('input',()=>{
+updateInputStats();
+if(autoRun.checked){
+clearTimeout(autoTimer);
+autoTimer=setTimeout(runPreview,400);
+}
+});
+
+runBtn.addEventListener('click',runPreview);
+
+// ===== CORE: Convert rendered view back to HTML =====
+function getRenderedHTML(){
+const doc=previewFrame.contentDocument;
+if(!doc){
+alert('Preview not loaded yet. Click Run Preview first.');
+return '';
+}
+// Clone the document and serialize
+const clone=doc.documentElement.cloneNode(true);
+// Remove any script tags that were injected by the runner (if any)
+// Keep user scripts - they're part of the page
+const html='<!DOCTYPE html>\n'+clone.outerHTML;
+return html;
+}
+
+convertBtn.addEventListener('click',()=>{
+const html=getRenderedHTML();
+if(!html)return;
+outputCode.value=html;
+outputStats.textContent=html.split('\n').length+' lines • '+html.length+' chars';
+outputStatus.textContent='✅ Converted from rendered view';
+showOutput();
+});
+
+// ===== Format HTML =====
+function formatHTML(html){
+// Remove existing whitespace between tags
+html=html.replace(/>\s+</g,'><');
+let indent=0;
+const lines=html.split(/(?=<)/).map(s=>s.trim()).filter(Boolean);
+const out=[];
+for(let line of lines){
+// Closing tag
+if(/^<\//.test(line)){
+indent=Math.max(0,indent-1);
+out.push('  '.repeat(indent)+line);
+continue;
+}
+// Doctype or comment
+if(/^<!/.test(line)){
+out.push('  '.repeat(indent)+line);
+continue;
+}
+// Self-closing or void tag
+if(/^<\w+[^>]*\/>$/.test(line)||/^<(area|base|br|col|embed|hr|img|input|link|meta|param|source|track|wbr)\b[^>]*>$/i.test(line)){
+out.push('  '.repeat(indent)+line);
+continue;
+}
+// Opening tag with content on same line
+if(/^<\w+[^>]*>.*<\/\w+>$/.test(line)){
+out.push('  '.repeat(indent)+line);
+continue;
+}
+// Opening tag
+if(/^<\w+[^>]*>$/.test(line)){
+out.push('  '.repeat(indent)+line);
+indent++;
+continue;
+}
+// Text content
+out.push('  '.repeat(indent)+line);
+}
+return out.join('\n');
+}
+
+formatBtn.addEventListener('click',()=>{
+const src=currentView==='output'?outputCode.value:codeInput.value;
+if(!src.trim()){alert('Nothing to format');return;}
+const formatted=formatHTML(src);
+if(currentView==='output'){
+outputCode.value=formatted;
+outputStats.textContent=formatted.split('\n').length+' lines • '+formatted.length+' chars';
+outputStatus.textContent='✅ Formatted';
+}else{
+codeInput.value=formatted;
+updateInputStats();
+runPreview();
+}
+});
+
+// ===== Minify HTML =====
+minifyBtn.addEventListener('click',()=>{
+const src=currentView==='output'?outputCode.value:codeInput.value;
+if(!src.trim()){alert('Nothing to minify');return;}
+const min=src.replace(/>\s+</g,'><').replace(/\s{2,}/g,' ').trim();
+if(currentView==='output'){
+outputCode.value=min;
+outputStats.textContent=min.split('\n').length+' lines • '+min.length+' chars';
+outputStatus.textContent='✅ Minified';
+}else{
+codeInput.value=min;
+updateInputStats();
+runPreview();
+}
+});
+
+copyBtn.addEventListener('click',async()=>{
+const text=currentView==='output'?outputCode.value:codeInput.value;
+if(!text.trim()){alert('Nothing to copy');return;}
+try{
+await navigator.clipboard.writeText(text);
+copyBtn.textContent='✅ Copied!';
+setTimeout(()=>copyBtn.textContent='📋 Copy Output',1500);
+}catch(e){alert('Copy failed');}
+});
+
+downloadBtn.addEventListener('click',()=>{
+const text=currentView==='output'?outputCode.value:codeInput.value;
+if(!text.trim()){alert('Nothing to download');return;}
+const blob=new Blob([text],{type:'text/html'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;a.download='converted.html';a.click();
+URL.revokeObjectURL(url);
+});
+
+clearBtn.addEventListener('click',()=>{
+if(confirm('Clear everything?')){
+codeInput.value='';
+outputCode.value='';
+updateInputStats();
+outputStats.textContent='—';
+previewFrame.srcdoc='<p style="font-family:sans-serif;color:#64748b;padding:1rem;">Preview cleared.</p>';
+inputStatus.textContent='Cleared';
+outputStatus.textContent='—';
+showPreview();
+}
+});
+
+sampleBtn.addEventListener('click',()=>{
+codeInput.value=SAMPLE;
+updateInputStats();
+runPreview();
+showPreview();
+});
+
+// Tab key support for both textareas
+[codeInput,outputCode].forEach(el=>{
+el.addEventListener('keydown',e=>{
+if(e.key==='Tab'){
+e.preventDefault();
+const s=el.selectionStart,en=el.selectionEnd;
+el.value=el.value.substring(0,s)+'  '+el.value.substring(en);
+el.selectionStart=el.selectionEnd=s+2;
+}
+});
+});
+
+// ===== Fetch HTML from URL =====
+fetchBtn.addEventListener('click',async()=>{
+const url=urlInput.value.trim();
+if(!url){alert('Please enter a URL');return;}
+fetchBtn.textContent='⏳ Fetching...';
+fetchBtn.disabled=true;
+try{
+const res=await fetch(url,{mode:'cors'});
+if(!res.ok)throw new Error('HTTP '+res.status);
+const html=await res.text();
+codeInput.value=html;
+updateInputStats();
+runPreview();
+showPreview();
+inputStatus.textContent='✅ Fetched from URL';
+}catch(e){
+alert('Fetch failed: '+e.message+'\n\nTip: This URL may block cross-origin requests. Try pasting the view-source HTML manually.');
+inputStatus.textContent='❌ Fetch failed';
+}finally{
+fetchBtn.textContent='Fetch & Preview';
+fetchBtn.disabled=false;
+}
+});
+
+// Init
+sampleBtn.click();
+showPreview();
+</script>
+</body>
+</html>
